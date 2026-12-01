@@ -21,7 +21,13 @@ const NAV_ITEMS: NavItem[] = [
   { id: "contact", label: "Contact", href: "#contact" },
 ];
 
-export default function Navbar({ resumeUrl }: { resumeUrl?: string }) {
+export default function Navbar({
+  resumeUrl,
+  resumeVisible = true,
+}: {
+  resumeUrl?: string;
+  resumeVisible?: boolean;
+}) {
   const [activeSection, setActiveSection] = useState("hero");
   const [isScrolled, setIsScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -34,7 +40,6 @@ export default function Navbar({ resumeUrl }: { resumeUrl?: string }) {
       setScrollProgress(totalScroll > 0 ? (currentScroll / totalScroll) * 100 : 0);
       setIsScrolled(currentScroll > 40);
 
-      // Section spy
       const sections = NAV_ITEMS.map((item) => document.querySelector(item.href) as HTMLElement).filter(Boolean);
       const scrollPosition = window.scrollY + 250;
 
@@ -64,20 +69,19 @@ export default function Navbar({ resumeUrl }: { resumeUrl?: string }) {
     });
   };
 
+  const effectiveResumeUrl = resumeVisible && resumeUrl ? resumeUrl : undefined;
+
   return (
     <>
-      {/* Scroll Progress Bar */}
       <div className="scroll-progress-bar" style={{ width: `${scrollProgress}%` }} />
 
       <header className={`header ${isScrolled ? "scrolled" : ""}`}>
         <div className="nav-container">
-          {/* Logo with accent period */}
           <a href="#hero" className="nav-logo" aria-label="Nishant Trivedi Homepage">
             <span>Nishant</span>
             <span className="logo-accent">.</span>
           </a>
 
-          {/* Centered Navigation Pills */}
           <nav className="nav-pills" aria-label="Primary Navigation">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
@@ -93,25 +97,25 @@ export default function Navbar({ resumeUrl }: { resumeUrl?: string }) {
             })}
           </nav>
 
-          {/* Right Action Links */}
           <div className="flex items-center gap-3">
-            <a
-              href={resumeUrl || "/assets/resume.pdf"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="nav-resume-btn"
-              aria-label="View Resume PDF"
-            >
-              <FileText className="w-3.5 h-3.5" />
-              <span>Resume</span>
-              <ArrowUpRight className="w-3 h-3 text-[var(--color-accent)]" />
-            </a>
+            {effectiveResumeUrl && (
+              <a
+                href={effectiveResumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="nav-resume-btn hidden sm:inline-flex"
+                aria-label="View Resume"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                <span>Resume</span>
+                <ArrowUpRight className="w-3 h-3 text-[var(--color-accent)]" />
+              </a>
+            )}
 
             <Link href="/admin" className="nav-admin-link hidden sm:inline-flex" title="Open Studio CMS">
               Studio ↗
             </Link>
 
-            {/* Mobile Toggle Button */}
             <button
               type="button"
               className="mobile-toggle"
@@ -133,7 +137,6 @@ export default function Navbar({ resumeUrl }: { resumeUrl?: string }) {
         </div>
       </header>
 
-      {/* Mobile Drawer */}
       <div className={`mobile-drawer ${isMobileOpen ? "open" : ""}`} aria-hidden={!isMobileOpen}>
         <nav className="mobile-nav" aria-label="Mobile Navigation">
           {NAV_ITEMS.map((item, index) => (
@@ -148,19 +151,21 @@ export default function Navbar({ resumeUrl }: { resumeUrl?: string }) {
             </a>
           ))}
           <div className="pt-6 border-t border-[var(--border-glass)] flex flex-col gap-3">
-            <a
-              href={resumeUrl || "/assets/resume.pdf"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary justify-center"
-              onClick={closeMobile}
-            >
-              <FileText className="w-4 h-4" />
-              <span>Download Resume</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
+            {effectiveResumeUrl && (
+              <a
+                href={effectiveResumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary justify-center"
+                onClick={closeMobile}
+              >
+                <FileText className="w-4 h-4" />
+                <span>View Resume</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            )}
             <Link href="/admin" className="btn-secondary justify-center" onClick={closeMobile}>
-              Admin Studio ↗
+              Portfolio Studio ↗
             </Link>
           </div>
         </nav>

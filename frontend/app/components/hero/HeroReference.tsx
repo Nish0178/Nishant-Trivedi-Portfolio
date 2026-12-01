@@ -1,23 +1,27 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
-import { ArrowUpRight, Briefcase } from "lucide-react";
+import { ArrowUpRight, Briefcase, Mail } from "lucide-react";
 
 interface HeroProps {
   name?: string;
-  headline?: string;
-  subRole?: string;
   bio?: string;
   resumeHref?: string;
+  resumeVisible?: boolean;
+  availabilityStatus?: string;
 }
 
 export default function HeroReference({
   name = "Nishant Trivedi",
-  subRole = "Full-Stack Developer • Android Developer",
-  bio = "I build scalable web applications, robust Android systems, and AI-assisted workflows with clean architecture and relentless performance.",
-  resumeHref = "/assets/resume.pdf",
+  bio = "Software engineer building products, systems, and AI-powered experiences across the full stack and Android.",
+  resumeHref,
+  resumeVisible = true,
+  availabilityStatus,
 }: HeroProps) {
+  const nameParts = name.trim().split(/\s+/);
+  const firstName = nameParts[0] || "Nishant";
+  const lastName = nameParts.slice(1).join(" ") || "Trivedi";
+
   return (
     <section className="hero-section" id="hero" aria-label="Hero Section">
       {/* Background Watermark Title */}
@@ -28,11 +32,18 @@ export default function HeroReference({
       <div className="hero-grid">
         {/* Left Typography & Content */}
         <div className="hero-left-content">
+          {availabilityStatus && (
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(255,255,255,0.03)] border border-[var(--border-glass)] w-fit font-mono text-[11px] uppercase tracking-wider text-[var(--text-secondary)]">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span>{availabilityStatus}</span>
+            </div>
+          )}
+
           <div>
             <h1 className="hero-greeting">Hi, I&apos;m</h1>
             <h2 className="hero-name">
-              <span>{name.split(" ")[0]} </span>
-              <span className="text-[var(--color-accent)]">{name.split(" ")[1] || "Trivedi"}</span>
+              <span>{firstName} </span>
+              <span className="text-[var(--color-accent)]">{lastName}</span>
             </h2>
           </div>
 
@@ -45,25 +56,32 @@ export default function HeroReference({
           <p className="hero-description">{bio}</p>
 
           <div className="hero-cta-group">
-            <a
-              href={resumeHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary"
-              aria-label="View Nishant Trivedi's Resume"
-            >
-              <span>View Resume</span>
-              <ArrowUpRight className="w-4 h-4" />
+            <a href="#work" className="btn-primary" aria-label="View Featured Projects">
+              <Briefcase className="w-4 h-4" />
+              <span>View Projects</span>
             </a>
 
-            <a href="#work" className="btn-secondary" aria-label="View Featured Projects">
-              <Briefcase className="w-4 h-4 text-[var(--color-accent)]" />
-              <span>View Projects</span>
+            {resumeVisible && resumeHref && (
+              <a
+                href={resumeHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary"
+                aria-label="View Nishant Trivedi's Resume"
+              >
+                <span>View Resume</span>
+                <ArrowUpRight className="w-4 h-4 text-[var(--color-accent)]" />
+              </a>
+            )}
+
+            <a href="#contact" className="btn-secondary" aria-label="Contact Nishant Trivedi">
+              <Mail className="w-4 h-4 text-[var(--color-accent)]" />
+              <span>Contact Me</span>
             </a>
           </div>
         </div>
 
-        {/* Center/Right Portrait Canvas */}
+        {/* Center/Right Primary Transparent Portrait Asset */}
         <div className="hero-portrait-layer">
           <div className="portrait-wrapper">
             <div className="portrait-glow" aria-hidden="true" />
@@ -80,7 +98,7 @@ export default function HeroReference({
 
       {/* Editorial Role Badge at Bottom Right */}
       <div className="hero-right-badge hidden lg:flex" aria-hidden="true">
-        <span className="hero-right-badge-tag">{"// POSITIONING"}</span>
+        <span className="hero-right-badge-tag">{"// B.TECH CSE · SOFTWARE ENGINEER"}</span>
         <div className="hero-right-badge-main">
           <span>FULL-STACK</span>
           <br />

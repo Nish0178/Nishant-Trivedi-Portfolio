@@ -1,67 +1,96 @@
 "use client";
 
-import React from "react";
+import React, { useMemo } from "react";
 import {
   Code,
   Globe,
   Server,
-  Smartphone,
   Database,
   Cloud,
-  Wrench,
   Sparkles,
+  Layers,
 } from "lucide-react";
+import { TECHNICAL_STACK } from "@/lib/portfolio-data";
 
-interface SkillCategory {
-  title: string;
-  icon: React.ReactNode;
-  tags: string[];
+export interface CmsSkillRecord {
+  id?: number;
+  category: string;
+  name: string;
+  roleDesc?: string;
+  sortOrder?: number;
+  visible?: boolean;
 }
 
-const CATEGORIES: SkillCategory[] = [
-  {
-    title: "Programming Languages",
-    icon: <Code className="skills-card-icon" />,
-    tags: ["Java", "JavaScript (ES6+)", "TypeScript", "C", "C++", "Python", "SQL"],
-  },
-  {
-    title: "Web Development",
-    icon: <Globe className="skills-card-icon" />,
-    tags: ["React 19", "Next.js 15", "HTML5", "CSS3", "Tailwind CSS", "Chart.js"],
-  },
-  {
-    title: "Backend & Systems",
-    icon: <Server className="skills-card-icon" />,
-    tags: ["Node.js", "Express.js", "Spring Boot", "REST APIs", "JWT Auth"],
-  },
-  {
-    title: "Android & Mobile",
-    icon: <Smartphone className="skills-card-icon" />,
-    tags: ["Kotlin", "Android Studio", "React Native", "Lifecycle Architecture"],
-  },
-  {
-    title: "Databases & Storage",
-    icon: <Database className="skills-card-icon" />,
-    tags: ["PostgreSQL", "MongoDB", "MySQL", "SQLite", "Prisma ORM"],
-  },
-  {
-    title: "Cloud & Deployment",
-    icon: <Cloud className="skills-card-icon" />,
-    tags: ["Google Cloud Platform (GCP)", "Render Cloud", "Firebase", "Vercel"],
-  },
-  {
-    title: "Tools & Version Control",
-    icon: <Wrench className="skills-card-icon" />,
-    tags: ["Git", "GitHub", "Postman", "VS Code", "Android Studio"],
-  },
-  {
-    title: "AI & Developer Tools",
-    icon: <Sparkles className="skills-card-icon" />,
-    tags: ["Gemini 2.5 Flash", "Claude AI", "Prompt Engineering", "Cursor", "n8n"],
-  },
-];
+interface SkillCategoryView {
+  key: string;
+  title: string;
+  icon: React.ReactNode;
+  items: { name: string; desc?: string }[];
+}
 
-export default function SkillsReference() {
+const CATEGORY_META: Record<string, { title: string; icon: React.ReactNode; order: number }> = {
+  languages: { title: "Programming Languages", icon: <Code className="skills-card-icon" />, order: 1 },
+  frontend: { title: "Web & Mobile Frontend", icon: <Globe className="skills-card-icon" />, order: 2 },
+  backend: { title: "Backend & APIs", icon: <Server className="skills-card-icon" />, order: 3 },
+  databases: { title: "Databases & ORM", icon: <Database className="skills-card-icon" />, order: 4 },
+  toolsAndCloud: { title: "Cloud & Developer Tools", icon: <Cloud className="skills-card-icon" />, order: 5 },
+  aiEcosystem: { title: "AI & Workflow Tooling", icon: <Sparkles className="skills-card-icon" />, order: 6 },
+  csFundamentals: { title: "CS Fundamentals", icon: <Layers className="skills-card-icon" />, order: 7 },
+};
+
+function getCategoryMeta(rawCat: string): { key: string; title: string; icon: React.ReactNode; order: number } {
+  const norm = rawCat.trim();
+  if (CATEGORY_META[norm]) {
+    return { key: norm, ...CATEGORY_META[norm] };
+  }
+  const lower = norm.toLowerCase();
+  if (lower.includes("lang")) return { key: norm, title: norm, icon: <Code className="skills-card-icon" />, order: 1 };
+  if (lower.includes("front") || lower.includes("web") || lower.includes("mobile"))
+    return { key: norm, title: norm, icon: <Globe className="skills-card-icon" />, order: 2 };
+  if (lower.includes("back") || lower.includes("api"))
+    return { key: norm, title: norm, icon: <Server className="skills-card-icon" />, order: 3 };
+  if (lower.includes("data") || lower.includes("db"))
+    return { key: norm, title: norm, icon: <Database className="skills-card-icon" />, order: 4 };
+  if (lower.includes("cloud") || lower.includes("tool"))
+    return { key: norm, title: norm, icon: <Cloud className="skills-card-icon" />, order: 5 };
+  if (lower.includes("ai"))
+    return { key: norm, title: norm, icon: <Sparkles className="skills-card-icon" />, order: 6 };
+  return { key: norm, title: norm, icon: <Layers className="skills-card-icon" />, order: 9 };
+}
+
+export default function SkillsReference({ cmsSkills }: { cmsSkills?: CmsSkillRecord[] }) {
+  const categories: SkillCategoryView[] = useMemo(() => {
+    const visibleCms = (cmsSkills || []).filter((s) => s.visible !== false && s.name?.trim());
+    if (visibleCms.length > 0) {
+      const grouped = new Map<string, SkillCategoryView & { order: number }>();
+      for (const s of visibleCms) {
+        const meta = getCategoryMeta(s.category || "Core");
+        if (!grouped.has(meta.key)) {
+          grouped.set(meta.key, {
+            key: meta.key,
+            title: meta.title,
+            icon: meta.icon,
+            order: meta.order,
+            items: [],
+          });
+        }
+        grouped.get(meta.key)!.items.push({ name: s.name, desc: s.roleDesc });
+      }
+      return Array.from(grouped.values()).sort((a, b) => a.order - b.order);
+    }
+
+    // Fallback strictly to verified portfolio-data.ts TECHNICAL_STACK
+    return Object.entries(TECHNICAL_STACK).map(([key, list]) => {
+      const meta = getCategoryMeta(key);
+      return {
+        key,
+        title: meta.title,
+        icon: meta.icon,
+        items: list.map((item) => ({ name: item.name, desc: item.role })),
+      };
+    });
+  }, [cmsSkills]);
+
   return (
     <section className="skills-section" id="skills" aria-labelledby="skills-heading">
       <div className="parallax-watermark" aria-hidden="true">
@@ -77,16 +106,16 @@ export default function SkillsReference() {
         </div>
 
         <div className="skills-grid">
-          {CATEGORIES.map((cat, i) => (
-            <div key={i} className="skills-card">
+          {categories.map((cat) => (
+            <div key={cat.key} className="skills-card">
               <div className="skills-card-header">
                 {cat.icon}
                 <h3 className="skills-card-title">{cat.title}</h3>
               </div>
               <div className="skills-tags-wrap">
-                {cat.tags.map((tag, tIdx) => (
-                  <span key={tIdx} className="skill-tag">
-                    {tag}
+                {cat.items.map((item, tIdx) => (
+                  <span key={tIdx} className="skill-tag" title={item.desc || item.name}>
+                    {item.name}
                   </span>
                 ))}
               </div>

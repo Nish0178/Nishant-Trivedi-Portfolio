@@ -1,15 +1,50 @@
 "use client";
 
-import React from "react";
+import React, { useMemo } from "react";
 import { EXPERIENCES, ExperienceData } from "@/lib/portfolio-data";
-import { Briefcase, Calendar, MapPin } from "lucide-react";
+import { Calendar, MapPin } from "lucide-react";
 
-interface ExperienceReferenceProps {
-  dynamicExperiences?: ExperienceData[];
+interface CmsExperienceInput {
+  id?: number;
+  period: string;
+  company: string;
+  role: string;
+  location?: string;
+  type?: string;
+  contributions?: string;
+  technologies?: string;
 }
 
-export default function ExperienceReference({ dynamicExperiences }: ExperienceReferenceProps) {
-  const experiences = dynamicExperiences && dynamicExperiences.length > 0 ? dynamicExperiences : EXPERIENCES;
+interface ExperienceReferenceProps {
+  cmsExperiences?: CmsExperienceInput[];
+}
+
+export default function ExperienceReference({ cmsExperiences }: ExperienceReferenceProps) {
+  const experiences: ExperienceData[] = useMemo(() => {
+    if (Array.isArray(cmsExperiences) && cmsExperiences.length > 0) {
+      return cmsExperiences.map((exp, idx) => ({
+        id: String(exp.id ?? idx),
+        period: exp.period,
+        company: exp.company,
+        role: exp.role,
+        location: exp.location || "",
+        type: (exp.type as ExperienceData["type"]) || "Internship",
+        contributions: exp.contributions
+          ? exp.contributions
+              .split(/\r?\n/)
+              .map((line) => line.trim())
+              .filter(Boolean)
+          : [],
+        technologies: exp.technologies
+          ? exp.technologies
+              .split(",")
+              .map((t) => t.trim())
+              .filter(Boolean)
+          : [],
+      }));
+    }
+    return EXPERIENCES;
+  }, [cmsExperiences]);
 
   return (
     <section className="py-20 relative" id="experience" aria-labelledby="experience-heading">
@@ -36,14 +71,12 @@ export default function ExperienceReference({ dynamicExperiences }: ExperienceRe
                   <h3 className="font-heading text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
                     {exp.company}
                   </h3>
-                  <div className="flex items-center gap-2 mt-1">
+                  <div className="flex items-center gap-2 mt-1 flex-wrap">
                     <span className="font-mono text-xs font-semibold text-[var(--color-accent)] uppercase">
                       {exp.role}
                     </span>
                     <span className="text-[var(--text-muted)]">•</span>
-                    <span className="font-mono text-xs text-[var(--text-muted)]">
-                      {exp.type}
-                    </span>
+                    <span className="font-mono text-xs text-[var(--text-muted)]">{exp.type}</span>
                   </div>
                 </div>
 
@@ -53,7 +86,7 @@ export default function ExperienceReference({ dynamicExperiences }: ExperienceRe
                     {exp.period}
                   </span>
                   {exp.location && (
-                    <span className="flex items-center gap-1 hidden md:flex">
+                    <span className="hidden md:flex items-center gap-1">
                       <MapPin className="w-3.5 h-3.5" />
                       {exp.location}
                     </span>
@@ -61,25 +94,29 @@ export default function ExperienceReference({ dynamicExperiences }: ExperienceRe
                 </div>
               </div>
 
-              <ul className="flex flex-col gap-2 mb-4 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-                {exp.contributions.map((c, cIdx) => (
-                  <li key={cIdx} className="flex items-start gap-2">
-                    <span className="text-[var(--color-accent)] select-none">›</span>
-                    <span>{c}</span>
-                  </li>
-                ))}
-              </ul>
+              {exp.contributions.length > 0 && (
+                <ul className="flex flex-col gap-2 mb-4 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+                  {exp.contributions.map((c, cIdx) => (
+                    <li key={cIdx} className="flex items-start gap-2">
+                      <span className="text-[var(--color-accent)] select-none">›</span>
+                      <span>{c}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
 
-              <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[var(--border-glass)]">
-                {exp.technologies.map((tech, tIdx) => (
-                  <span
-                    key={tIdx}
-                    className="font-mono text-[11px] text-[var(--text-muted)] bg-[rgba(255,255,255,0.03)] border border-[var(--border-glass)] px-2.5 py-0.5 rounded-full"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
+              {exp.technologies.length > 0 && (
+                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[var(--border-glass)]">
+                  {exp.technologies.map((tech, tIdx) => (
+                    <span
+                      key={tIdx}
+                      className="font-mono text-[11px] text-[var(--text-muted)] bg-[rgba(255,255,255,0.03)] border border-[var(--border-glass)] px-2.5 py-0.5 rounded-full"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
           ))}
         </div>

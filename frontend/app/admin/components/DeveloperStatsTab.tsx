@@ -7,6 +7,7 @@ import {
   triggerManualSync,
 } from "@/lib/api/profileStats";
 import { getStoredToken } from "@/lib/api/admin";
+import { RefreshCw, Settings2, Check, X, ExternalLink, Clock } from "lucide-react";
 
 interface PlatformAccountAdmin {
   id: number;
@@ -87,44 +88,66 @@ export default function DeveloperStatsTab({ token }: { token?: string }) {
     }
   };
 
+  const getStatusClasses = (status?: string) => {
+    switch (status) {
+      case "SYNCED":
+      case "LIVE":
+        return "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20";
+      case "STALE":
+        return "bg-amber-500/10 text-amber-400 border border-amber-500/20";
+      case "FALLBACK":
+      case "DISABLED":
+        return "bg-stone-500/10 text-stone-400 border border-stone-500/20";
+      default:
+        return "bg-rose-500/10 text-rose-400 border border-rose-500/20";
+    }
+  };
+
   return (
     <div className="space-y-6">
       {/* Header bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-2xl border border-[var(--border-glass)] bg-[var(--bg-card)] backdrop-blur-md">
         <div>
-          <h2 className="text-xl font-bold text-neutral-900 dark:text-white">
-            Developer Activity &amp; Coding Stats
+          <span className="font-mono text-[11px] uppercase tracking-widest text-[var(--color-accent)] block mb-1">
+            {"// DEVELOPER ACTIVITY INTEGRATION"}
+          </span>
+          <h2 className="font-heading text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
+            Coding Profiles &amp; Cache Sync
           </h2>
-          <p className="text-sm text-neutral-500 mt-1">
-            Configure external developer platform accounts, baseline fallback metrics, and trigger on-demand sync.
+          <p className="text-xs font-mono text-[var(--text-muted)] mt-1">
+            Enable or disable platforms, update usernames, manage snapshot fallbacks, and trigger authenticated sync.
           </p>
         </div>
         <button
           onClick={handleSyncNow}
           disabled={isSyncing}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-mono text-xs font-bold uppercase tracking-wider bg-amber-500 hover:bg-amber-600 text-white disabled:opacity-50 transition-colors shadow-sm"
+          className="btn-primary text-xs font-mono uppercase tracking-wider py-2.5 px-5 disabled:opacity-50 shrink-0"
         >
-          {isSyncing ? "Synchronizing..." : "Sync Platforms Now"}
+          <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? "animate-spin" : ""}`} />
+          <span>{isSyncing ? "Synchronizing..." : "Sync Platforms"}</span>
         </button>
       </div>
 
       {message && (
         <div
-          className={`p-4 rounded-xl text-sm font-mono ${
+          className={`p-4 rounded-xl text-xs font-mono flex items-center justify-between ${
             message.type === "success"
-              ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20"
-              : "bg-red-500/10 text-red-700 dark:text-red-400 border border-red-500/20"
+              ? "bg-emerald-500/10 text-emerald-300 border border-emerald-500/20"
+              : "bg-rose-500/10 text-rose-300 border border-rose-500/20"
           }`}
         >
-          {message.text}
+          <span>{message.text}</span>
+          <button onClick={() => setMessage(null)} className="text-[var(--text-muted)] hover:text-white ml-4">
+            <X className="w-4 h-4" />
+          </button>
         </div>
       )}
 
       {/* Accounts List */}
       <div className="grid grid-cols-1 gap-4">
         {isLoading ? (
-          <div className="p-12 text-center text-sm font-mono text-neutral-400">
-            Loading platform accounts...
+          <div className="p-12 text-center text-xs font-mono text-[var(--color-accent)] animate-pulse">
+            LOADING PLATFORM ACCOUNTS...
           </div>
         ) : (
           accounts.map((acc) => {
@@ -133,55 +156,57 @@ export default function DeveloperStatsTab({ token }: { token?: string }) {
             return (
               <div
                 key={acc.platform}
-                className="p-5 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 space-y-4"
+                className="p-6 rounded-2xl border border-[var(--border-glass)] bg-[var(--bg-card)] space-y-4 backdrop-blur-md"
               >
-                <div className="flex items-center justify-between flex-wrap gap-2">
-                  <div className="flex items-center gap-3">
-                    <span className="font-bold text-base uppercase font-mono text-neutral-900 dark:text-white">
+                <div className="flex items-center justify-between flex-wrap gap-3">
+                  <div className="flex items-center gap-3 flex-wrap">
+                    <span className="font-heading font-bold text-base uppercase tracking-wider text-[var(--text-primary)]">
                       {acc.platform}
                     </span>
-                    <span
-                      className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase font-bold ${
-                        acc.status === "SYNCED" || acc.status === "LIVE"
-                          ? "bg-emerald-500/10 text-emerald-600 border border-emerald-500/20"
-                          : acc.status === "STALE"
-                          ? "bg-amber-500/10 text-amber-600 border border-amber-500/20"
-                          : acc.status === "FALLBACK"
-                          ? "bg-stone-500/10 text-stone-600 border border-stone-500/20"
-                          : "bg-red-500/10 text-red-600 border border-red-500/20"
-                      }`}
-                    >
-                      {acc.status}
+                    <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase font-semibold ${getStatusClasses(acc.status)}`}>
+                      {acc.status === "FALLBACK" ? "SNAPSHOT" : acc.status}
                     </span>
-                    {acc.enabled ? (
-                      <span className="text-[11px] font-mono text-emerald-600">Enabled</span>
-                    ) : (
-                      <span className="text-[11px] font-mono text-neutral-400">Disabled</span>
-                    )}
+                    <span className={`text-[11px] font-mono ${acc.enabled ? "text-emerald-400" : "text-[var(--text-muted)]"}`}>
+                      {acc.enabled ? "Enabled" : "Disabled"}
+                    </span>
                   </div>
 
                   <div className="flex items-center gap-2">
+                    {acc.profileUrl && !isEditing && (
+                      <a
+                        href={acc.profileUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-2 rounded-full border border-[var(--border-glass)] text-[var(--text-muted)] hover:text-white hover:border-[var(--color-accent)] transition-colors"
+                        title="Open profile"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    )}
                     {isEditing ? (
                       <>
                         <button
                           onClick={() => saveEdit(acc.platform)}
-                          className="px-3 py-1 rounded-lg text-xs font-mono font-semibold bg-emerald-600 text-white"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition-colors"
                         >
-                          Save
+                          <Check className="w-3.5 h-3.5" />
+                          <span>Save</span>
                         </button>
                         <button
                           onClick={() => setEditingPlatform(null)}
-                          className="px-3 py-1 rounded-lg text-xs font-mono bg-neutral-200 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono border border-[var(--border-glass)] text-[var(--text-secondary)] hover:text-white"
                         >
-                          Cancel
+                          <X className="w-3.5 h-3.5" />
+                          <span>Cancel</span>
                         </button>
                       </>
                     ) : (
                       <button
                         onClick={() => startEdit(acc)}
-                        className="px-3 py-1 rounded-lg text-xs font-mono bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-neutral-800 dark:text-neutral-200"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono border border-[var(--border-glass)] bg-[rgba(255,255,255,0.03)] hover:border-[var(--color-accent)] text-[var(--text-secondary)] hover:text-white transition-all"
                       >
-                        Configure
+                        <Settings2 className="w-3.5 h-3.5 text-[var(--color-accent)]" />
+                        <span>Configure</span>
                       </button>
                     )}
                   </div>
@@ -189,38 +214,46 @@ export default function DeveloperStatsTab({ token }: { token?: string }) {
 
                 {/* Edit Form or Read View */}
                 {isEditing ? (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-2 border-t border-neutral-100 dark:border-neutral-800">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-4 border-t border-[var(--border-glass)]">
                     <div>
-                      <label className="block text-xs font-mono text-neutral-500 mb-1">Username / Handle</label>
+                      <label className="block text-[11px] font-mono text-[var(--text-muted)] uppercase mb-1.5">
+                        Username / Handle
+                      </label>
                       <input
                         type="text"
                         value={editForm.username || ""}
                         onChange={(e) => setEditForm({ ...editForm, username: e.target.value })}
-                        className="w-full px-3 py-1.5 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-transparent text-sm"
+                        className="w-full px-3.5 py-2 rounded-xl border border-[var(--border-glass)] bg-[rgba(255,255,255,0.03)] text-sm text-white focus:outline-none focus:border-[var(--color-accent)]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-mono text-neutral-500 mb-1">Profile URL</label>
+                      <label className="block text-[11px] font-mono text-[var(--text-muted)] uppercase mb-1.5">
+                        Profile URL
+                      </label>
                       <input
                         type="text"
                         value={editForm.profileUrl || ""}
                         onChange={(e) => setEditForm({ ...editForm, profileUrl: e.target.value })}
-                        className="w-full px-3 py-1.5 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-transparent text-sm"
+                        className="w-full px-3.5 py-2 rounded-xl border border-[var(--border-glass)] bg-[rgba(255,255,255,0.03)] text-sm text-white focus:outline-none focus:border-[var(--color-accent)]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-mono text-neutral-500 mb-1">Fallback Solved Count</label>
+                      <label className="block text-[11px] font-mono text-[var(--text-muted)] uppercase mb-1.5">
+                        Snapshot Solved Count
+                      </label>
                       <input
                         type="number"
                         value={editForm.fallbackTotalSolved ?? ""}
                         onChange={(e) =>
                           setEditForm({ ...editForm, fallbackTotalSolved: e.target.value ? parseInt(e.target.value) : undefined })
                         }
-                        className="w-full px-3 py-1.5 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-transparent text-sm"
+                        className="w-full px-3.5 py-2 rounded-xl border border-[var(--border-glass)] bg-[rgba(255,255,255,0.03)] text-sm text-white focus:outline-none focus:border-[var(--color-accent)]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-mono text-neutral-500 mb-1">Fallback Rating</label>
+                      <label className="block text-[11px] font-mono text-[var(--text-muted)] uppercase mb-1.5">
+                        Snapshot Rating
+                      </label>
                       <input
                         type="number"
                         step="0.1"
@@ -228,11 +261,13 @@ export default function DeveloperStatsTab({ token }: { token?: string }) {
                         onChange={(e) =>
                           setEditForm({ ...editForm, fallbackRating: e.target.value ? parseFloat(e.target.value) : undefined })
                         }
-                        className="w-full px-3 py-1.5 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-transparent text-sm"
+                        className="w-full px-3.5 py-2 rounded-xl border border-[var(--border-glass)] bg-[rgba(255,255,255,0.03)] text-sm text-white focus:outline-none focus:border-[var(--color-accent)]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-mono text-neutral-500 mb-1">Fallback Repos / Badges</label>
+                      <label className="block text-[11px] font-mono text-[var(--text-muted)] uppercase mb-1.5">
+                        Snapshot Repos / Badges
+                      </label>
                       <input
                         type="number"
                         value={editForm.fallbackRepos ?? editForm.fallbackBadges ?? ""}
@@ -240,51 +275,52 @@ export default function DeveloperStatsTab({ token }: { token?: string }) {
                           const val = e.target.value ? parseInt(e.target.value) : undefined;
                           setEditForm({ ...editForm, fallbackRepos: val, fallbackBadges: val });
                         }}
-                        className="w-full px-3 py-1.5 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-transparent text-sm"
+                        className="w-full px-3.5 py-2 rounded-xl border border-[var(--border-glass)] bg-[rgba(255,255,255,0.03)] text-sm text-white focus:outline-none focus:border-[var(--color-accent)]"
                       />
                     </div>
-                    <div className="flex items-center gap-4 pt-5">
-                      <label className="flex items-center gap-2 cursor-pointer text-xs font-mono">
+                    <div className="flex items-center gap-5 pt-5">
+                      <label className="flex items-center gap-2 cursor-pointer text-xs font-mono text-[var(--text-secondary)]">
                         <input
                           type="checkbox"
                           checked={editForm.enabled ?? true}
                           onChange={(e) => setEditForm({ ...editForm, enabled: e.target.checked })}
-                          className="rounded"
+                          className="rounded accent-[var(--color-accent)]"
                         />
                         <span>Enabled</span>
                       </label>
-                      <label className="flex items-center gap-2 cursor-pointer text-xs font-mono">
+                      <label className="flex items-center gap-2 cursor-pointer text-xs font-mono text-[var(--text-secondary)]">
                         <input
                           type="checkbox"
                           checked={editForm.verified ?? false}
                           onChange={(e) => setEditForm({ ...editForm, verified: e.target.checked })}
-                          className="rounded"
+                          className="rounded accent-[var(--color-accent)]"
                         />
                         <span>Verified</span>
                       </label>
                     </div>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs font-mono text-neutral-500">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-[var(--border-glass)] text-xs font-mono text-[var(--text-muted)]">
                     <div>
                       <span>Handle: </span>
-                      <strong className="text-neutral-900 dark:text-neutral-200">{acc.username || "—"}</strong>
+                      <strong className="text-[var(--text-primary)]">{acc.username || "—"}</strong>
                     </div>
                     <div>
-                      <span>Fallback Solved: </span>
-                      <strong className="text-neutral-900 dark:text-neutral-200">
+                      <span>Snapshot Solved: </span>
+                      <strong className="text-[var(--text-primary)]">
                         {acc.fallbackTotalSolved !== undefined && acc.fallbackTotalSolved !== null ? acc.fallbackTotalSolved : "—"}
                       </strong>
                     </div>
                     <div>
-                      <span>Fallback Rating: </span>
-                      <strong className="text-neutral-900 dark:text-neutral-200">
+                      <span>Snapshot Rating: </span>
+                      <strong className="text-[var(--text-primary)]">
                         {acc.fallbackRating !== undefined && acc.fallbackRating !== null ? acc.fallbackRating : "—"}
                       </strong>
                     </div>
-                    <div>
+                    <div className="flex items-center gap-1.5">
+                      <Clock className="w-3 h-3 text-[var(--color-accent)]" />
                       <span>Last Synced: </span>
-                      <span className="text-neutral-400">
+                      <span className="text-[var(--text-secondary)]">
                         {acc.lastSyncedAt ? new Date(acc.lastSyncedAt).toLocaleString() : "Never"}
                       </span>
                     </div>

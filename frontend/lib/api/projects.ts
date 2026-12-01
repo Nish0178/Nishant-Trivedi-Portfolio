@@ -75,7 +75,7 @@ export async function fetchProjects(): Promise<UnifiedProject[]> {
   // 1. Attempt Spring Boot backend first
   try {
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 4000);
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
 
     const response = await fetch(getApiUrl("/api/projects"), {
       method: "GET",

@@ -22,18 +22,17 @@ export default function ProfileTab() {
 
   return (
     <div className="space-y-6">
-      {/* Sub-navigation pill bar */}
-      <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-xl bg-[#0e111a] border border-white/10 w-fit">
+      <div className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-full bg-[var(--bg-card)] border border-[var(--border-glass)] w-fit backdrop-blur-md">
         {PROFILE_SUBSECTIONS.map((item) => {
           const isActive = subSection === item.id;
           return (
             <button
               key={item.id}
               onClick={() => setSubSection(item.id)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer ${
+              className={`px-4 py-1.5 rounded-full text-xs font-mono transition-all cursor-pointer ${
                 isActive
-                  ? "bg-amber-500/15 border border-amber-500/40 text-amber-300 font-semibold shadow-sm"
-                  : "text-zinc-400 hover:text-zinc-200 hover:bg-white/5"
+                  ? "bg-[var(--color-accent)] text-white font-semibold shadow-sm"
+                  : "text-[var(--text-secondary)] hover:text-white hover:bg-white/5"
               }`}
             >
               {item.label}
@@ -42,7 +41,6 @@ export default function ProfileTab() {
         })}
       </div>
 
-      {/* Render selected subsection */}
       <div>
         {subSection === "core" && <CoreProfileTab />}
         {subSection === "about" && <AboutTab />}

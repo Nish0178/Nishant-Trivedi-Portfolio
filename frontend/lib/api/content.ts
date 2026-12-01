@@ -220,7 +220,7 @@ function getApiUrl(endpoint: string): string {
 export async function fetchPublicCmsContent(): Promise<PublicContentPayload> {
   try {
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 4000);
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
 
     const res = await fetch(getApiUrl("/api/content/all"), {
       method: "GET",

@@ -118,6 +118,14 @@ export default function AdminPage() {
     };
   }, [router, loadStats]);
 
+  // Sync saved portfolio theme accent in Studio
+  useEffect(() => {
+    const saved = localStorage.getItem("portfolio_theme_accent");
+    if (saved) {
+      document.documentElement.setAttribute("data-theme-accent", saved);
+    }
+  }, []);
+
   // Keyboard accessibility: ESC closes mobile drawer
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -155,7 +163,7 @@ export default function AdminPage() {
   const currentSection = SECTION_TITLES[activeTab] || { title: "Admin Studio", subtitle: "Control Workspace" };
 
   return (
-    <div className="min-h-screen bg-[var(--bg-dark)] text-[var(--text-primary)] flex overflow-x-hidden font-sans">
+    <div className="studio-theme min-h-screen bg-[var(--bg-dark)] text-[var(--text-primary)] flex overflow-x-hidden font-sans relative">
       {/* ========================================================================= */}
       {/* DESKTOP SIDEBAR */}
       {/* ========================================================================= */}

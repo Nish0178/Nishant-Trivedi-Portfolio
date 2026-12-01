@@ -1,58 +1,78 @@
 "use client";
 
 import React from "react";
+import { Image as ImageIcon, Film, CheckCircle2 } from "lucide-react";
+
+const VERIFIED_ASSETS = [
+  {
+    name: "Primary Hero Portrait",
+    path: "/images/nishant-hero-portrait.jpg",
+    role: "Primary Identity & Hero Visual",
+    type: "Image",
+  },
+  {
+    name: "Editorial Studio Collage",
+    path: "/images/nishant-editorial-collage.jpg",
+    role: "About Section Supporting Imagery",
+    type: "Image",
+  },
+  {
+    name: "Hero Walking Video Archive",
+    path: "/video/hero-walking.mp4",
+    role: "Archived Motion Asset",
+    type: "Video",
+  },
+];
 
 export default function MediaTab() {
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="pb-6 border-b border-white/10">
-        <div className="text-xs font-mono text-amber-500 uppercase tracking-wider mb-1">
-          ASSET REPOSITORY // PHASE 4
+      <div className="pb-6 border-b border-[var(--border-glass)]">
+        <div className="text-[11px] font-mono text-[var(--color-accent)] uppercase tracking-widest mb-1.5">
+          {"// MEDIA ASSET REGISTRY"}
         </div>
-        <h2 className="text-2xl sm:text-3xl font-serif text-white tracking-tight">
+        <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] tracking-tight">
           Media Asset Manager
         </h2>
-        <p className="text-xs font-mono text-zinc-400 mt-1">
-          Centralized asset staging, cloud media hosting, and portfolio file pipelines.
+        <p className="text-xs font-mono text-[var(--text-muted)] mt-1">
+          Verified personal identity portraits and static assets served via Next.js <code className="text-[var(--color-accent)]">/public</code>.
         </p>
       </div>
 
-      {/* Placeholder / Scope Boundary Card */}
-      <div className="p-8 rounded-xl bg-[#0d0f17] border border-white/10 space-y-6">
-        <div className="flex items-center space-x-3 text-amber-400 font-mono text-xs">
-          <span className="w-2 h-2 rounded-full bg-amber-400"></span>
-          <span>PHASE 4 SCHEDULED CAPABILITY</span>
-        </div>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {VERIFIED_ASSETS.map((asset) => (
+          <div
+            key={asset.path}
+            className="p-5 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-glass)] flex flex-col justify-between space-y-4 backdrop-blur-md"
+          >
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="p-2 rounded-lg bg-[rgba(255,255,255,0.04)] text-[var(--color-accent)]">
+                  {asset.type === "Image" ? <ImageIcon className="w-4 h-4" /> : <Film className="w-4 h-4" />}
+                </span>
+                <span className="inline-flex items-center gap-1 font-mono text-[10px] text-emerald-400 uppercase">
+                  <CheckCircle2 className="w-3 h-3" />
+                  Verified
+                </span>
+              </div>
 
-        <div className="space-y-3">
-          <h3 className="text-lg font-serif text-white">
-            Direct Cloud Media Management
-          </h3>
-          <p className="text-xs font-mono text-zinc-400 leading-relaxed max-w-2xl">
-            Static portfolio media, PDF documents, and demonstration videos are currently distributed through the optimized Next.js static asset pipeline under <code className="text-amber-300 font-mono">/public</code>.
-          </p>
-        </div>
+              {asset.type === "Image" && (
+                <div className="aspect-video w-full rounded-xl overflow-hidden border border-[var(--border-glass)] bg-black">
+                  <img src={asset.path} alt={asset.name} className="w-full h-full object-cover object-top" />
+                </div>
+              )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-white/5">
-          <div className="p-4 rounded-lg bg-[#121520] border border-white/5">
-            <div className="text-[11px] font-mono text-zinc-500 uppercase">CURRENT STORAGE</div>
-            <div className="text-sm font-mono text-white mt-1">Local /public Pipeline</div>
-            <div className="text-[11px] font-mono text-emerald-400 mt-2">● Active & Served</div>
+              <div>
+                <h3 className="font-heading text-base font-bold text-[var(--text-primary)]">{asset.name}</h3>
+                <p className="text-xs text-[var(--text-muted)] mt-0.5">{asset.role}</p>
+              </div>
+            </div>
+
+            <div className="pt-3 border-t border-[var(--border-glass)] font-mono text-[11px] text-[var(--text-secondary)] truncate">
+              {asset.path}
+            </div>
           </div>
-
-          <div className="p-4 rounded-lg bg-[#121520] border border-white/5">
-            <div className="text-[11px] font-mono text-zinc-500 uppercase">RESUME ARTIFACT</div>
-            <div className="text-sm font-mono text-white mt-1">PDF Engine v2.4</div>
-            <div className="text-[11px] font-mono text-zinc-400 mt-2">Direct download active</div>
-          </div>
-
-          <div className="p-4 rounded-lg bg-[#121520] border border-white/5">
-            <div className="text-[11px] font-mono text-zinc-500 uppercase">REMOTE S3 / R2 UPLOADS</div>
-            <div className="text-sm font-mono text-white mt-1">Phase 4 Integration</div>
-            <div className="text-[11px] font-mono text-amber-400 mt-2">Pending CMS Phase 4</div>
-          </div>
-        </div>
+        ))}
       </div>
     </div>
   );

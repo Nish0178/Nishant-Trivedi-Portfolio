@@ -19,53 +19,64 @@ import FooterReference from "@/app/components/footer/FooterReference";
 function PortfolioContent() {
   const { content } = useCmsContent();
 
+  const resumeHref = content.resume?.fileUrl || content.profile?.resumeUrl;
+  const resumeVisible = content.resume?.visible !== false;
+
+  // Map verified CMS about stats safely, filtering out any stale unverified strings
+  const rawAboutStats = content.about?.stats;
+  const verifiedAboutStats = Array.isArray(rawAboutStats) && rawAboutStats.length > 0
+    ? rawAboutStats
+        .filter((s) => !/12\+|2\+\s*years/i.test(`${s.number} ${s.label}`))
+        .map((s) => ({ number: s.number, label: s.label }))
+    : undefined;
+
   return (
     <div className="relative min-h-screen text-[var(--text-primary)]">
-      {/* Ambient background with drafting dot grid & geometric shapes */}
       <ReferenceBackground />
-
-      {/* Floating accent theme switcher */}
       <ThemeSwitcher />
 
-      {/* Sleek pill navigation bar */}
-      <Navbar resumeUrl={content.profile?.resumeUrl} />
+      <Navbar resumeUrl={resumeHref} resumeVisible={resumeVisible} />
 
       <main id="main-content">
-        {/* 01. Hero section */}
         <HeroReference
           name={content.profile?.name || "Nishant Trivedi"}
-          subRole={content.profile?.headline || "Full-Stack Developer • Android Developer"}
-          bio={content.profile?.bio}
-          resumeHref={content.profile?.resumeUrl || content.resume?.fileUrl}
+          bio={content.profile?.bio || content.hero?.bio}
+          resumeHref={resumeHref}
+          resumeVisible={resumeVisible}
+          availabilityStatus={content.settings?.availabilityStatus}
         />
 
-        {/* 02. About section */}
-        <AboutReference />
+        <AboutReference
+          bioParagraph1={content.about?.bioParagraph1}
+          bioParagraph2={content.about?.bioParagraph2}
+          education={content.education}
+          verifiedStats={verifiedAboutStats}
+        />
 
-        {/* 03. Skills & Technologies */}
-        <SkillsReference />
+        <SkillsReference cmsSkills={content.skills} />
 
-        {/* 04. Featured Projects */}
-        <ProjectsReference />
+        <ProjectsReference cmsProjects={content.projects} />
 
-        {/* 05. Experience timeline */}
-        <ExperienceReference />
+        <ExperienceReference cmsExperiences={content.experiences} />
 
-        {/* 06. Developer Activity & Coding Rigor */}
         <DeveloperActivity />
 
-        {/* 07. Key Achievements & Certifications */}
-        <AchievementsReference />
+        <AchievementsReference cmsAchievements={content.achievements} />
 
-        {/* 08. Beyond The Code (Authentic Interests) */}
         <PassionsReference />
 
-        {/* 09. Contact section */}
-        <ContactReference />
+        <ContactReference
+          email={content.settings?.email || content.profile?.email}
+          location={content.settings?.location || content.profile?.location}
+          socials={content.socials}
+        />
       </main>
 
-      {/* 10. Minimalist Footer */}
-      <FooterReference />
+      <FooterReference
+        name={content.profile?.name || "Nishant Trivedi"}
+        location={content.settings?.location || content.profile?.location || "Lucknow, India"}
+        socials={content.socials}
+      />
     </div>
   );
 }

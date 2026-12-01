@@ -12,27 +12,27 @@ interface PassionItem {
 
 const PASSIONS: PassionItem[] = [
   {
-    title: "Open Source Mentorship",
-    tag: "community.01 // git",
-    desc: "Guiding fellow developers through Git workflows, open-source pull requests, and collaborative code reviews. Fostering a welcoming culture for new contributors.",
+    title: "Open Source Collaboration",
+    tag: "community.01 // oss",
+    desc: "Leading campus open-source onboarding at Open Source Connect Global, reviewing pull requests, and guiding peer developers through clean Git workflows.",
     icon: <GitBranch className="passion-icon" />,
   },
   {
     title: "Algorithmic Rigor",
     tag: "logic.02 // dsa",
-    desc: "Analyzing algorithmic paradigms, tree traversals, dynamic programming, and space-time optimization in Java. Cultivating deep, structured mental discipline.",
+    desc: "Practicing data structures, dynamic programming, graphs, and tree traversals in Java to maintain sharp analytical problem-solving habits.",
     icon: <BrainCircuit className="passion-icon" />,
   },
   {
-    title: "Campus Leadership",
+    title: "Campus Tech Leadership",
     tag: "outreach.03 // campus",
-    desc: "Representing national technical festivals (Techkriti IIT Kanpur and IIT Guwahati), coordinating hackathons, and connecting student talent with technical opportunities.",
+    desc: "Representing national technical festivals like Techkriti (IIT Kanpur) and IIT Guwahati to encourage hackathon participation and peer workshops.",
     icon: <Users className="passion-icon" />,
   },
   {
-    title: "Multimodal AI Systems",
-    tag: "engineering.04 // ai",
-    desc: "Experimenting with synthetic co-founders, deterministic schema parsing, and generative video tools. Exploring how modern models augment software craftsmanship.",
+    title: "AI-Assisted Engineering",
+    tag: "workflows.04 // ai",
+    desc: "Exploring structured prompt chaining, deterministic JSON workflows, and multimodal media pipelines across Gemini and Claude tooling.",
     icon: <Sparkles className="passion-icon" />,
   },
 ];
@@ -46,9 +46,9 @@ export default function PassionsReference() {
 
       <div className="section-container">
         <div className="section-header">
-          <span className="section-tagline">{"// AUTHENTIC INTERESTS"}</span>
+          <span className="section-tagline">{"// BEYOND THE CODE"}</span>
           <h2 id="passions-heading" className="section-title">
-            Beyond The Code
+            What Drives My Work
           </h2>
         </div>
 

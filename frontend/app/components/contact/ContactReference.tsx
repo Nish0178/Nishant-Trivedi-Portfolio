@@ -3,20 +3,61 @@
 import React, { useState } from "react";
 import { Mail, MapPin, Send, CheckCircle2, Copy, Check } from "lucide-react";
 import { sendContactMessage } from "@/lib/api/contact";
+import { PERSONAL_INFO } from "@/lib/portfolio-data";
 
-export default function ContactReference() {
+interface SocialItem {
+  id?: number;
+  platform: string;
+  url: string;
+  icon?: string;
+}
+
+interface ContactProps {
+  email?: string;
+  location?: string;
+  socials?: SocialItem[];
+}
+
+function getSocialAbbr(platform: string): string {
+  const lower = platform.toLowerCase();
+  if (lower.includes("github")) return "GH";
+  if (lower.includes("linkedin")) return "IN";
+  if (lower.includes("leetcode")) return "LC";
+  if (lower.includes("hackerrank")) return "HR";
+  if (lower.includes("instagram")) return "IG";
+  return platform.slice(0, 2).toUpperCase();
+}
+
+export default function ContactReference({
+  email = PERSONAL_INFO.email,
+  location = PERSONAL_INFO.location,
+  socials,
+}: ContactProps) {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    subject: "New Portfolio Inquery",
+    subject: "New Portfolio Inquiry",
     message: "",
   });
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{ type: "success" | "error"; text: string } | null>(null);
   const [copied, setCopied] = useState(false);
 
+  const displayEmail = email || PERSONAL_INFO.email;
+  const displayLocation = location || `${PERSONAL_INFO.location} (${PERSONAL_INFO.timezone})`;
+  const displaySocials: SocialItem[] =
+    Array.isArray(socials) && socials.length > 0
+      ? socials
+      : [
+          { platform: "GitHub", url: PERSONAL_INFO.socials.github },
+          { platform: "LinkedIn", url: PERSONAL_INFO.socials.linkedin },
+          { platform: "LeetCode", url: PERSONAL_INFO.socials.leetcode },
+          { platform: "HackerRank", url: PERSONAL_INFO.socials.hackerrank },
+          { platform: "Instagram", url: PERSONAL_INFO.socials.instagram },
+        ];
+
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText("trivedinishant880@gmail.com");
+    navigator.clipboard.writeText(displayEmail);
     setCopied(true);
     setTimeout(() => setCopied(false), 2200);
   };
@@ -45,13 +86,13 @@ export default function ContactReference() {
       } else {
         setFeedback({
           type: "error",
-          text: res.message || "Failed to submit message. Please email directly at trivedinishant880@gmail.com",
+          text: res.message || `Failed to submit message. Please email directly at ${displayEmail}`,
         });
       }
     } catch {
       setFeedback({
         type: "error",
-        text: "Network error. Please email directly at trivedinishant880@gmail.com",
+        text: `Network error. Please email directly at ${displayEmail}`,
       });
     } finally {
       setSubmitting(false);
@@ -76,26 +117,28 @@ export default function ContactReference() {
           {/* Left Column: Direct Methods & Social Links */}
           <div className="contact-info">
             <div>
-              <h3 className="contact-intro-title">Let&apos;s build something exceptional</h3>
+              <h3 className="contact-intro-title">Let&apos;s build something dependable</h3>
               <p className="contact-intro-para mt-3">
-                I am open to software engineering internships, full-time engineering roles, and collaborative projects. Whether you want to discuss full-stack architecture, Android development, or just connect, send me a transmission.
+                I am open to software engineering internships, full-time roles, and collaborative engineering projects. Send a direct message below or connect through any verified profile.
               </p>
             </div>
 
             <div className="contact-methods">
-              {/* Email Card with Copy Button */}
               <div className="method-card">
-                <Mail className="method-icon" />
-                <div className="flex-1">
+                <Mail className="method-icon shrink-0" />
+                <div className="flex-1 min-w-0">
                   <span className="method-label">Direct Email</span>
                   <div className="flex items-center gap-2">
-                    <a href="mailto:trivedinishant880@gmail.com" className="method-val hover:text-[var(--color-accent)] transition-colors">
-                      trivedinishant880@gmail.com
+                    <a
+                      href={`mailto:${displayEmail}`}
+                      className="method-val hover:text-[var(--color-accent)] transition-colors truncate"
+                    >
+                      {displayEmail}
                     </a>
                     <button
                       type="button"
                       onClick={handleCopyEmail}
-                      className="p-1 rounded text-[var(--text-muted)] hover:text-white transition-colors"
+                      className="p-1 rounded text-[var(--text-muted)] hover:text-white transition-colors shrink-0"
                       title="Copy email to clipboard"
                       aria-label="Copy email address"
                     >
@@ -105,67 +148,33 @@ export default function ContactReference() {
                 </div>
               </div>
 
-              {/* Location Card */}
               <div className="method-card">
-                <MapPin className="method-icon" />
+                <MapPin className="method-icon shrink-0" />
                 <div>
                   <span className="method-label">Location</span>
-                  <div className="method-val">Lucknow, Uttar Pradesh, India (IST UTC+05:30)</div>
+                  <div className="method-val">{displayLocation}</div>
                 </div>
               </div>
             </div>
 
-            {/* Social Links Row */}
             <div>
               <span className="font-mono text-xs text-[var(--text-muted)] uppercase tracking-wider block mb-3">
-                Verified Social Rails
+                Verified Profiles
               </span>
               <div className="social-links-row">
-                <a
-                  href="https://github.com/Nish0178"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-btn font-mono text-xs font-semibold"
-                  aria-label="GitHub Profile"
-                >
-                  GH
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/nishant-trivedi-363ba3249"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-btn font-mono text-xs font-semibold"
-                  aria-label="LinkedIn Profile"
-                >
-                  IN
-                </a>
-                <a
-                  href="https://leetcode.com/u/Nishant_trivedi01111/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-btn font-mono text-xs font-semibold"
-                  aria-label="LeetCode Profile"
-                >
-                  LC
-                </a>
-                <a
-                  href="https://www.hackerrank.com/profile/trivedinishant81"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-btn font-mono text-xs font-semibold"
-                  aria-label="HackerRank Profile"
-                >
-                  HR
-                </a>
-                <a
-                  href="https://www.instagram.com/nishant_trivedi.2111/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-btn font-mono text-xs font-semibold"
-                  aria-label="Instagram Profile"
-                >
-                  IG
-                </a>
+                {displaySocials.map((soc, sIdx) => (
+                  <a
+                    key={soc.id || sIdx}
+                    href={soc.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="social-btn font-mono text-xs font-semibold"
+                    aria-label={`${soc.platform} Profile`}
+                    title={soc.platform}
+                  >
+                    {getSocialAbbr(soc.platform)}
+                  </a>
+                ))}
               </div>
             </div>
           </div>
