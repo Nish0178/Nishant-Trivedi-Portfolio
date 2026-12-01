@@ -1,0 +1,89 @@
+"use client";
+
+import React from "react";
+import { EXPERIENCES, ExperienceData } from "@/lib/portfolio-data";
+import { Briefcase, Calendar, MapPin } from "lucide-react";
+
+interface ExperienceReferenceProps {
+  dynamicExperiences?: ExperienceData[];
+}
+
+export default function ExperienceReference({ dynamicExperiences }: ExperienceReferenceProps) {
+  const experiences = dynamicExperiences && dynamicExperiences.length > 0 ? dynamicExperiences : EXPERIENCES;
+
+  return (
+    <section className="py-20 relative" id="experience" aria-labelledby="experience-heading">
+      <div className="parallax-watermark" aria-hidden="true">
+        EXPERIENCE
+      </div>
+
+      <div className="section-container">
+        <div className="section-header">
+          <span className="section-tagline">{"// CAREER TIMELINE"}</span>
+          <h2 id="experience-heading" className="section-title">
+            Where I&apos;ve Contributed
+          </h2>
+        </div>
+
+        <div className="flex flex-col gap-6">
+          {experiences.map((exp, idx) => (
+            <div
+              key={exp.id || idx}
+              className="p-6 sm:p-8 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-glass)] backdrop-blur-md hover:border-[var(--color-accent)] transition-all"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[var(--border-glass)] mb-4">
+                <div>
+                  <h3 className="font-heading text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
+                    {exp.company}
+                  </h3>
+                  <div className="flex items-center gap-2 mt-1">
+                    <span className="font-mono text-xs font-semibold text-[var(--color-accent)] uppercase">
+                      {exp.role}
+                    </span>
+                    <span className="text-[var(--text-muted)]">•</span>
+                    <span className="font-mono text-xs text-[var(--text-muted)]">
+                      {exp.type}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3 font-mono text-xs text-[var(--text-muted)]">
+                  <span className="flex items-center gap-1">
+                    <Calendar className="w-3.5 h-3.5 text-[var(--color-accent)]" />
+                    {exp.period}
+                  </span>
+                  {exp.location && (
+                    <span className="flex items-center gap-1 hidden md:flex">
+                      <MapPin className="w-3.5 h-3.5" />
+                      {exp.location}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <ul className="flex flex-col gap-2 mb-4 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+                {exp.contributions.map((c, cIdx) => (
+                  <li key={cIdx} className="flex items-start gap-2">
+                    <span className="text-[var(--color-accent)] select-none">›</span>
+                    <span>{c}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[var(--border-glass)]">
+                {exp.technologies.map((tech, tIdx) => (
+                  <span
+                    key={tIdx}
+                    className="font-mono text-[11px] text-[var(--text-muted)] bg-[rgba(255,255,255,0.03)] border border-[var(--border-glass)] px-2.5 py-0.5 rounded-full"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

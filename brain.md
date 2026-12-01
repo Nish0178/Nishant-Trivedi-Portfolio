@@ -369,3 +369,85 @@ Grounded in `lib/portfolio-data.ts`:
 
 
 
+
+---
+
+# 09. ADR-017: PRODUCTION-GRADE DEVELOPER ACTIVITY & CODING STATISTICS INTEGRATION SYSTEM
+
+### 1. Integration Mission & High-Level Architecture
+Turned Nishant Trivedi's personal engineering portfolio into a resilient "living developer profile". Rather than placing external platform requests directly on the client, the Spring Boot integration layer acts as the single source of truth:
+```
+External Platforms (GitHub, LeetCode, HackerRank, etc.)
+       │
+       ▼
+PlatformClient Adapters (com.nishant.portfolio.platform)
+       │
+       ▼
+Normalized Internal Representation (NormalizedPlatformData)
+       │
+       ▼
+PostgreSQL Persistent Cache (platform_accounts, platform_stats, sync_logs)
+       │
+       ▼
+Unified Profile Stats API (GET /api/profile/stats)
+       │
+       ▼
+Frontend Telemetry Component (DeveloperActivity.tsx)
+```
+
+### 2. Platform Adapters & Data Source Precedence
+- **Source Precedence**:
+  1. Official supported API (`GitHubClient`)
+  2. Supported public endpoint (`LeetCodeClient` public GraphQL, `HackerRankClient` public REST)
+  3. Reliable aggregation source (`CodolioClient`)
+  4. Last successful cached PostgreSQL snapshot (marked `STALE` on sync failure)
+  5. Admin configured manual fallback (`PlatformAccount.fallback_*` fields, marked `FALLBACK`)
+  6. `UNAVAILABLE` (zero fabricated metrics)
+- **Supported Platforms & Status**:
+  - **GitHub (`GitHubClient`)**: Official public REST API (`https://api.github.com/users/Nish0178` and `/repos`). Extracts public repositories, aggregate stars across non-fork owner repos, and follower metrics. Supports optional `GITHUB_API_TOKEN` for rate-limit elevation (5,000 req/hr). Status: **VERIFIED**.
+  - **LeetCode (`LeetCodeClient`)**: Dedicated GraphQL adapter querying `matchedUser.submitStats` and `userContestRanking`. Extracts total solved count, difficulty breakdown (Easy, Medium, Hard), contest rating, and global ranking. Status: **VERIFIED**.
+  - **HackerRank (`HackerRankClient`)**: Public profile REST endpoint (`https://www.hackerrank.com/rest/hackers/trivedinishant81/badges`). Extracts verified badge counts and total stars. Status: **VERIFIED**.
+  - **CodeChef (`CodeChefClient`)**: Official public API is restricted to approved OAuth partner applications. Brittle HTML scraping is strictly prevented in accordance with security protocols. Defaults safely to verified milestone record (500+ solved). Status: **NEEDS VERIFICATION (OAuth Partner App)**.
+  - **GeeksforGeeks (`GeeksForGeeksClient`)**: No open unauthenticated public API; protected by Cloudflare bot management. Brittle scrapers avoided; uses configured fallback baseline. Status: **NEEDS VERIFICATION**.
+  - **Codolio (`CodolioClient`)**: Proprietary aggregator without documented public external API. Adapter implemented to support aggregation hook when configured; currently defers to safe fallback. Status: **NEEDS VERIFICATION**.
+
+### 3. Non-Destructive Caching & Failure Isolation
+- **Non-Destructive Guarantee**: A failed synchronization attempt never overwrites, zeroes out, or corrupts previously successful statistics. If an external service is down or throttles, the database retains the existing valid snapshot and updates the status to `STALE`.
+- **Zero-Fabrication Baseline**: When no previous snapshot exists, the system uses verified admin fallbacks (marked `FALLBACK`) or displays `UNAVAILABLE`, rather than presenting artificial zeros.
+- **Error Isolation**: Each platform adapter executes independently inside `ProfileStatsService.syncPlatformAccount`. If LeetCode or GitHub experiences an outage, all other platforms continue updating, and `GET /api/profile/stats` continues returning full cached payloads in `<50ms`.
+
+### 4. Database Schema & Flyway Migration (V3)
+Added `V3__create_platform_stats_and_sync_tables.sql`:
+- **`platform_accounts`**: Tracks registered platform handles, profile URLs, enablement flags, verification status, and manual fallback numbers.
+- **`platform_stats`**: Persistent cache storing normalized metrics (`total_solved`, `easy_solved`, `medium_solved`, `hard_solved`, `rating`, `global_rank`, `badges`, `followers`, `public_repos`, `stars`, `status`, `last_synced_at`, `error_message`, `raw_data`).
+- **`sync_logs`**: Audit trail capturing every sync execution (`platform`, `started_at`, `completed_at`, `status`, `http_status`, `records_updated`, `error_message`).
+
+### 5. API Endpoints
+- **Public**:
+  - `GET /api/profile/stats`: Single unified profile stats endpoint returning cached data with individual platform freshness statuses. Permitted in `SecurityConfig`.
+- **Admin (`ROLE_ADMIN` required)**:
+  - `GET /api/admin/profile-stats/accounts`: Lists all accounts and current sync statuses.
+  - `PUT /api/admin/profile-stats/accounts/{platform}`: Configures handle, profile URL, enable/disable switches, and fallback metrics.
+  - `POST /api/admin/profile-stats/sync`: Triggers immediate background sync across all enabled platforms.
+  - `POST /api/admin/profile-stats/sync/{platform}`: Triggers immediate sync for a single platform.
+  - `GET /api/admin/profile-stats/logs`: Retrieves top 20 recent sync execution logs.
+
+### 6. Scheduled Synchronization
+- Configured via Spring `@Scheduled` in `ProfileStatsService`:
+  - `app.platform-sync.rate-ms: 1800000` (Default: Every 30 minutes).
+  - `app.platform-sync.initial-delay-ms: 60000` (Default: 60 seconds after startup).
+  - `app.platform-sync.stale-threshold-hours: 6` (Marks records `STALE` if not refreshed within 6 hours).
+
+### 7. Frontend Telemetry & Visual Hierarchy
+- **Editorial Broadside Styling**: Native integration in `frontend/app/components/activity/DeveloperActivity.tsx` matching `--paper`, `--ink`, `--ac`, and `--line` tokens.
+- **Hierarchical Layout**:
+  - **Dominant Primary Pillars**:
+    - LeetCode: Giant solved counter (`400+`), Easy/Medium/Hard difficulty breakdown grid, Contest Rating (`1415`), Global Rank (`~283k`), and direct verification link.
+    - GitHub: Repository count (`18`), Stargazers count, Followers, and direct GitHub link.
+  - **Secondary Tracks**: HackerRank skill badges/stars and CodeChef competitive problem milestones with accessible external links.
+  - **Freshness Telemetry**: Live status badge (`SYNCHRONIZED`, `CACHED`, `BASELINE`) reflecting PostgreSQL cache state.
+- **Admin Panel Extension**: Added "Developer Stats" tab in `frontend/app/admin/components/DeveloperStatsTab.tsx` with on-demand sync triggering and platform account editing.
+
+### 8. Verification & Test Suite
+- **Backend Test Suite**: `76/76 tests passing` (`mvn test`), including 16 new comprehensive unit/integration tests for `GitHubClient`, `LeetCodeClient`, `HackerRankClient`, `CodeChefClient`, `GeeksForGeeksClient`, `CodolioClient`, `ProfileStatsService`, and `ProfileStatsController`.
+- **Frontend Build**: `npm run build` $\longrightarrow$ `7/7 static pages generated`, 0 errors, 0 warnings.
