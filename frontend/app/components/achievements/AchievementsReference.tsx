@@ -3,6 +3,7 @@
 import React, { useMemo } from "react";
 import { ACHIEVEMENTS, CERTIFICATIONS, AchievementData } from "@/lib/portfolio-data";
 import { Trophy, Award, CheckCircle2 } from "lucide-react";
+import { RevealOnScroll, StaggerGroup, StaggerItem } from "../motion/MotionPrimitives";
 
 interface CmsAchievementInput {
   id?: number;
@@ -39,19 +40,21 @@ export default function AchievementsReference({ cmsAchievements }: AchievementsR
       </div>
 
       <div className="section-container">
-        <div className="section-header">
+        <RevealOnScroll className="section-header">
           <span className="section-tagline">{"// MILESTONES & CREDENTIALS"}</span>
           <h2 id="achievements-heading" className="section-title">
             Key Achievements
           </h2>
-        </div>
+        </RevealOnScroll>
 
         {/* Milestone Cards Grid */}
-        <div className="achievements-grid">
+        <StaggerGroup className="achievements-grid">
           {achievements.map((item, idx) => (
-            <div key={item.id || idx} className="achievement-card">
-              <div className="flex items-center justify-between mb-3">
-                <Trophy className="achievement-icon" />
+            <StaggerItem key={`${item.id || "ach"}-${idx}`} className="achievement-card">
+              <div className="flex items-center justify-between mb-4">
+                <div className="w-10 h-10 rounded-xl bg-[var(--color-accent-subtle)] border border-[var(--border-glass-glow)] flex items-center justify-center">
+                  <Trophy className="achievement-icon !mb-0 !w-5 !h-5" />
+                </div>
                 {item.year && (
                   <span className="font-mono text-xs text-[var(--color-accent)] font-semibold">
                     {item.year}
@@ -64,12 +67,12 @@ export default function AchievementsReference({ cmsAchievements }: AchievementsR
                 {item.issuerOrVenue ? ` · ${item.issuerOrVenue}` : ""}
               </div>
               <p className="achievement-desc">{item.description}</p>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGroup>
 
         {/* Verified Certifications */}
-        <div className="mt-12 pt-10 border-t border-[var(--border-glass)]">
+        <RevealOnScroll delay={0.12} className="mt-12 pt-10 border-t border-[var(--border-glass)]">
           <h3 className="font-heading text-xl font-bold text-[var(--text-primary)] mb-6 flex items-center gap-2">
             <Award className="w-5 h-5 text-[var(--color-accent)]" />
             <span>Verified Credentials &amp; Certifications</span>
@@ -77,7 +80,10 @@ export default function AchievementsReference({ cmsAchievements }: AchievementsR
 
           <div className="certs-grid">
             {CERTIFICATIONS.map((cert, cIdx) => (
-              <div key={cIdx} className="cert-item flex flex-col justify-between">
+              <div
+                key={cIdx}
+                className="cert-item flex flex-col justify-between hover:border-[var(--border-glass-glow)] transition-colors"
+              >
                 <div>
                   <h4 className="cert-name">{cert.name}</h4>
                   <div className="flex items-center justify-between mt-2 pt-2 border-t border-[var(--border-glass)]">
@@ -91,7 +97,7 @@ export default function AchievementsReference({ cmsAchievements }: AchievementsR
               </div>
             ))}
           </div>
-        </div>
+        </RevealOnScroll>
       </div>
     </section>
   );

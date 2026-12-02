@@ -1,7 +1,9 @@
 "use client";
 
 import React from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Briefcase, Mail } from "lucide-react";
+import { EASING, DURATION } from "../../lib/motion";
 
 interface HeroProps {
   name?: string;
@@ -18,51 +20,80 @@ export default function HeroReference({
   resumeVisible = true,
   availabilityStatus,
 }: HeroProps) {
+  const prefersReduced = useReducedMotion();
   const nameParts = name.trim().split(/\s+/);
   const firstName = nameParts[0] || "Nishant";
   const lastName = nameParts.slice(1).join(" ") || "Trivedi";
 
+  const anim = (delay: number, y = 18) =>
+    prefersReduced
+      ? {}
+      : {
+          initial: { opacity: 0, y },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: DURATION.cinematic, delay, ease: EASING.cinematic },
+        };
+
   return (
     <section className="hero-section" id="hero" aria-label="Hero Section">
       {/* Background Watermark Title */}
-      <div className="parallax-watermark" aria-hidden="true">
+      <motion.div
+        className="parallax-watermark"
+        aria-hidden="true"
+        initial={prefersReduced ? false : { opacity: 0, scale: 0.98 }}
+        animate={prefersReduced ? undefined : { opacity: 1, scale: 1 }}
+        transition={{ duration: 1.4, ease: EASING.cinematic }}
+      >
         PORTFOLIO
-      </div>
+      </motion.div>
 
       <div className="hero-grid">
         {/* Left Typography & Content */}
         <div className="hero-left-content">
           {availabilityStatus && (
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(255,255,255,0.03)] border border-[var(--border-glass)] w-fit font-mono text-[11px] uppercase tracking-wider text-[var(--text-secondary)]">
+            <motion.div
+              {...anim(0.05, 12)}
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(255,255,255,0.03)] border border-[var(--border-glass)] w-fit font-mono text-[11px] uppercase tracking-wider text-[var(--text-secondary)]"
+            >
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               <span>{availabilityStatus}</span>
-            </div>
+            </motion.div>
           )}
 
-          <div>
+          <motion.div {...anim(0.14, 22)}>
             <h1 className="hero-greeting">Hi, I&apos;m</h1>
             <h2 className="hero-name">
               <span>{firstName} </span>
               <span className="text-[var(--color-accent)]">{lastName}</span>
             </h2>
-          </div>
+          </motion.div>
 
-          <div className="hero-role-pills">
+          <motion.div {...anim(0.24, 16)} className="hero-role-pills">
             <span className="hero-role-pill">Full-Stack Developer</span>
             <span className="text-[var(--text-muted)]">•</span>
             <span className="hero-role-pill">Android Developer</span>
-          </div>
+          </motion.div>
 
-          <p className="hero-description">{bio}</p>
+          <motion.p {...anim(0.32, 16)} className="hero-description">
+            {bio}
+          </motion.p>
 
-          <div className="hero-cta-group">
-            <a href="#work" className="btn-primary" aria-label="View Featured Projects">
+          <motion.div {...anim(0.4, 16)} className="hero-cta-group">
+            <motion.a
+              whileHover={prefersReduced ? undefined : { y: -2, scale: 1.02 }}
+              whileTap={prefersReduced ? undefined : { scale: 0.98 }}
+              href="#work"
+              className="btn-primary"
+              aria-label="View Featured Projects"
+            >
               <Briefcase className="w-4 h-4" />
               <span>View Projects</span>
-            </a>
+            </motion.a>
 
             {resumeVisible && resumeHref && (
-              <a
+              <motion.a
+                whileHover={prefersReduced ? undefined : { y: -2, scale: 1.02 }}
+                whileTap={prefersReduced ? undefined : { scale: 0.98 }}
                 href={resumeHref}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -71,50 +102,63 @@ export default function HeroReference({
               >
                 <span>View Resume</span>
                 <ArrowUpRight className="w-4 h-4 text-[var(--color-accent)]" />
-              </a>
+              </motion.a>
             )}
 
-            <a href="#contact" className="btn-secondary" aria-label="Contact Nishant Trivedi">
+            <motion.a
+              whileHover={prefersReduced ? undefined : { y: -2, scale: 1.02 }}
+              whileTap={prefersReduced ? undefined : { scale: 0.98 }}
+              href="#contact"
+              className="btn-secondary"
+              aria-label="Contact Nishant Trivedi"
+            >
               <Mail className="w-4 h-4 text-[var(--color-accent)]" />
               <span>Contact Me</span>
-            </a>
-          </div>
+            </motion.a>
+          </motion.div>
         </div>
 
         {/* Center/Right Primary Transparent Portrait Asset */}
-        <div className="hero-portrait-layer">
+        <motion.div
+          className="hero-portrait-layer"
+          initial={prefersReduced ? false : { opacity: 0, y: 18, scale: 0.98 }}
+          animate={prefersReduced ? undefined : { opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 1.05, delay: 0.18, ease: EASING.cinematic }}
+        >
           <div className="portrait-wrapper">
-            <div className="portrait-glow" aria-hidden="true" />
-            <div className="portrait-arc" aria-hidden="true" />
             <img
-              src="/images/nishant-hero-portrait.jpg"
+              src="/images/nishant-hero-portrait.jpg?v=2"
               alt="Nishant Trivedi — Full-Stack Developer & Android Developer"
               className="portrait-image"
               loading="eager"
             />
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {/* Editorial Role Badge at Bottom Right */}
-      <div className="hero-right-badge hidden lg:flex" aria-hidden="true">
+      <motion.div
+        {...anim(0.5, 12)}
+        className="hero-right-badge hidden lg:flex"
+        aria-hidden="true"
+      >
         <span className="hero-right-badge-tag">{"// B.TECH CSE · SOFTWARE ENGINEER"}</span>
         <div className="hero-right-badge-main">
           <span>FULL-STACK</span>
           <br />
           <span className="text-[var(--color-accent)]">ANDROID DEVELOPER</span>
         </div>
-      </div>
+      </motion.div>
 
       {/* Scroll Down Mouse Indicator */}
-      <div className="scroll-down-hint">
+      <motion.div {...anim(0.6, 10)} className="scroll-down-hint">
         <a href="#about" className="flex flex-col items-center gap-1 text-inherit" aria-label="Scroll to About section">
           <div className="scroll-mouse">
             <div className="scroll-wheel" />
           </div>
           <span className="scroll-text">SCROLL DOWN</span>
         </a>
-      </div>
+      </motion.div>
     </section>
   );
 }

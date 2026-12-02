@@ -2,7 +2,9 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Menu, X, FileText } from "lucide-react";
+import { EASING } from "../../lib/motion";
 
 interface NavItem {
   id: string;
@@ -69,6 +71,7 @@ export default function Navbar({
     });
   };
 
+  const prefersReduced = useReducedMotion();
   const effectiveResumeUrl = resumeVisible && resumeUrl ? resumeUrl : undefined;
 
   return (
@@ -91,7 +94,18 @@ export default function Navbar({
                   href={item.href}
                   className={`nav-pill ${isActive ? "active" : ""}`}
                 >
-                  {item.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId={prefersReduced ? undefined : "navActivePill"}
+                      className="nav-active-pill"
+                      transition={{
+                        type: "spring",
+                        stiffness: 380,
+                        damping: 32,
+                      }}
+                    />
+                  )}
+                  <span className="relative z-10">{item.label}</span>
                 </a>
               );
             })}

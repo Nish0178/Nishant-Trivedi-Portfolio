@@ -53,6 +53,7 @@ export function normalizeProjectData(raw: Record<string, any>): UnifiedProject {
     source: raw.source || (raw.curated ? "curated" : "github"),
     technologies: techList,
     features: Array.isArray(raw.features) ? raw.features : undefined,
+    imageUrl: raw.imageUrl ? String(raw.imageUrl) : null,
     recognition: raw.recognition ? String(raw.recognition) : undefined,
     architecture: raw.architecture || undefined,
     telemetry: raw.telemetry || undefined,

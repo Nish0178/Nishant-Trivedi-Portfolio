@@ -1,8 +1,11 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Code, Smartphone, Sparkles, Terminal, GraduationCap } from "lucide-react";
 import { PERSONAL_INFO } from "@/lib/portfolio-data";
+import { RevealOnScroll, StaggerGroup, StaggerItem } from "../motion/MotionPrimitives";
+import { EASING, DURATION } from "../../lib/motion";
 
 const ROTATING_WORDS = ["Engineer.", "Developer.", "Problem Solver.", "Builder."];
 
@@ -82,41 +85,53 @@ export default function AboutReference({
       <div className="section-container">
         <div className="about-grid">
           {/* Left Column: Supporting Editorial Imagery (Used exclusively here) */}
-          <div className="about-portrait-wrap">
+          <RevealOnScroll className="about-portrait-wrap" scale={0.97} y={24}>
             <img
               src="/images/nishant-editorial-collage.jpg"
               alt="Nishant Trivedi — Supporting Editorial Portrait Collection"
               className="about-portrait"
               loading="lazy"
             />
-          </div>
+          </RevealOnScroll>
 
           {/* Right Column: Editorial Narrative & Pillars */}
           <div className="about-content">
             {/* Title + Rotating Tagline */}
-            <div className="about-title-block">
+            <RevealOnScroll className="about-title-block" y={20}>
               <h2 id="about-heading" className="about-heading-title">
-                ABOUT <span className="text-[var(--color-accent)]">ME.</span>
+                <span>ABOUT</span>
+                <span className="text-[var(--color-accent)]">ME.</span>
               </h2>
               <div className="about-rotating-badge">
-                <span>{ROTATING_WORDS[wordIndex]}</span>
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={ROTATING_WORDS[wordIndex]}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.28, ease: EASING.cinematic }}
+                  >
+                    {ROTATING_WORDS[wordIndex]}
+                  </motion.span>
+                </AnimatePresence>
+                <span className="about-rotating-line" aria-hidden="true" />
               </div>
-            </div>
+            </RevealOnScroll>
 
             {/* Narrative Bio */}
-            <div className="space-y-4">
+            <RevealOnScroll delay={0.08} className="space-y-4">
               <p className="about-bio-para">{primaryBio}</p>
               {secondaryBio && <p className="text-base text-[var(--text-muted)] leading-relaxed">{secondaryBio}</p>}
-            </div>
+            </RevealOnScroll>
 
             {/* Verified Education Block */}
-            <div className="p-5 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-glass)] space-y-3">
+            <RevealOnScroll delay={0.12} className="p-5 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-glass)] space-y-3 hover:border-[var(--border-glass-glow)] transition-colors">
               <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[var(--color-accent)]">
                 <GraduationCap className="w-4 h-4" />
                 <span>{"// EDUCATION"}</span>
               </div>
               {eduList.map((edu, i) => (
-                <div key={edu.id || i} className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <div key={`${edu.id || "edu"}-${i}`} className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                   <div>
                     <h3 className="font-heading text-base font-bold text-[var(--text-primary)]">{edu.degree}</h3>
                     <p className="text-sm text-[var(--text-secondary)]">
@@ -130,45 +145,45 @@ export default function AboutReference({
                   <span className="font-mono text-xs text-[var(--text-muted)] shrink-0">{edu.period}</span>
                 </div>
               ))}
-            </div>
+            </RevealOnScroll>
 
             {/* 4 Core Pillars Grid */}
-            <div className="about-pillars-grid">
-              <div className="about-pillar-card">
+            <StaggerGroup className="about-pillars-grid">
+              <StaggerItem className="about-pillar-card">
                 <Code className="about-pillar-icon" />
                 <h3 className="about-pillar-title">FULL-STACK</h3>
                 <p className="about-pillar-desc">
                   Building scalable web applications and REST microservices with Next.js, React, Node.js, and Spring Boot.
                 </p>
-              </div>
+              </StaggerItem>
 
-              <div className="about-pillar-card">
+              <StaggerItem className="about-pillar-card">
                 <Smartphone className="about-pillar-icon" />
                 <h3 className="about-pillar-title">ANDROID</h3>
                 <p className="about-pillar-desc">
                   Developing cross-platform and mobile-ready client interfaces with structured state and responsive performance.
                 </p>
-              </div>
+              </StaggerItem>
 
-              <div className="about-pillar-card">
+              <StaggerItem className="about-pillar-card">
                 <Sparkles className="about-pillar-icon" />
                 <h3 className="about-pillar-title">AI WORKFLOWS</h3>
                 <p className="about-pillar-desc">
                   Engineering multi-pass AI prompt chaining, deterministic JSON schemas, and multimodal asset pipelines.
                 </p>
-              </div>
+              </StaggerItem>
 
-              <div className="about-pillar-card">
+              <StaggerItem className="about-pillar-card">
                 <Terminal className="about-pillar-icon" />
                 <h3 className="about-pillar-title">CORE SYSTEMS</h3>
                 <p className="about-pillar-desc">
                   Algorithmic rigor in Java, relational schema normalization in PostgreSQL/MySQL, and stateless JWT security.
                 </p>
-              </div>
-            </div>
+              </StaggerItem>
+            </StaggerGroup>
 
             {/* Quote Block with 9-dot Grid Accent */}
-            <div className="p-6 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-glass)] relative overflow-hidden">
+            <RevealOnScroll delay={0.16} className="p-6 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-glass)] relative overflow-hidden">
               <span className="font-serif italic text-4xl text-[var(--color-accent)] leading-none select-none block mb-2">
                 &ldquo;
               </span>
@@ -183,17 +198,17 @@ export default function AboutReference({
                   <span key={i} className="w-1.5 h-1.5 rounded-full bg-white" />
                 ))}
               </div>
-            </div>
+            </RevealOnScroll>
 
             {/* Compact Verified Stats Row */}
-            <div className="about-stats-row">
+            <RevealOnScroll delay={0.2} className="about-stats-row">
               {displayStats.map((st, idx) => (
                 <div key={idx} className="about-stat-item">
                   <span className="about-stat-number">{st.number}</span>
                   <span className="about-stat-label">{st.label}</span>
                 </div>
               ))}
-            </div>
+            </RevealOnScroll>
           </div>
         </div>
       </div>

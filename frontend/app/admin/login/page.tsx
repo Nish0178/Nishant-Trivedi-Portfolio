@@ -3,8 +3,10 @@
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { motion, useReducedMotion } from "motion/react";
 import { loginAdmin, verifyAdminSession } from "@/lib/api/admin";
 import { Lock, ArrowLeft, ShieldCheck, AlertCircle } from "lucide-react";
+import { EASING, DURATION } from "../../lib/motion";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -15,6 +17,7 @@ export default function AdminLoginPage() {
   const [verifying, setVerifying] = useState(true);
   const [isLocked, setIsLocked] = useState(false);
   const [lockoutCountdown, setLockoutCountdown] = useState<number | null>(null);
+  const prefersReduced = useReducedMotion();
 
   // If already authenticated, redirect to /admin directly
   useEffect(() => {
@@ -109,15 +112,22 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[var(--bg-dark)] text-[var(--text-primary)] flex flex-col justify-center items-center px-4 py-12 relative overflow-hidden">
+    <main className="studio-theme min-h-screen bg-[var(--bg-dark)] text-[var(--text-primary)] flex flex-col justify-center items-center px-4 py-12 relative overflow-hidden">
       {/* Background Ambience */}
       <div className="pinterest-dot-grid" />
       <div className="ambient-blob blob-accent-1" />
+      <div className="ambient-blob blob-accent-2" />
+      <div className="noise-overlay" />
 
-      <div className="w-full max-w-md relative z-10">
+      <motion.div
+        className="w-full max-w-md relative z-10"
+        initial={prefersReduced ? false : { opacity: 0, y: 20, scale: 0.98 }}
+        animate={prefersReduced ? undefined : { opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: DURATION.cinematic, ease: EASING.cinematic }}
+      >
         {/* Studio Branding */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full border border-[var(--border-glass)] bg-[rgba(255,255,255,0.03)] text-[var(--color-accent)] font-mono text-xs uppercase tracking-widest mb-4">
+          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full border border-[var(--border-glass)] bg-[rgba(255,255,255,0.03)] text-[var(--color-accent)] font-mono text-xs uppercase tracking-widest mb-4">
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>PORTFOLIO STUDIO · AUTHENTICATED ACCESS</span>
           </div>
@@ -130,7 +140,7 @@ export default function AdminLoginPage() {
         </div>
 
         {/* Login Card */}
-        <div className="bg-[var(--bg-card)] backdrop-blur-xl border border-[var(--border-glass)] rounded-2xl p-6 sm:p-8 shadow-2xl">
+        <div className="bg-[var(--bg-card)] backdrop-blur-xl border border-[var(--border-glass)] rounded-2xl p-6 sm:p-8 shadow-2xl hover:border-[var(--border-glass-hover)] transition-colors">
           <form onSubmit={handleSubmit} className="space-y-5">
             {error && (
               <div
@@ -232,7 +242,7 @@ export default function AdminLoginPage() {
         <p className="text-center text-[11px] font-mono text-[var(--text-muted)] mt-6">
           Protected studio workspace. Three consecutive failed attempts will trigger an automated lockout.
         </p>
-      </div>
+      </motion.div>
     </main>
   );
 }

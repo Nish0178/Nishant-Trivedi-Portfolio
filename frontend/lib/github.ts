@@ -83,6 +83,7 @@ export interface UnifiedProject {
   source: ProjectSource;
   technologies: string[];
   features?: string[];
+  imageUrl?: string | null;
   recognition?: string;
   architecture?: {
     overview: string;

@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { PERSONAL_INFO } from "@/lib/portfolio-data";
+import { RevealOnScroll } from "../motion/MotionPrimitives";
 
 interface SocialItem {
   id?: number;
@@ -32,7 +33,7 @@ export default function FooterReference({
 
   return (
     <footer className="footer">
-      <div className="footer-container">
+      <RevealOnScroll className="footer-container" y={14}>
         <div className="flex flex-col gap-1">
           <div className="footer-brand">
             <span>{name}</span>
@@ -49,7 +50,7 @@ export default function FooterReference({
           </a>
           {displaySocials.map((soc, idx) => (
             <a
-              key={soc.id || idx}
+              key={`${soc.id || soc.platform}-${idx}`}
               href={soc.url}
               target="_blank"
               rel="noopener noreferrer"
@@ -66,7 +67,7 @@ export default function FooterReference({
         <p className="footer-copy">
           &copy; {new Date().getFullYear()} {name}. All rights reserved.
         </p>
-      </div>
+      </RevealOnScroll>
     </footer>
   );
 }

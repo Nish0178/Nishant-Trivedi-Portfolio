@@ -11,6 +11,7 @@ import {
   Layers,
 } from "lucide-react";
 import { TECHNICAL_STACK } from "@/lib/portfolio-data";
+import { RevealOnScroll, StaggerGroup, StaggerItem } from "../motion/MotionPrimitives";
 
 export interface CmsSkillRecord {
   id?: number;
@@ -98,30 +99,36 @@ export default function SkillsReference({ cmsSkills }: { cmsSkills?: CmsSkillRec
       </div>
 
       <div className="section-container">
-        <div className="section-header">
+        <RevealOnScroll className="section-header">
           <span className="section-tagline">{"// EXPERTISE"}</span>
           <h2 id="skills-heading" className="section-title">
             Skills &amp; Technologies
           </h2>
-        </div>
+        </RevealOnScroll>
 
-        <div className="skills-grid">
-          {categories.map((cat) => (
-            <div key={cat.key} className="skills-card">
-              <div className="skills-card-header">
-                {cat.icon}
-                <h3 className="skills-card-title">{cat.title}</h3>
-              </div>
-              <div className="skills-tags-wrap">
-                {cat.items.map((item, tIdx) => (
-                  <span key={tIdx} className="skill-tag" title={item.desc || item.name}>
-                    {item.name}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
+        <StaggerGroup className="skills-grid">
+          {categories.map((cat, idx) => {
+            const isOddLast = categories.length % 2 === 1 && idx === categories.length - 1;
+            return (
+              <StaggerItem
+                key={cat.key}
+                className={`skills-card ${isOddLast ? "md:col-span-2" : ""}`}
+              >
+                <div className="skills-card-header">
+                  <div className="skills-card-icon-wrap">{cat.icon}</div>
+                  <h3 className="skills-card-title">{cat.title}</h3>
+                </div>
+                <div className="skills-tags-wrap">
+                  {cat.items.map((item, tIdx) => (
+                    <span key={tIdx} className="skill-tag" title={item.desc || item.name}>
+                      {item.name}
+                    </span>
+                  ))}
+                </div>
+              </StaggerItem>
+            );
+          })}
+        </StaggerGroup>
       </div>
     </section>
   );

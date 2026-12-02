@@ -18,6 +18,7 @@ import {
   Trophy,
   Award,
 } from "lucide-react";
+import { AnimatedCounter, RevealOnScroll } from "../motion/MotionPrimitives";
 
 function formatSyncTime(iso?: string): string | null {
   if (!iso) return null;
@@ -172,7 +173,7 @@ export default function DeveloperActivity() {
       </div>
 
       <div className="section-container">
-        <div className="section-header">
+        <RevealOnScroll className="section-header">
           <div className="flex items-center justify-between flex-wrap gap-2 mb-2">
             <span className="section-tagline">{"// DEVELOPER TELEMETRY"}</span>
             <div className="flex items-center gap-2 text-xs font-mono text-[var(--text-muted)]">
@@ -183,12 +184,12 @@ export default function DeveloperActivity() {
           <h2 id="dev-activity-title" className="section-title">
             Coding Activity &amp; Rigor
           </h2>
-        </div>
+        </RevealOnScroll>
 
         {/* Primary Hierarchy Grid: LeetCode & GitHub */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch mb-6">
+        <RevealOnScroll delay={0.08} className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch mb-6">
           {/* Primary Pillar 1: LeetCode */}
-          <article className="lg:col-span-7 rounded-2xl border border-[var(--border-glass)] bg-[var(--bg-card)] p-6 sm:p-8 flex flex-col justify-between backdrop-blur-md transition-all hover:border-[var(--color-accent)]">
+          <article className="lg:col-span-7 rounded-2xl border border-[var(--border-glass)] bg-[var(--bg-card)] p-6 sm:p-8 flex flex-col justify-between backdrop-blur-md transition-all duration-300 hover:border-[var(--border-glass-glow)] hover:bg-[var(--bg-card-hover)]">
             <div>
               <header className="flex items-center justify-between pb-4 border-b border-[var(--border-glass)] mb-6 flex-wrap gap-2">
                 <div className="flex items-center gap-2.5">
@@ -202,9 +203,9 @@ export default function DeveloperActivity() {
                 {renderStatusBadge("leetcode", lc.status, lc.lastSyncedAt)}
               </header>
 
-              <div className="mb-6">
+              <div className="mb-5">
                 <div className="font-heading font-extrabold text-5xl sm:text-7xl tracking-tighter text-[var(--text-primary)] leading-none">
-                  {lc.totalSolved !== undefined ? lc.totalSolved : 400}
+                  <AnimatedCounter value={lc.totalSolved !== undefined ? lc.totalSolved : 400} />
                   <span className="text-[var(--color-accent)]">+</span>
                 </div>
                 <p className="font-mono text-xs text-[var(--text-muted)] uppercase tracking-wider mt-2">
@@ -212,34 +213,47 @@ export default function DeveloperActivity() {
                 </p>
               </div>
 
-              {(lc.easy !== undefined || lc.medium !== undefined || lc.hard !== undefined) && (
-                <div className="grid grid-cols-3 gap-3 mb-6">
-                  <div className="p-3.5 rounded-xl border border-[var(--border-glass)] bg-[rgba(255,255,255,0.02)]">
-                    <span className="font-mono text-[10px] text-emerald-400 uppercase font-semibold block">
-                      Easy
-                    </span>
-                    <span className="font-heading font-bold text-xl text-[var(--text-primary)]">
-                      {lc.easy ?? "—"}
-                    </span>
+              {(lc.easy !== undefined || lc.medium !== undefined || lc.hard !== undefined) && (() => {
+                const easyVal = lc.easy ?? 0;
+                const medVal = lc.medium ?? 0;
+                const hardVal = lc.hard ?? 0;
+                const denom = Math.max(1, easyVal + medVal + hardVal);
+                return (
+                  <div className="space-y-3 mb-6">
+                    <div className="h-1.5 w-full rounded-full bg-white/5 overflow-hidden flex gap-0.5">
+                      <div className="h-full bg-emerald-400/80 transition-all duration-700" style={{ width: `${(easyVal / denom) * 100}%` }} />
+                      <div className="h-full bg-amber-400/80 transition-all duration-700" style={{ width: `${(medVal / denom) * 100}%` }} />
+                      <div className="h-full bg-rose-400/80 transition-all duration-700" style={{ width: `${(hardVal / denom) * 100}%` }} />
+                    </div>
+                    <div className="grid grid-cols-3 gap-3">
+                      <div className="p-3.5 rounded-xl border border-[var(--border-glass)] bg-[rgba(255,255,255,0.02)]">
+                        <span className="font-mono text-[10px] text-emerald-400 uppercase font-semibold block">
+                          Easy
+                        </span>
+                        <span className="font-heading font-bold text-xl text-[var(--text-primary)]">
+                          {lc.easy ?? "—"}
+                        </span>
+                      </div>
+                      <div className="p-3.5 rounded-xl border border-[var(--border-glass)] bg-[rgba(255,255,255,0.02)]">
+                        <span className="font-mono text-[10px] text-amber-400 uppercase font-semibold block">
+                          Medium
+                        </span>
+                        <span className="font-heading font-bold text-xl text-[var(--text-primary)]">
+                          {lc.medium ?? "—"}
+                        </span>
+                      </div>
+                      <div className="p-3.5 rounded-xl border border-[var(--border-glass)] bg-[rgba(255,255,255,0.02)]">
+                        <span className="font-mono text-[10px] text-rose-400 uppercase font-semibold block">
+                          Hard
+                        </span>
+                        <span className="font-heading font-bold text-xl text-[var(--text-primary)]">
+                          {lc.hard ?? "—"}
+                        </span>
+                      </div>
+                    </div>
                   </div>
-                  <div className="p-3.5 rounded-xl border border-[var(--border-glass)] bg-[rgba(255,255,255,0.02)]">
-                    <span className="font-mono text-[10px] text-amber-400 uppercase font-semibold block">
-                      Medium
-                    </span>
-                    <span className="font-heading font-bold text-xl text-[var(--text-primary)]">
-                      {lc.medium ?? "—"}
-                    </span>
-                  </div>
-                  <div className="p-3.5 rounded-xl border border-[var(--border-glass)] bg-[rgba(255,255,255,0.02)]">
-                    <span className="font-mono text-[10px] text-rose-400 uppercase font-semibold block">
-                      Hard
-                    </span>
-                    <span className="font-heading font-bold text-xl text-[var(--text-primary)]">
-                      {lc.hard ?? "—"}
-                    </span>
-                  </div>
-                </div>
-              )}
+                );
+              })()}
 
               <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-[var(--text-muted)] pb-2">
                 {lc.rating !== undefined && (
@@ -278,7 +292,7 @@ export default function DeveloperActivity() {
           </article>
 
           {/* Primary Pillar 2: GitHub */}
-          <article className="lg:col-span-5 rounded-2xl border border-[var(--border-glass)] bg-[var(--bg-card)] p-6 sm:p-8 flex flex-col justify-between backdrop-blur-md transition-all hover:border-[var(--color-accent)]">
+          <article className="lg:col-span-5 rounded-2xl border border-[var(--border-glass)] bg-[var(--bg-card)] p-6 sm:p-8 flex flex-col justify-between backdrop-blur-md transition-all duration-300 hover:border-[var(--border-glass-glow)] hover:bg-[var(--bg-card-hover)]">
             <div>
               <header className="flex items-center justify-between pb-4 border-b border-[var(--border-glass)] mb-6 flex-wrap gap-2">
                 <div className="flex items-center gap-2.5">
@@ -294,7 +308,7 @@ export default function DeveloperActivity() {
 
               <div className="mb-6">
                 <div className="font-heading font-extrabold text-5xl sm:text-7xl tracking-tighter text-[var(--text-primary)] leading-none">
-                  {gh.repositories !== undefined ? gh.repositories : 18}
+                  <AnimatedCounter value={gh.repositories !== undefined ? gh.repositories : 18} />
                 </div>
                 <p className="font-mono text-xs text-[var(--text-muted)] uppercase tracking-wider mt-2">
                   Public Repositories
@@ -307,7 +321,7 @@ export default function DeveloperActivity() {
                     Stars
                   </span>
                   <span className="font-heading font-bold text-xl text-[var(--text-primary)]">
-                    {gh.stars ?? 0}
+                    <AnimatedCounter value={gh.stars ?? 0} />
                   </span>
                 </div>
                 <div className="p-3.5 rounded-xl border border-[var(--border-glass)] bg-[rgba(255,255,255,0.02)]">
@@ -315,7 +329,7 @@ export default function DeveloperActivity() {
                     Followers
                   </span>
                   <span className="font-heading font-bold text-xl text-[var(--text-primary)]">
-                    {gh.followers ?? 0}
+                    <AnimatedCounter value={gh.followers ?? 0} />
                   </span>
                 </div>
               </div>
@@ -340,7 +354,7 @@ export default function DeveloperActivity() {
               </a>
             </footer>
           </article>
-        </div>
+        </RevealOnScroll>
 
         {/* Secondary Platforms Grid */}
         {secondaryPlatforms.length > 0 && (

@@ -168,8 +168,8 @@ export const FALLBACK_PUBLIC_CONTENT: PublicContentPayload = {
     maintenanceMode: false,
   },
   skills: [],
-  experiences: EXPERIENCES.map((e) => ({
-    id: 0,
+  experiences: EXPERIENCES.map((e, idx) => ({
+    id: idx + 1,
     period: e.period,
     company: e.company,
     role: e.role,
@@ -178,8 +178,8 @@ export const FALLBACK_PUBLIC_CONTENT: PublicContentPayload = {
     contributions: e.contributions.join("\n"),
     technologies: e.technologies.join(", "),
   })),
-  achievements: ACHIEVEMENTS.map((a) => ({
-    id: 0,
+  achievements: ACHIEVEMENTS.map((a, idx) => ({
+    id: idx + 1,
     title: a.title,
     badge: a.badge,
     issuerOrVenue: a.issuerOrVenue,
@@ -188,7 +188,7 @@ export const FALLBACK_PUBLIC_CONTENT: PublicContentPayload = {
   })),
   education: [
     {
-      id: 0,
+      id: 1,
       degree: PERSONAL_INFO.education.degree,
       institution: PERSONAL_INFO.education.institution,
       location: PERSONAL_INFO.education.location,

@@ -16,6 +16,7 @@ import {
   ShieldCheck,
   GitBranch,
 } from "lucide-react";
+import { AnimatedCounter } from "../../components/motion/MotionPrimitives";
 
 interface DashboardTabProps {
   stats: DashboardStats | null;
@@ -96,14 +97,14 @@ export default function DashboardTab({
           {/* Projects & Experience */}
           <div
             onClick={() => onNavigateTab("projects")}
-            className="p-6 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-glass)] hover:border-[var(--color-accent)] transition-all cursor-pointer group backdrop-blur-md"
+            className="p-6 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-glass)] hover:border-[var(--color-accent)] hover:-translate-y-0.5 transition-all cursor-pointer group backdrop-blur-md"
           >
             <div className="flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)] uppercase tracking-wider mb-3">
               <span>CONTENT</span>
               <ArrowUpRight className="w-3.5 h-3.5 text-[var(--color-accent)] opacity-70 group-hover:opacity-100 transition-opacity" />
             </div>
             <div className="font-heading text-3xl font-extrabold text-[var(--text-primary)]">
-              {stats !== null ? stats.totalProjects : "—"}
+              {stats !== null ? <AnimatedCounter value={stats.totalProjects} duration={750} /> : "—"}
               <span className="text-sm font-mono font-medium text-[var(--text-muted)] ml-2 uppercase">
                 Projects
               </span>
@@ -116,14 +117,14 @@ export default function DashboardTab({
           {/* Skills & Achievements */}
           <div
             onClick={() => onNavigateTab("skills")}
-            className="p-6 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-glass)] hover:border-[var(--color-accent)] transition-all cursor-pointer group backdrop-blur-md"
+            className="p-6 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-glass)] hover:border-[var(--color-accent)] hover:-translate-y-0.5 transition-all cursor-pointer group backdrop-blur-md"
           >
             <div className="flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)] uppercase tracking-wider mb-3">
               <span>STACK &amp; HONORS</span>
               <ArrowUpRight className="w-3.5 h-3.5 text-[var(--color-accent)] opacity-70 group-hover:opacity-100 transition-opacity" />
             </div>
             <div className="font-heading text-3xl font-extrabold text-[var(--text-primary)]">
-              {stats !== null ? stats.skillsCount : "—"}
+              {stats !== null ? <AnimatedCounter value={stats.skillsCount} duration={750} /> : "—"}
               <span className="text-sm font-mono font-medium text-[var(--text-muted)] ml-2 uppercase">
                 Skills
               </span>
@@ -136,14 +137,16 @@ export default function DashboardTab({
           {/* Unread Messages */}
           <div
             onClick={() => onNavigateTab("messages")}
-            className="p-6 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-glass)] hover:border-[var(--color-accent)] transition-all cursor-pointer group backdrop-blur-md"
+            className="p-6 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-glass)] hover:border-[var(--color-accent)] hover:-translate-y-0.5 transition-all cursor-pointer group backdrop-blur-md"
           >
             <div className="flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)] uppercase tracking-wider mb-3">
               <span>MESSAGES</span>
               <ArrowUpRight className="w-3.5 h-3.5 text-[var(--color-accent)] opacity-70 group-hover:opacity-100 transition-opacity" />
             </div>
             <div className="font-heading text-3xl font-extrabold text-[var(--text-primary)] flex items-center gap-2">
-              <span>{stats !== null ? stats.unreadMessages : "—"}</span>
+              <span>
+                {stats !== null ? <AnimatedCounter value={stats.unreadMessages} duration={750} /> : "—"}
+              </span>
               <span className="text-sm font-mono font-medium text-[var(--text-muted)] uppercase">New</span>
             </div>
             <div className="text-[11px] font-mono text-[var(--text-muted)] mt-2">

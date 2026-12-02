@@ -1,17 +1,31 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { useReducedMotion } from "motion/react";
 
 export default function ReferenceBackground() {
   const [scrollY, setScrollY] = useState(0);
+  const prefersReduced = useReducedMotion();
 
   useEffect(() => {
+    if (prefersReduced) return;
+
+    let rafId = 0;
     const handleScroll = () => {
-      setScrollY(window.scrollY);
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        setScrollY(window.scrollY);
+        rafId = 0;
+      });
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [prefersReduced]);
+
+  const offset = prefersReduced ? 0 : scrollY;
 
   return (
     <div className="ambient-bg" aria-hidden="true">
@@ -34,7 +48,7 @@ export default function ReferenceBackground() {
           style={{
             top: "14vh",
             left: "6%",
-            transform: `translateY(${scrollY * 0.08}px)`,
+            transform: `translate3d(0, ${offset * 0.08}px, 0) rotate(${offset * 0.015}deg)`,
           }}
           width="110"
           height="110"
@@ -57,7 +71,7 @@ export default function ReferenceBackground() {
           style={{
             top: "32vh",
             right: "10%",
-            transform: `translateY(${scrollY * -0.06}px)`,
+            transform: `translate3d(0, ${offset * -0.06}px, 0)`,
           }}
           width="36"
           height="36"
@@ -73,7 +87,7 @@ export default function ReferenceBackground() {
           style={{
             top: "70vh",
             left: "12%",
-            transform: `translateY(${scrollY * 0.1}px)`,
+            transform: `translate3d(0, ${offset * 0.1}px, 0) rotate(${offset * -0.02}deg)`,
           }}
           width="36"
           height="36"
@@ -97,7 +111,7 @@ export default function ReferenceBackground() {
           style={{
             top: "140vh",
             right: "8%",
-            transform: `translateY(${scrollY * -0.08}px)`,
+            transform: `translate3d(0, ${offset * -0.08}px, 0)`,
           }}
           width="30"
           height="60"
@@ -118,7 +132,7 @@ export default function ReferenceBackground() {
           style={{
             top: "220vh",
             left: "8%",
-            transform: `translateY(${scrollY * 0.07}px)`,
+            transform: `translate3d(0, ${offset * 0.07}px, 0)`,
           }}
           width="45"
           height="45"
@@ -138,7 +152,7 @@ export default function ReferenceBackground() {
           style={{
             top: "300vh",
             right: "12%",
-            transform: `translateY(${scrollY * -0.05}px)`,
+            transform: `translate3d(0, ${offset * -0.05}px, 0) rotate(${offset * 0.01}deg)`,
           }}
           width="70"
           height="70"

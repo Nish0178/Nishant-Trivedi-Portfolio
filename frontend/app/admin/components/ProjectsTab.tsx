@@ -997,6 +997,37 @@ export default function ProjectsTab() {
                 </div>
               </div>
 
+              {/* Live Public Card Preview */}
+              <div className="p-4 rounded-xl border border-white/10 bg-[#080a10] space-y-2.5">
+                <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-zinc-400">
+                  <span>{"// LIVE PUBLIC CARD PREVIEW"}</span>
+                  <span className="text-[var(--color-accent)]">
+                    {editingProject.category || "ENGINEERING PROJECT"}
+                  </span>
+                </div>
+                <div className="text-lg font-bold text-white">
+                  {editingProject.title || editingProject.name || "Untitled Project"}
+                </div>
+                <p className="text-xs text-zinc-400 line-clamp-2">
+                  {editingProject.description || editingProject.tagline || "Project summary appears here on the public expanding showcase."}
+                </p>
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {(editingProject.technologies || editingProject.language || "TypeScript")
+                    .split(",")
+                    .map((t) => t.trim())
+                    .filter(Boolean)
+                    .slice(0, 5)
+                    .map((t, i) => (
+                      <span
+                        key={i}
+                        className="text-[10px] font-mono px-2 py-0.5 rounded-full border border-white/10 bg-white/[0.04] text-zinc-200"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                </div>
+              </div>
+
               {/* Form Buttons */}
               <div className="pt-4 border-t border-white/10 flex items-center justify-end space-x-3">
                 <button

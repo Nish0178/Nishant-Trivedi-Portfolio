@@ -2,8 +2,10 @@
 
 import React, { useState } from "react";
 import { Mail, MapPin, Send, CheckCircle2, Copy, Check } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import { sendContactMessage } from "@/lib/api/contact";
 import { PERSONAL_INFO } from "@/lib/portfolio-data";
+import { RevealOnScroll } from "../motion/MotionPrimitives";
 
 interface SocialItem {
   id?: number;
@@ -36,9 +38,10 @@ export default function ContactReference({
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    subject: "New Portfolio Inquiry",
+    subject: "",
     message: "",
   });
+  const prefersReduced = useReducedMotion();
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{ type: "success" | "error"; text: string } | null>(null);
   const [copied, setCopied] = useState(false);
@@ -82,7 +85,7 @@ export default function ContactReference({
           type: "success",
           text: `Message received successfully! Thank you for reaching out, ${formData.name}. Nishant will get back to you as soon as possible.`,
         });
-        setFormData({ name: "", email: "", subject: "New Portfolio Inquiry", message: "" });
+        setFormData({ name: "", email: "", subject: "", message: "" });
       } else {
         setFeedback({
           type: "error",
@@ -106,16 +109,16 @@ export default function ContactReference({
       </div>
 
       <div className="section-container">
-        <div className="section-header">
+        <RevealOnScroll className="section-header">
           <span className="section-tagline">{"// LET'S COLLABORATE"}</span>
           <h2 id="contact-heading" className="section-title">
             Get In Touch
           </h2>
-        </div>
+        </RevealOnScroll>
 
         <div className="contact-grid">
           {/* Left Column: Direct Methods & Social Links */}
-          <div className="contact-info">
+          <RevealOnScroll delay={0.08} className="contact-info">
             <div>
               <h3 className="contact-intro-title">Let&apos;s build something dependable</h3>
               <p className="contact-intro-para mt-3">
@@ -164,7 +167,7 @@ export default function ContactReference({
               <div className="social-links-row">
                 {displaySocials.map((soc, sIdx) => (
                   <a
-                    key={soc.id || sIdx}
+                    key={`${soc.id || soc.platform}-${sIdx}`}
                     href={soc.url}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -177,10 +180,10 @@ export default function ContactReference({
                 ))}
               </div>
             </div>
-          </div>
+          </RevealOnScroll>
 
           {/* Right Column: Contact Form with Floating Labels */}
-          <div className="contact-form-container">
+          <RevealOnScroll delay={0.14} className="contact-form-container">
             <form onSubmit={handleSubmit} className="contact-form">
               <div className="form-row">
                 <div className="form-group">
@@ -219,7 +222,7 @@ export default function ContactReference({
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                 />
-                <label htmlFor="contact-subject">Subject</label>
+                <label htmlFor="contact-subject">Subject (Optional)</label>
               </div>
 
               <div className="form-group">
@@ -235,10 +238,16 @@ export default function ContactReference({
                 <label htmlFor="contact-message">Your Message</label>
               </div>
 
-              <button type="submit" disabled={submitting} className="form-submit-btn">
+              <motion.button
+                type="submit"
+                disabled={submitting}
+                className="form-submit-btn"
+                whileHover={prefersReduced ? undefined : { y: -2, scale: 1.01 }}
+                whileTap={prefersReduced ? undefined : { scale: 0.99 }}
+              >
                 <span>{submitting ? "Transmitting..." : "Send Message"}</span>
                 <Send className="w-4 h-4" />
-              </button>
+              </motion.button>
 
               {feedback && (
                 <div
@@ -253,7 +262,7 @@ export default function ContactReference({
                 </div>
               )}
             </form>
-          </div>
+          </RevealOnScroll>
         </div>
       </div>
     </section>

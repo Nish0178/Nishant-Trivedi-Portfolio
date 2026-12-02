@@ -3,6 +3,8 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { motion, useReducedMotion } from "motion/react";
+import { EASING } from "../lib/motion";
 import {
   AdminUser,
   DashboardStats,
@@ -80,6 +82,7 @@ export default function AdminPage() {
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [statsLoading, setStatsLoading] = useState(false);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const prefersReduced = useReducedMotion();
 
   const loadStats = useCallback(async () => {
     setStatsLoading(true);
@@ -164,6 +167,12 @@ export default function AdminPage() {
 
   return (
     <div className="studio-theme min-h-screen bg-[var(--bg-dark)] text-[var(--text-primary)] flex overflow-x-hidden font-sans relative">
+      {/* Studio Atmospheric Layer */}
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+        <div className="pinterest-dot-grid opacity-40" />
+        <div className="ambient-blob blob-accent-1 opacity-25" />
+      </div>
+
       {/* ========================================================================= */}
       {/* DESKTOP SIDEBAR */}
       {/* ========================================================================= */}
@@ -203,13 +212,20 @@ export default function AdminPage() {
                 key={item.id}
                 onClick={() => handleSelectTab(item.id)}
                 aria-current={isActive ? "page" : undefined}
-                className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-mono transition-all text-left cursor-pointer group ${
+                className={`relative w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-mono transition-colors text-left cursor-pointer group ${
                   isActive
-                    ? "bg-[var(--color-accent)] text-white font-medium shadow-md shadow-[var(--color-accent-glow)]"
+                    ? "text-white font-medium"
                     : "text-[var(--text-secondary)] hover:text-white hover:bg-[rgba(255,255,255,0.05)]"
                 }`}
               >
-                <div className="flex items-center gap-2.5 truncate">
+                {isActive && (
+                  <motion.span
+                    layoutId={prefersReduced ? undefined : "studioNavActivePill"}
+                    className="absolute inset-0 rounded-xl bg-[var(--color-accent)] shadow-md shadow-[var(--color-accent-glow)] -z-10"
+                    transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                  />
+                )}
+                <div className="flex items-center gap-2.5 truncate relative z-10">
                   <IconComponent
                     className={`w-4 h-4 shrink-0 transition-colors ${
                       isActive ? "text-white" : "text-[var(--text-muted)] group-hover:text-white"
@@ -219,7 +235,7 @@ export default function AdminPage() {
                 </div>
 
                 {unreadCount > 0 ? (
-                  <span className={`px-2 py-0.5 rounded-full text-[10px] shrink-0 font-mono font-bold ${
+                  <span className={`relative z-10 px-2 py-0.5 rounded-full text-[10px] shrink-0 font-mono font-bold ${
                     isActive ? "bg-white text-zinc-950" : "bg-[var(--color-accent)] text-white"
                   }`}>
                     {unreadCount}
@@ -328,7 +344,7 @@ export default function AdminPage() {
       {/* ========================================================================= */}
       {/* MAIN STUDIO VIEWPORT */}
       {/* ========================================================================= */}
-      <div className="flex-1 flex flex-col min-w-0 h-screen overflow-y-auto">
+      <div className="flex-1 flex flex-col min-w-0 h-screen overflow-y-auto relative z-10">
         {/* Studio Top Navigation Bar */}
         <header className="sticky top-0 z-20 border-b border-[var(--border-glass)] bg-[rgba(3,3,5,0.85)] backdrop-blur-xl px-5 sm:px-8 py-4 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
@@ -365,16 +381,23 @@ export default function AdminPage() {
 
         {/* Content Tabs Container */}
         <main className="flex-1 p-5 sm:p-8 max-w-6xl w-full mx-auto">
-          {activeTab === "dashboard" && <DashboardTab stats={stats} loading={statsLoading} onRefresh={loadStats} onNavigateTab={handleSelectTab} />}
-          {activeTab === "profile" && <ProfileTab />}
-          {activeTab === "projects" && <ProjectsTab />}
-          {activeTab === "experience" && <ExperienceTab />}
-          {activeTab === "skills" && <SkillsTab />}
-          {activeTab === "achievements" && <AchievementsTab />}
-          {activeTab === "messages" && <MessagesTab onMessagesChange={loadStats} />}
-          {activeTab === "stats" && <DeveloperStatsTab />}
-          {activeTab === "media" && <MediaTab />}
-          {activeTab === "settings" && <SettingsTab />}
+          <motion.div
+            key={activeTab}
+            initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+            animate={prefersReduced ? undefined : { opacity: 1, y: 0 }}
+            transition={{ duration: 0.25, ease: EASING.cinematic }}
+          >
+            {activeTab === "dashboard" && <DashboardTab stats={stats} loading={statsLoading} onRefresh={loadStats} onNavigateTab={handleSelectTab} />}
+            {activeTab === "profile" && <ProfileTab />}
+            {activeTab === "projects" && <ProjectsTab />}
+            {activeTab === "experience" && <ExperienceTab />}
+            {activeTab === "skills" && <SkillsTab />}
+            {activeTab === "achievements" && <AchievementsTab />}
+            {activeTab === "messages" && <MessagesTab onMessagesChange={loadStats} />}
+            {activeTab === "stats" && <DeveloperStatsTab />}
+            {activeTab === "media" && <MediaTab />}
+            {activeTab === "settings" && <SettingsTab />}
+          </motion.div>
         </main>
       </div>
     </div>
