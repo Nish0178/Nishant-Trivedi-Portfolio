@@ -187,4 +187,41 @@ class ContactServiceTest {
         assertEquals("SKIPPED_NOT_CONFIGURED", savedEntity.getEmailStatus());
         assertNotNull(savedEntity.getEmailError());
     }
+
+    @Test
+    @DisplayName("ContactService preserves persistence across independent partial and failed email states")
+    void testIndependentEmailStatesPreservePersistence() {
+        String[] statuses = {"SENT", "PARTIAL_OWNER_ONLY", "PARTIAL_VISITOR_ONLY", "FAILED"};
+        long idCounter = 300L;
+        for (String status : statuses) {
+            contactService.resetAbuseProtection();
+            long curId = ++idCounter;
+            ContactRequest request = new ContactRequest(
+                    "State Tester",
+                    "state" + curId + "@example.com",
+                    "Status " + status,
+                    "Checking " + status
+            );
+            ContactMessage savedEntity = new ContactMessage(
+                    "State Tester",
+                    "state" + curId + "@example.com",
+                    "Status " + status,
+                    "Checking " + status,
+                    "127.0.0.1"
+            );
+            savedEntity.setId(curId);
+
+            Mockito.when(repository.saveAndFlush(any(ContactMessage.class))).thenReturn(savedEntity);
+            Mockito.when(repository.save(any(ContactMessage.class))).thenReturn(savedEntity);
+            String diag = "SENT".equals(status) ? null : "Diagnostic detail for " + status;
+            Mockito.when(emailService.sendContactNotifications(any(ContactMessage.class)))
+                    .thenReturn(new EmailService.EmailDeliveryResult("SENT".equals(status), status, diag));
+
+            ContactResponse resp = contactService.saveContactMessage(request, "127.0.0.1");
+            assertTrue(resp.isSuccess());
+            assertEquals(curId, resp.getId());
+            assertEquals(status, savedEntity.getEmailStatus());
+        }
+        Mockito.verify(repository, Mockito.never()).delete(any(ContactMessage.class));
+    }
 }

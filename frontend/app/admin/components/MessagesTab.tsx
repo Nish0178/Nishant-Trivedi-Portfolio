@@ -14,6 +14,84 @@ interface MessagesTabProps {
 
 type MessageFilter = "ALL" | "UNREAD" | "READ";
 
+interface EmailDeliveryUiState {
+  ownerLabel: string;
+  ownerClass: string;
+  visitorLabel: string;
+  visitorClass: string;
+  badgeText: string;
+  badgeClass: string;
+  noticeTitle?: string;
+  noticeBody?: string;
+  noticeBoxClass?: string;
+}
+
+function getEmailDeliveryUiState(emailStatus?: string): EmailDeliveryUiState {
+  switch (emailStatus) {
+    case "SENT":
+      return {
+        ownerLabel: "OWNER NOTIFICATION SENT",
+        ownerClass: "text-emerald-400",
+        visitorLabel: "VISITOR ACKNOWLEDGEMENT SENT",
+        visitorClass: "text-emerald-400",
+        badgeText: "OWNER SENT · VISITOR SENT",
+        badgeClass: "bg-emerald-500/10 border-emerald-500/30 text-emerald-400",
+      };
+    case "PARTIAL_OWNER_ONLY":
+      return {
+        ownerLabel: "OWNER NOTIFICATION SENT",
+        ownerClass: "text-emerald-400",
+        visitorLabel: "VISITOR ACKNOWLEDGEMENT FAILED",
+        visitorClass: "text-amber-400",
+        badgeText: "OWNER SENT · VISITOR FAILED",
+        badgeClass: "bg-amber-500/10 border-amber-500/30 text-amber-300",
+        noticeTitle: "EMAIL NOTICE:",
+        noticeBody:
+          "Visitor acknowledgement could not be delivered. The enquiry was saved successfully and the owner notification was sent.",
+        noticeBoxClass: "bg-amber-500/10 border-amber-500/25 text-amber-200",
+      };
+    case "PARTIAL_VISITOR_ONLY":
+      return {
+        ownerLabel: "OWNER NOTIFICATION FAILED",
+        ownerClass: "text-red-400",
+        visitorLabel: "VISITOR ACKNOWLEDGEMENT SENT",
+        visitorClass: "text-emerald-400",
+        badgeText: "OWNER FAILED · VISITOR SENT",
+        badgeClass: "bg-amber-500/10 border-amber-500/30 text-amber-300",
+        noticeTitle: "EMAIL NOTICE:",
+        noticeBody:
+          "Owner notification could not be delivered. The enquiry was saved successfully and the visitor acknowledgement was sent.",
+        noticeBoxClass: "bg-amber-500/10 border-amber-500/25 text-amber-200",
+      };
+    case "FAILED":
+      return {
+        ownerLabel: "OWNER NOTIFICATION FAILED",
+        ownerClass: "text-red-400",
+        visitorLabel: "VISITOR ACKNOWLEDGEMENT FAILED",
+        visitorClass: "text-red-400",
+        badgeText: "OWNER FAILED · VISITOR FAILED",
+        badgeClass: "bg-red-500/10 border-red-500/30 text-red-400",
+        noticeTitle: "EMAIL NOTICE:",
+        noticeBody:
+          "Automated emails could not be delivered at this time. The enquiry was saved safely in PostgreSQL — use Reply Via Email below to respond.",
+        noticeBoxClass: "bg-red-500/10 border-red-500/25 text-red-300",
+      };
+    default:
+      return {
+        ownerLabel: "OWNER NOTIFICATION PENDING",
+        ownerClass: "text-zinc-400",
+        visitorLabel: "VISITOR ACKNOWLEDGEMENT PENDING",
+        visitorClass: "text-zinc-400",
+        badgeText: "EMAIL PENDING CONFIG",
+        badgeClass: "bg-zinc-800 border-zinc-700 text-zinc-400",
+        noticeTitle: "EMAIL STATUS:",
+        noticeBody:
+          "Automated email delivery is not currently configured for this message. The enquiry was saved safely in PostgreSQL.",
+        noticeBoxClass: "bg-zinc-800/80 border-zinc-700 text-zinc-300",
+      };
+  }
+}
+
 export default function MessagesTab({ onMessagesChange }: MessagesTabProps = {}) {
   const [messages, setMessages] = useState<ContactMessageRecord[]>([]);
   const [loading, setLoading] = useState(true);
@@ -80,7 +158,7 @@ export default function MessagesTab({ onMessagesChange }: MessagesTabProps = {})
 
     const ok = await deleteAdminMessage(id);
     if (ok) {
-      setFeedback({ type: "success", message: `Transmission #${id} deleted.` });
+      setFeedback({ type: "success", message: `Transmission from "${sender}" deleted.` });
       if (selectedMessage && selectedMessage.id === id) {
         setSelectedMessage(null);
       }
@@ -278,19 +356,16 @@ export default function MessagesTab({ onMessagesChange }: MessagesTabProps = {})
                   >
                     {m.read ? "READ" : "UNREAD"}
                   </span>
-                  {m.emailStatus && (
-                    <span
-                      className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded border ${
-                        m.emailStatus === "SENT"
-                          ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400"
-                          : m.emailStatus === "FAILED"
-                          ? "bg-red-500/10 border-red-500/30 text-red-400"
-                          : "bg-zinc-800 border-zinc-700 text-zinc-400"
-                      }`}
-                    >
-                      Email: {m.emailStatus}
-                    </span>
-                  )}
+                  {(() => {
+                    const delivery = getEmailDeliveryUiState(m.emailStatus);
+                    return (
+                      <span
+                        className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded border ${delivery.badgeClass}`}
+                      >
+                        {delivery.badgeText}
+                      </span>
+                    );
+                  })()}
                 </div>
 
                 <div className="text-xs font-mono text-amber-300 font-medium">
@@ -333,7 +408,7 @@ export default function MessagesTab({ onMessagesChange }: MessagesTabProps = {})
             <div className="flex items-start justify-between pb-4 border-b border-white/10">
               <div>
                 <div className="text-xs font-mono text-amber-500 uppercase tracking-wider mb-1">
-                  TRANSMISSION DETAILS #{selectedMessage.id}
+                  TRANSMISSION DETAILS
                 </div>
                 <h3 className="text-xl font-normal text-white">
                   {selectedMessage.subject || "Contact Submission"}
@@ -347,58 +422,78 @@ export default function MessagesTab({ onMessagesChange }: MessagesTabProps = {})
               </button>
             </div>
 
-            <div className="space-y-4 text-xs font-mono">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-xl bg-[#141824] border border-white/5">
-                <div>
-                  <span className="text-zinc-400">SENDER:</span>{" "}
-                  <span className="text-white font-sans font-semibold">
-                    {selectedMessage.name}
-                  </span>
-                </div>
-                <div>
-                  <span className="text-zinc-400">EMAIL:</span>{" "}
-                  <a
-                    href={`mailto:${selectedMessage.email}`}
-                    className="text-amber-400 underline hover:text-amber-300"
-                  >
-                    {selectedMessage.email}
-                  </a>
-                </div>
-                <div>
-                  <span className="text-zinc-400">TIMESTAMP:</span>{" "}
-                  <span className="text-zinc-200">
-                    {new Date(selectedMessage.createdAt).toLocaleString()}
-                  </span>
-                </div>
-                <div>
-                  <span className="text-zinc-400">INBOX STATUS:</span>{" "}
-                  <span className={`font-bold ${!selectedMessage.read ? "text-amber-400" : "text-zinc-300"}`}>
-                    {!selectedMessage.read ? "UNREAD" : "READ"}
-                  </span>
-                </div>
-                <div>
-                  <span className="text-zinc-400">STATUS:</span>{" "}
-                  <span className="text-emerald-400">
-                    PERSISTED IN POSTGRESQL
-                  </span>
-                </div>
-              </div>
+            {(() => {
+              const modalDelivery = getEmailDeliveryUiState(selectedMessage.emailStatus);
+              return (
+                <div className="space-y-4 text-xs font-mono">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-xl bg-[#141824] border border-white/5">
+                    <div>
+                      <span className="text-zinc-400">SENDER:</span>{" "}
+                      <span className="text-white font-sans font-semibold">
+                        {selectedMessage.name}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-zinc-400">EMAIL:</span>{" "}
+                      <a
+                        href={`mailto:${selectedMessage.email}`}
+                        className="text-amber-400 underline hover:text-amber-300"
+                      >
+                        {selectedMessage.email}
+                      </a>
+                    </div>
+                    <div>
+                      <span className="text-zinc-400">TIMESTAMP:</span>{" "}
+                      <span className="text-zinc-200">
+                        {new Date(selectedMessage.createdAt).toLocaleString()}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-zinc-400">INBOX STATUS:</span>{" "}
+                      <span className={`font-bold ${!selectedMessage.read ? "text-amber-400" : "text-zinc-300"}`}>
+                        {!selectedMessage.read ? "UNREAD" : "READ"}
+                      </span>
+                    </div>
+                    <div className="sm:col-span-2 pt-2 border-t border-white/5 flex flex-wrap gap-x-5 gap-y-2">
+                      <div>
+                        <span className="text-zinc-400">DATABASE:</span>{" "}
+                        <span className="text-emerald-400 font-semibold">
+                          PERSISTED IN POSTGRESQL
+                        </span>
+                      </div>
+                      <div>
+                        <span className="text-zinc-400">OWNER EMAIL:</span>{" "}
+                        <span className={`font-semibold ${modalDelivery.ownerClass}`}>
+                          {modalDelivery.ownerLabel}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="text-zinc-400">VISITOR EMAIL:</span>{" "}
+                        <span className={`font-semibold ${modalDelivery.visitorClass}`}>
+                          {modalDelivery.visitorLabel}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
 
-              <div>
-                <div className="text-zinc-400 uppercase mb-2">
-                  TRANSMISSION BODY:
-                </div>
-                <div className="p-4 rounded-xl bg-[#141824] border border-white/5 text-zinc-200 text-sm font-sans whitespace-pre-wrap leading-relaxed">
-                  {selectedMessage.message}
-                </div>
-              </div>
+                  <div>
+                    <div className="text-zinc-400 uppercase mb-2">
+                      TRANSMISSION BODY:
+                    </div>
+                    <div className="p-4 rounded-xl bg-[#141824] border border-white/5 text-zinc-200 text-sm font-sans whitespace-pre-wrap leading-relaxed">
+                      {selectedMessage.message}
+                    </div>
+                  </div>
 
-              {selectedMessage.emailError && (
-                <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-300 text-xs">
-                  <span className="font-bold">EMAIL NOTICE:</span> {selectedMessage.emailError}
+                  {modalDelivery.noticeBody && (
+                    <div className={`p-3 rounded-lg border text-xs ${modalDelivery.noticeBoxClass}`}>
+                      <span className="font-bold">{modalDelivery.noticeTitle}</span>{" "}
+                      {modalDelivery.noticeBody}
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
+              );
+            })()}
 
             <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <a

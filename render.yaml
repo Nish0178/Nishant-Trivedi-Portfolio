@@ -6,6 +6,7 @@ services:
     dockerContext: ./backend
     plan: free
     region: oregon
+    healthCheckPath: /api/health
     envVars:
       - key: SPRING_PROFILES_ACTIVE
         value: prod
@@ -21,7 +22,17 @@ services:
         sync: false
       - key: JWT_SECRET
         sync: false
+      - key: JWT_EXPIRATION_MS
+        value: "86400000"
       - key: FRONTEND_URL
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: CONTACT_TO_EMAIL
+        sync: false
+      - key: CONTACT_FROM_EMAIL
         sync: false
       - key: GITHUB_USERNAME
         value: Nish0178
+      - key: GITHUB_TOKEN
+        sync: false

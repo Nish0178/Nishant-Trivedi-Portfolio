@@ -19,15 +19,34 @@ public class CorsConfig {
     @Value("${app.frontend-url:http://localhost:3000}")
     private String frontendUrl;
 
+    @Value("${spring.profiles.active:default}")
+    private String activeProfiles;
+
     private List<String> getOrigins() {
         List<String> origins = new ArrayList<>();
         if (frontendUrl != null && !frontendUrl.isBlank()) {
-            origins.add(frontendUrl);
+            for (String raw : frontendUrl.split(",")) {
+                String trimmed = raw.trim().replaceAll("/+$", "");
+                if (!trimmed.isEmpty() && !origins.contains(trimmed)) {
+                    origins.add(trimmed);
+                }
+            }
         }
-        origins.add("http://localhost:3000");
-        origins.add("http://localhost:3001");
-        origins.add("http://localhost:3002");
-        origins.add("http://127.0.0.1:3000");
+        boolean isProdProfile = activeProfiles != null && Arrays.stream(activeProfiles.split(","))
+                .map(String::trim)
+                .anyMatch("prod"::equalsIgnoreCase);
+        if (!isProdProfile) {
+            for (String devOrigin : List.of(
+                    "http://localhost:3000",
+                    "http://localhost:3001",
+                    "http://localhost:3002",
+                    "http://127.0.0.1:3000"
+            )) {
+                if (!origins.contains(devOrigin)) {
+                    origins.add(devOrigin);
+                }
+            }
+        }
         return origins;
     }
 

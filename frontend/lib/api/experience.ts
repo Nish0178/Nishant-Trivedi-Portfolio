@@ -3,7 +3,8 @@
  * Manages career experience records and mutations against the Spring Boot backend.
  */
 
-const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
+import { getApiUrl } from "./url";
+
 const TOKEN_KEY = "nt_portfolio_admin_jwt";
 
 export interface ExperienceRecord {
@@ -33,7 +34,7 @@ function getAuthHeaders(): HeadersInit {
 
 export async function fetchAdminExperiences(): Promise<ExperienceRecord[]> {
   try {
-    const res = await fetch(`${BACKEND_URL}/api/admin/experiences`, {
+    const res = await fetch(getApiUrl("/api/admin/experiences"), {
       headers: getAuthHeaders(),
     });
     if (res.ok) return await res.json();
@@ -47,8 +48,8 @@ export async function saveAdminExperience(exp: Partial<ExperienceRecord>): Promi
   try {
     const isUpdate = Boolean(exp.id);
     const url = isUpdate
-      ? `${BACKEND_URL}/api/admin/experiences/${exp.id}`
-      : `${BACKEND_URL}/api/admin/experiences`;
+      ? getApiUrl(`/api/admin/experiences/${exp.id}`)
+      : getApiUrl("/api/admin/experiences");
     const method = isUpdate ? "PUT" : "POST";
 
     const res = await fetch(url, {
@@ -66,7 +67,7 @@ export async function saveAdminExperience(exp: Partial<ExperienceRecord>): Promi
 
 export async function deleteAdminExperience(id: number): Promise<boolean> {
   try {
-    const res = await fetch(`${BACKEND_URL}/api/admin/experiences/${id}`, {
+    const res = await fetch(getApiUrl(`/api/admin/experiences/${id}`), {
       method: "DELETE",
       headers: getAuthHeaders(),
     });

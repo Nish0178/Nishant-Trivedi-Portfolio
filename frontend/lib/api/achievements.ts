@@ -3,7 +3,8 @@
  * Manages achievements, distinctions, honors, and credentials against the Spring Boot backend.
  */
 
-const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
+import { getApiUrl } from "./url";
+
 const TOKEN_KEY = "nt_portfolio_admin_jwt";
 
 export interface AchievementRecord {
@@ -29,7 +30,7 @@ function getAuthHeaders(): HeadersInit {
 
 export async function fetchAdminAchievements(): Promise<AchievementRecord[]> {
   try {
-    const res = await fetch(`${BACKEND_URL}/api/admin/achievements`, {
+    const res = await fetch(getApiUrl("/api/admin/achievements"), {
       headers: getAuthHeaders(),
     });
     if (res.ok) return await res.json();
@@ -43,8 +44,8 @@ export async function saveAdminAchievement(ach: Partial<AchievementRecord>): Pro
   try {
     const isUpdate = Boolean(ach.id);
     const url = isUpdate
-      ? `${BACKEND_URL}/api/admin/achievements/${ach.id}`
-      : `${BACKEND_URL}/api/admin/achievements`;
+      ? getApiUrl(`/api/admin/achievements/${ach.id}`)
+      : getApiUrl("/api/admin/achievements");
     const method = isUpdate ? "PUT" : "POST";
 
     const res = await fetch(url, {
@@ -62,7 +63,7 @@ export async function saveAdminAchievement(ach: Partial<AchievementRecord>): Pro
 
 export async function deleteAdminAchievement(id: number): Promise<boolean> {
   try {
-    const res = await fetch(`${BACKEND_URL}/api/admin/achievements/${id}`, {
+    const res = await fetch(getApiUrl(`/api/admin/achievements/${id}`), {
       method: "DELETE",
       headers: getAuthHeaders(),
     });

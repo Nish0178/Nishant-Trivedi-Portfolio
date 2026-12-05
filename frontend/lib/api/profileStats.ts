@@ -42,7 +42,7 @@ export interface UnifiedProfileStats {
   platforms?: Record<string, PlatformStatsDto>;
 }
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
+import { getApiUrl } from "./url";
 
 // Verified fallback baseline when backend is offline or compiling
 export const FALLBACK_PROFILE_STATS: UnifiedProfileStats = {
@@ -90,9 +90,7 @@ export const FALLBACK_PROFILE_STATS: UnifiedProfileStats = {
  */
 export async function getProfileStats(): Promise<UnifiedProfileStats> {
   try {
-    const isBrowser = typeof window !== "undefined";
-    const endpoint = isBrowser ? "/api/profile/stats" : `${API_BASE_URL}/api/profile/stats`;
-    const res = await fetch(endpoint, {
+    const res = await fetch(getApiUrl("/api/profile/stats"), {
       method: "GET",
       headers: { Accept: "application/json" },
       next: { revalidate: 300 }, // Cache on server/CDN for 5 minutes
@@ -116,9 +114,7 @@ export async function getProfileStats(): Promise<UnifiedProfileStats> {
  */
 export async function triggerManualSync(token: string): Promise<{ success: boolean; message: string }> {
   try {
-    const isBrowser = typeof window !== "undefined";
-    const endpoint = isBrowser ? "/api/admin/profile-stats/sync" : `${API_BASE_URL}/api/admin/profile-stats/sync`;
-    const res = await fetch(endpoint, {
+    const res = await fetch(getApiUrl("/api/admin/profile-stats/sync"), {
       method: "POST",
       headers: {
         Authorization: `Bearer ${token}`,
@@ -141,9 +137,7 @@ export async function triggerManualSync(token: string): Promise<{ success: boole
  * Admin: Get all platform accounts.
  */
 export async function getAdminPlatformAccounts(token: string) {
-  const isBrowser = typeof window !== "undefined";
-  const endpoint = isBrowser ? "/api/admin/profile-stats/accounts" : `${API_BASE_URL}/api/admin/profile-stats/accounts`;
-  const res = await fetch(endpoint, {
+  const res = await fetch(getApiUrl("/api/admin/profile-stats/accounts"), {
     headers: {
       Authorization: `Bearer ${token}`,
       Accept: "application/json",
@@ -157,9 +151,7 @@ export async function getAdminPlatformAccounts(token: string) {
  * Admin: Update platform account configuration.
  */
 export async function updateAdminPlatformAccount(token: string, platform: string, payload: any) {
-  const isBrowser = typeof window !== "undefined";
-  const endpoint = isBrowser ? `/api/admin/profile-stats/accounts/${platform}` : `${API_BASE_URL}/api/admin/profile-stats/accounts/${platform}`;
-  const res = await fetch(endpoint, {
+  const res = await fetch(getApiUrl(`/api/admin/profile-stats/accounts/${platform}`), {
     method: "PUT",
     headers: {
       Authorization: `Bearer ${token}`,

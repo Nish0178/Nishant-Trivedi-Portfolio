@@ -49,8 +49,28 @@ public class ContactMessageDto {
                 entity.getStatus(),
                 entity.isRead(),
                 entity.getEmailStatus(),
-                entity.getEmailError()
+                sanitizeOperationalNotice(entity.getEmailStatus())
         );
+    }
+
+    /**
+     * Maps internal delivery states to clean operational notices for the Studio UI
+     * without exposing raw provider error strings, HTTP status codes, or secrets.
+     * Raw technical diagnostics remain stored in contact_messages.email_error and server logs.
+     */
+    private static String sanitizeOperationalNotice(String emailStatus) {
+        if (emailStatus == null) return null;
+        return switch (emailStatus) {
+            case "PARTIAL_OWNER_ONLY" ->
+                    "Visitor acknowledgement could not be delivered. The enquiry was saved successfully and the owner notification was sent.";
+            case "PARTIAL_VISITOR_ONLY" ->
+                    "Owner notification could not be delivered. The enquiry was saved successfully and the visitor acknowledgement was sent.";
+            case "FAILED" ->
+                    "Automated email notifications could not be delivered. The enquiry was saved safely in PostgreSQL.";
+            case "SKIPPED_NOT_CONFIGURED" ->
+                    "Automated email delivery is not configured yet. The enquiry was saved safely in PostgreSQL.";
+            default -> null;
+        };
     }
 
     public Long getId() {

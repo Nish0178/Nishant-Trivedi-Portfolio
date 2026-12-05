@@ -3,6 +3,8 @@
  * Facilitates communication between Next.js frontend and Spring Boot backend.
  */
 
+import { getApiUrl } from "./url";
+
 export interface ContactPayload {
   name: string;
   email: string;
@@ -16,18 +18,6 @@ export interface ContactApiResponse {
   id?: number;
   errors?: Record<string, string>;
   isOffline?: boolean;
-}
-
-function getApiUrl(endpoint: string): string {
-  if (typeof window !== "undefined") {
-    return endpoint;
-  }
-  const base = (
-    process.env.BACKEND_INTERNAL_URL ||
-    process.env.NEXT_PUBLIC_API_URL ||
-    "http://localhost:8080"
-  ).replace(/\/$/, "");
-  return `${base}${endpoint}`;
 }
 
 export async function sendContactMessage(payload: ContactPayload): Promise<ContactApiResponse> {

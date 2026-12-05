@@ -1,6 +1,6 @@
 # Nishant Trivedi — Engineering Portfolio & Digital Identity
 
-Full-stack personal portfolio and systems showcase built with **Next.js 15 + React 19 + TypeScript + Tailwind CSS** on the frontend, powered by a production-grade **Java 21 + Spring Boot 3 + PostgreSQL** REST backend in `/backend`.
+Full-stack personal portfolio and systems showcase built with **Next.js 15 + React 19 + TypeScript + Tailwind CSS** on the frontend, powered by a production-grade **Java 25 + Spring Boot 3 + PostgreSQL** REST backend in `/backend`.
 
 ---
 
@@ -15,7 +15,7 @@ Next.js 15 (React 19 + TypeScript + Tailwind CSS)
    │  TypeScript API Client Layer (lib/api/)
    │  [POST /api/contact | GET /api/health | GET /api/projects]
    ▼
-Java 21 + Spring Boot 3.3 (/backend)
+Java 25 + Spring Boot 3.5 (/backend)
    │
    ├── ContactController (Jakarta Validation: Name, Email, Subject, Message)
    ├── HealthController  (Service Health Status)
@@ -57,7 +57,7 @@ PostgreSQL 18 Database (`contact_messages` table)
 │   ├── package.json      # Frontend dependencies & Next.js scripts
 │   ├── tsconfig.json     # TypeScript configuration
 │   └── next.config.mjs   # Next.js configuration
-├── backend/              # Spring Boot 3 REST API (Java 21, Spring Data JPA, PostgreSQL)
+├── backend/              # Spring Boot 3 REST API (Java 25, Spring Data JPA, PostgreSQL)
 │   ├── pom.xml           # Maven build specification & dependencies
 │   └── src/
 │       ├── main/java/com/nishant/portfolio/
@@ -83,7 +83,7 @@ PostgreSQL 18 Database (`contact_messages` table)
 ### 1. Prerequisites
 
 - **Node.js**: 18.17+ (Node 20+ recommended)
-- **Java**: JDK 21+
+- **Java**: JDK 25+
 - **Maven**: 3.9+
 - **PostgreSQL**: 16+ (local service running on port 5432)
 

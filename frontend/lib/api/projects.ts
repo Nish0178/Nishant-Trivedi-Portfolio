@@ -4,8 +4,7 @@
  */
 
 import { UnifiedProject, FALLBACK_PROJECTS } from "@/lib/github";
-
-const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
+import { getApiUrl } from "./url";
 
 /**
  * Normalizes any raw project object (from Spring Boot DTO, Next.js route, or cache)
@@ -58,18 +57,6 @@ export function normalizeProjectData(raw: Record<string, any>): UnifiedProject {
     architecture: raw.architecture || undefined,
     telemetry: raw.telemetry || undefined,
   };
-}
-
-function getApiUrl(endpoint: string): string {
-  if (typeof window !== "undefined") {
-    return endpoint;
-  }
-  const base = (
-    process.env.BACKEND_INTERNAL_URL ||
-    process.env.NEXT_PUBLIC_API_URL ||
-    "http://localhost:8080"
-  ).replace(/\/$/, "");
-  return `${base}${endpoint}`;
 }
 
 export async function fetchProjects(): Promise<UnifiedProject[]> {

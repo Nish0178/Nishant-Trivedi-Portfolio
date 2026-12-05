@@ -81,7 +81,7 @@ class EmailServiceTest {
         // 2. Visitor confirmation verification
         MimeMessage visitorMessage = sentMessages.get(1);
         assertEquals("alice@example.com", ((InternetAddress) visitorMessage.getRecipients(Message.RecipientType.TO)[0]).getAddress());
-        assertEquals("Message received — Nishant Trivedi Portfolio", visitorMessage.getSubject());
+        assertEquals("Thanks for contacting Nishant Trivedi", visitorMessage.getSubject());
     }
 
     @Test
@@ -130,6 +130,98 @@ class EmailServiceTest {
         assertEquals("SENT", result.getStatus());
         assertEquals(2, captured.size());
         assertTrue(captured.get(0).contains("nishant@example.com|bob@visitor.org|New Portfolio Contact"));
-        assertTrue(captured.get(1).contains("bob@visitor.org|nishant@example.com|Message received"));
+        assertTrue(captured.get(1).contains("bob@visitor.org|nishant@example.com|Thanks for contacting Nishant Trivedi"));
+    }
+
+    @Test
+    @DisplayName("EmailService treats placeholder RESEND_API_KEY values as unconfigured")
+    void testPlaceholderResendKeySkipped() {
+        EmailService service = new EmailService(null, "nishant@example.com", "onboarding@resend.dev", "", "", "YOUR_RESEND_API_KEY");
+        assertFalse(service.isResendConfigured());
+        assertFalse(service.isMailConfigured());
+
+        ContactMessage msg = new ContactMessage("Eve", "eve@example.com", "Hello", "Checking status", "127.0.0.1");
+        msg.setId(7L);
+
+        EmailService.EmailDeliveryResult result = service.sendContactNotifications(msg);
+        assertFalse(result.isSuccess());
+        assertEquals("SKIPPED_NOT_CONFIGURED", result.getStatus());
+    }
+
+    @Test
+    @DisplayName("EmailService handles Resend delivery failure without throwing or exposing secrets")
+    void testResendFailureIsolatedWithoutSecretLeak() {
+        String fakeSecret = "re_live_secret_token_999";
+        EmailService service = new EmailService(null, "nishant@example.com", "onboarding@resend.dev", "", "", fakeSecret) {
+            @Override
+            protected void dispatchResendEmail(String apiKey, String from, String to, String replyTo, String subject, String plainText, String htmlText) {
+                throw new IllegalStateException("Resend API returned HTTP 403");
+            }
+        };
+
+        ContactMessage msg = new ContactMessage("Dan", "dan@example.com", "Role", "Checking fallback", "127.0.0.1");
+        msg.setId(8L);
+
+        EmailService.EmailDeliveryResult result = service.sendContactNotifications(msg);
+        assertFalse(result.isSuccess());
+        assertEquals("FAILED", result.getStatus());
+        assertNotNull(result.getError());
+        assertTrue(result.getError().contains("HTTP 403"));
+        assertFalse(result.getError().contains(fakeSecret));
+    }
+
+    @Test
+    @DisplayName("EmailService isolates visitor failure when owner notification succeeds (PARTIAL_OWNER_ONLY)")
+    void testResendPartialOwnerSuccessWhenVisitorFails() {
+        List<String> sentTargets = new java.util.ArrayList<>();
+        String fakeSecret = "re_test_secret_abc";
+        EmailService service = new EmailService(null, "nishant@example.com", "onboarding@resend.dev", "", "", fakeSecret) {
+            @Override
+            protected void dispatchResendEmail(String apiKey, String from, String to, String replyTo, String subject, String plainText, String htmlText) {
+                if ("visitor@external.org".equals(to)) {
+                    throw new IllegalStateException("Resend API returned HTTP 403");
+                }
+                sentTargets.add(to);
+            }
+        };
+
+        ContactMessage msg = new ContactMessage("Sam", "visitor@external.org", "Opportunity", "Reaching out", "127.0.0.1");
+        msg.setId(88L);
+
+        EmailService.EmailDeliveryResult result = service.sendContactNotifications(msg);
+        assertFalse(result.isSuccess());
+        assertEquals("PARTIAL_OWNER_ONLY", result.getStatus());
+        assertEquals(List.of("nishant@example.com"), sentTargets);
+        assertTrue(result.getError().contains("Visitor acknowledgement failed"));
+        assertFalse(result.getError().contains(fakeSecret));
+    }
+
+    @Test
+    @DisplayName("EmailService isolates owner failure when visitor acknowledgement succeeds (PARTIAL_VISITOR_ONLY)")
+    void testResendPartialVisitorSuccessWhenOwnerFails() {
+        List<String> sentTargets = new java.util.ArrayList<>();
+        String fakeSecret = "re_test_secret_xyz";
+        EmailService service = new EmailService(null, "nishant@example.com", "onboarding@resend.dev", "", "", fakeSecret) {
+            @Override
+            protected void dispatchResendEmail(String apiKey, String from, String to, String replyTo, String subject, String plainText, String htmlText) {
+                assertFalse(plainText.contains("89"), "Visitor email must not leak internal DB IDs");
+                assertFalse(htmlText.contains("89"), "Visitor email HTML must not leak internal DB IDs");
+                assertFalse(plainText.contains(fakeSecret));
+                if ("nishant@example.com".equals(to)) {
+                    throw new IllegalStateException("Resend API returned HTTP 500");
+                }
+                sentTargets.add(to);
+            }
+        };
+
+        ContactMessage msg = new ContactMessage("Maya", "maya@visitor.com", "Collaboration", "Checking in", "127.0.0.1");
+        msg.setId(89L);
+
+        EmailService.EmailDeliveryResult result = service.sendContactNotifications(msg);
+        assertFalse(result.isSuccess());
+        assertEquals("PARTIAL_VISITOR_ONLY", result.getStatus());
+        assertEquals(List.of("maya@visitor.com"), sentTargets);
+        assertTrue(result.getError().contains("Owner notification failed"));
+        assertFalse(result.getError().contains(fakeSecret));
     }
 }

@@ -12,6 +12,7 @@ import {
   CERTIFICATIONS,
   LEETCODE_METRICS,
 } from "@/lib/portfolio-data";
+import { getApiUrl } from "./url";
 
 export interface CertificateContent {
   id?: number;
@@ -229,18 +230,6 @@ export const FALLBACK_PUBLIC_CONTENT: PublicContentPayload = {
     { platform: "HackerRank", url: PERSONAL_INFO.socials.hackerrank, icon: "terminal" },
   ],
 };
-
-function getApiUrl(endpoint: string): string {
-  if (typeof window !== "undefined") {
-    return endpoint; // In browser, use Next.js rewrite proxy to avoid CORS and stale host issues
-  }
-  const base = (
-    process.env.BACKEND_INTERNAL_URL ||
-    process.env.NEXT_PUBLIC_API_URL ||
-    "http://localhost:8080"
-  ).replace(/\/$/, "");
-  return `${base}${endpoint}`;
-}
 
 export async function fetchPublicCmsContent(): Promise<PublicContentPayload> {
   try {

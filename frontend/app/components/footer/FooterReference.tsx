@@ -48,7 +48,7 @@ export default function FooterReference({
           </p>
         </div>
 
-        <div className="flex items-center flex-wrap gap-5 text-xs font-mono text-[var(--text-muted)]">
+        <div className="footer-links flex items-center flex-wrap gap-5 text-xs font-mono text-[var(--text-muted)]">
           <a href="#hero" className="hover:text-[var(--color-accent)] transition-colors">
             Top ↑
           </a>

@@ -1,12 +1,12 @@
 "use client";
 
 import React from "react";
-import { Image as ImageIcon, Film, CheckCircle2 } from "lucide-react";
+import { Image as ImageIcon, Globe, CheckCircle2 } from "lucide-react";
 
 const VERIFIED_ASSETS = [
   {
     name: "Primary Hero Portrait",
-    path: "/images/nishant-hero-portrait.jpg",
+    path: "/images/nishant-hero-portrait.png",
     role: "Primary Identity & Hero Visual",
     type: "Image",
   },
@@ -17,10 +17,10 @@ const VERIFIED_ASSETS = [
     type: "Image",
   },
   {
-    name: "Hero Walking Video Archive",
-    path: "/video/hero-walking.mp4",
-    role: "Archived Motion Asset",
-    type: "Video",
+    name: "Browser Tab Favicon",
+    path: "/icon.png",
+    role: "Tab Icon, Apple Touch Icon & /favicon.ico",
+    type: "Icon",
   },
 ];
 
@@ -48,7 +48,7 @@ export default function MediaTab() {
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <span className="p-2 rounded-lg bg-[rgba(255,255,255,0.04)] text-[var(--color-accent)]">
-                  {asset.type === "Image" ? <ImageIcon className="w-4 h-4" /> : <Film className="w-4 h-4" />}
+                  {asset.type === "Image" ? <ImageIcon className="w-4 h-4" /> : <Globe className="w-4 h-4" />}
                 </span>
                 <span className="inline-flex items-center gap-1 font-mono text-[10px] text-emerald-400 uppercase">
                   <CheckCircle2 className="w-3 h-3" />
@@ -56,7 +56,7 @@ export default function MediaTab() {
                 </span>
               </div>
 
-              {asset.type === "Image" && (
+              {(asset.type === "Image" || asset.type === "Icon") && (
                 <div className="aspect-video w-full rounded-xl overflow-hidden border border-[var(--border-glass)] bg-black">
                   <img src={asset.path} alt={asset.name} className="w-full h-full object-cover object-top" />
                 </div>

@@ -104,4 +104,38 @@ class AdminMediaControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.IMAGE_PNG));
     }
+
+    @Test
+    @DisplayName("Invalid non-image file is rejected on certificate media upload")
+    void testRejectsInvalidCertificateImage() throws Exception {
+        MockMultipartFile invalidImg = new MockMultipartFile("file", "cert.png", "image/png", "not-an-image-bytes".getBytes());
+
+        mockMvc.perform(multipart("/api/admin/media/certificate")
+                        .file(invalidImg)
+                        .header("Authorization", "Bearer " + validToken))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error").value(containsString("PNG, JPEG, or WebP")));
+    }
+
+    @Test
+    @DisplayName("Public resume info endpoint reflects uploaded PDF metadata")
+    void testResumeInfoEndpoint() throws Exception {
+        byte[] samplePdf = "%PDF-1.4\n1 0 obj\n<< /Type /Catalog >>\nendobj\ntrailer\n<< /Root 1 0 R >>\n%%EOF".getBytes();
+        MockMultipartFile pdfFile = new MockMultipartFile("file", "Nishant_Prod_Resume.pdf", "application/pdf", samplePdf);
+
+        mockMvc.perform(multipart("/api/admin/resume/upload")
+                        .file(pdfFile)
+                        .header("Authorization", "Bearer " + validToken))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(get("/api/resume/info"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.available").value(true))
+                .andExpect(jsonPath("$.pdfUrl").value("/api/resume/pdf"))
+                .andExpect(jsonPath("$.filename").value("Nishant_Prod_Resume.pdf"));
+
+        mockMvc.perform(delete("/api/admin/resume/file")
+                        .header("Authorization", "Bearer " + validToken))
+                .andExpect(status().isOk());
+    }
 }

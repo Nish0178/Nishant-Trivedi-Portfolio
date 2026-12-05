@@ -3,7 +3,8 @@
  * Manages skills repertoire and mutations against the Spring Boot backend.
  */
 
-const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
+import { getApiUrl } from "./url";
+
 const TOKEN_KEY = "nt_portfolio_admin_jwt";
 
 export interface SkillRecord {
@@ -26,7 +27,7 @@ function getAuthHeaders(): HeadersInit {
 
 export async function fetchAdminSkills(): Promise<SkillRecord[]> {
   try {
-    const res = await fetch(`${BACKEND_URL}/api/admin/skills`, {
+    const res = await fetch(getApiUrl("/api/admin/skills"), {
       headers: getAuthHeaders(),
     });
     if (res.ok) return await res.json();
@@ -40,8 +41,8 @@ export async function saveAdminSkill(skill: Partial<SkillRecord>): Promise<Skill
   try {
     const isUpdate = Boolean(skill.id);
     const url = isUpdate
-      ? `${BACKEND_URL}/api/admin/skills/${skill.id}`
-      : `${BACKEND_URL}/api/admin/skills`;
+      ? getApiUrl(`/api/admin/skills/${skill.id}`)
+      : getApiUrl("/api/admin/skills");
     const method = isUpdate ? "PUT" : "POST";
 
     const res = await fetch(url, {
@@ -59,7 +60,7 @@ export async function saveAdminSkill(skill: Partial<SkillRecord>): Promise<Skill
 
 export async function deleteAdminSkill(id: number): Promise<boolean> {
   try {
-    const res = await fetch(`${BACKEND_URL}/api/admin/skills/${id}`, {
+    const res = await fetch(getApiUrl(`/api/admin/skills/${id}`), {
       method: "DELETE",
       headers: getAuthHeaders(),
     });

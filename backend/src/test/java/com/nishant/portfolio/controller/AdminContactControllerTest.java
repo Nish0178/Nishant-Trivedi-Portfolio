@@ -185,4 +185,72 @@ class AdminContactControllerTest {
                 .andExpect(jsonPath("$.status").value(404))
                 .andExpect(jsonPath("$.error").value("Not Found"));
     }
+
+    @Test
+    @DisplayName("GET /api/admin/messages sanitizes raw Resend provider errors while retaining DB diagnostics")
+    void testAdminMessagesSanitizeProviderErrors() throws Exception {
+        ContactMessage partialOwner = new ContactMessage(
+                "Amanat",
+                "iasnishant0178@gmail.com",
+                "Partial Delivery Case",
+                "Testing sanitized UI notice.",
+                "127.0.0.1"
+        );
+        partialOwner.setEmailStatus("PARTIAL_OWNER_ONLY");
+        partialOwner.setEmailError("Visitor acknowledgement failed: Resend API returned HTTP 403");
+        partialOwner = contactMessageRepository.save(partialOwner);
+
+        ContactMessage partialVisitor = new ContactMessage(
+                "Taylor",
+                "taylor@example.com",
+                "Owner Failed Case",
+                "Owner failed but visitor sent.",
+                "127.0.0.1"
+        );
+        partialVisitor.setEmailStatus("PARTIAL_VISITOR_ONLY");
+        partialVisitor.setEmailError("Owner notification failed: Resend API returned HTTP 500");
+        partialVisitor = contactMessageRepository.save(partialVisitor);
+
+        ContactMessage bothFailed = new ContactMessage(
+                "Jordan",
+                "jordan@example.com",
+                "Both Failed Case",
+                "Both failed cleanly.",
+                "127.0.0.1"
+        );
+        bothFailed.setEmailStatus("FAILED");
+        bothFailed.setEmailError("Owner notification failed: HTTP 500; Visitor acknowledgement failed: HTTP 403");
+        bothFailed = contactMessageRepository.save(bothFailed);
+
+        // API DTO must expose clean operational messages and NEVER leak raw Resend HTTP codes
+        mockMvc.perform(get("/api/admin/messages/" + partialOwner.getId())
+                        .header("Authorization", "Bearer " + validAdminToken)
+                        .accept(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.emailStatus").value("PARTIAL_OWNER_ONLY"))
+                .andExpect(jsonPath("$.emailError").value(containsString("Visitor acknowledgement could not be delivered")))
+                .andExpect(jsonPath("$.emailError").value(not(containsString("Resend API"))))
+                .andExpect(jsonPath("$.emailError").value(not(containsString("HTTP 403"))));
+
+        mockMvc.perform(get("/api/admin/messages/" + partialVisitor.getId())
+                        .header("Authorization", "Bearer " + validAdminToken)
+                        .accept(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.emailStatus").value("PARTIAL_VISITOR_ONLY"))
+                .andExpect(jsonPath("$.emailError").value(containsString("Owner notification could not be delivered")))
+                .andExpect(jsonPath("$.emailError").value(not(containsString("Resend API"))))
+                .andExpect(jsonPath("$.emailError").value(not(containsString("HTTP 500"))));
+
+        mockMvc.perform(get("/api/admin/messages/" + bothFailed.getId())
+                        .header("Authorization", "Bearer " + validAdminToken)
+                        .accept(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.emailStatus").value("FAILED"))
+                .andExpect(jsonPath("$.emailError").value(not(containsString("HTTP 403"))))
+                .andExpect(jsonPath("$.emailError").value(not(containsString("HTTP 500"))));
+
+        // Confirm raw diagnostic remains persisted in the database entity for server debugging
+        ContactMessage persisted = contactMessageRepository.findById(partialOwner.getId()).orElseThrow();
+        assertTrue(persisted.getEmailError().contains("Resend API returned HTTP 403"));
+    }
 }

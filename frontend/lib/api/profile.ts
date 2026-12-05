@@ -3,7 +3,8 @@
  * Manages profile data retrieval and mutations against the Spring Boot backend.
  */
 
-const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
+import { getApiUrl } from "./url";
+
 const TOKEN_KEY = "nt_portfolio_admin_jwt";
 
 export interface ProfileRecord {
@@ -33,7 +34,7 @@ function getAuthHeaders(): HeadersInit {
 
 export async function fetchAdminProfile(): Promise<ProfileRecord | null> {
   try {
-    const res = await fetch(`${BACKEND_URL}/api/admin/profile`, {
+    const res = await fetch(getApiUrl("/api/admin/profile"), {
       headers: getAuthHeaders(),
     });
     if (res.ok) return await res.json();
@@ -45,7 +46,7 @@ export async function fetchAdminProfile(): Promise<ProfileRecord | null> {
 
 export async function updateAdminProfile(profile: ProfileRecord): Promise<ProfileRecord | null> {
   try {
-    const res = await fetch(`${BACKEND_URL}/api/admin/profile`, {
+    const res = await fetch(getApiUrl("/api/admin/profile"), {
       method: "PUT",
       headers: getAuthHeaders(),
       body: JSON.stringify(profile),
@@ -59,7 +60,7 @@ export async function updateAdminProfile(profile: ProfileRecord): Promise<Profil
 
 export async function fetchPublicProfile(): Promise<ProfileRecord | null> {
   try {
-    const res = await fetch(`${BACKEND_URL}/api/content/profile`, {
+    const res = await fetch(getApiUrl("/api/content/profile"), {
       headers: { Accept: "application/json" },
     });
     if (res.ok) return await res.json();

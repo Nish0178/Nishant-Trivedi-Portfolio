@@ -167,7 +167,7 @@ export default function DeveloperActivity() {
   };
 
   return (
-    <section id="activity" aria-labelledby="dev-activity-title" className="py-20 relative">
+    <section id="activity" aria-labelledby="dev-activity-title" className="activity-section py-20 relative">
       <div className="parallax-watermark" aria-hidden="true">
         ACTIVITY
       </div>
@@ -187,9 +187,9 @@ export default function DeveloperActivity() {
         </RevealOnScroll>
 
         {/* Primary Hierarchy Grid: LeetCode & GitHub */}
-        <RevealOnScroll delay={0.08} className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch mb-6">
+        <RevealOnScroll delay={0.08} className="activity-grid grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch mb-6">
           {/* Primary Pillar 1: LeetCode */}
-          <article className="lg:col-span-7 rounded-2xl border border-[var(--border-glass)] bg-[var(--bg-card)] p-6 sm:p-8 flex flex-col justify-between backdrop-blur-md transition-all duration-300 hover:border-[var(--border-glass-glow)] hover:bg-[var(--bg-card-hover)]">
+          <article className="activity-card lg:col-span-7 rounded-2xl border border-[var(--border-glass)] bg-[var(--bg-card)] p-6 sm:p-8 flex flex-col justify-between backdrop-blur-md transition-all duration-300 hover:border-[var(--border-glass-glow)] hover:bg-[var(--bg-card-hover)]">
             <div>
               <header className="flex items-center justify-between pb-4 border-b border-[var(--border-glass)] mb-6 flex-wrap gap-2">
                 <div className="flex items-center gap-2.5">
@@ -226,7 +226,7 @@ export default function DeveloperActivity() {
                       <div className="h-full bg-rose-400/80 transition-all duration-700" style={{ width: `${(hardVal / denom) * 100}%` }} />
                     </div>
                     <div className="grid grid-cols-3 gap-3">
-                      <div className="p-3.5 rounded-xl border border-[var(--border-glass)] bg-[rgba(255,255,255,0.02)]">
+                      <div className="activity-substat p-3.5 rounded-xl border border-[var(--border-glass)] bg-[rgba(255,255,255,0.02)]">
                         <span className="font-mono text-[10px] text-emerald-400 uppercase font-semibold block">
                           Easy
                         </span>
@@ -234,7 +234,7 @@ export default function DeveloperActivity() {
                           {lc.easy ?? "—"}
                         </span>
                       </div>
-                      <div className="p-3.5 rounded-xl border border-[var(--border-glass)] bg-[rgba(255,255,255,0.02)]">
+                      <div className="activity-substat p-3.5 rounded-xl border border-[var(--border-glass)] bg-[rgba(255,255,255,0.02)]">
                         <span className="font-mono text-[10px] text-amber-400 uppercase font-semibold block">
                           Medium
                         </span>
@@ -242,7 +242,7 @@ export default function DeveloperActivity() {
                           {lc.medium ?? "—"}
                         </span>
                       </div>
-                      <div className="p-3.5 rounded-xl border border-[var(--border-glass)] bg-[rgba(255,255,255,0.02)]">
+                      <div className="activity-substat p-3.5 rounded-xl border border-[var(--border-glass)] bg-[rgba(255,255,255,0.02)]">
                         <span className="font-mono text-[10px] text-rose-400 uppercase font-semibold block">
                           Hard
                         </span>
@@ -275,7 +275,7 @@ export default function DeveloperActivity() {
               </div>
             </div>
 
-            <footer className="pt-4 border-t border-[var(--border-glass)] mt-4 flex items-center justify-between flex-wrap gap-2">
+            <footer className="activity-card-footer pt-4 border-t border-[var(--border-glass)] mt-4 flex items-center justify-between flex-wrap gap-2">
               <span className="font-mono text-xs text-[var(--text-muted)]">
                 Handle: <strong className="text-[var(--text-primary)]">{lc.username || "Nishant_trivedi01111"}</strong>
               </span>
@@ -292,7 +292,7 @@ export default function DeveloperActivity() {
           </article>
 
           {/* Primary Pillar 2: GitHub */}
-          <article className="lg:col-span-5 rounded-2xl border border-[var(--border-glass)] bg-[var(--bg-card)] p-6 sm:p-8 flex flex-col justify-between backdrop-blur-md transition-all duration-300 hover:border-[var(--border-glass-glow)] hover:bg-[var(--bg-card-hover)]">
+          <article className="activity-card lg:col-span-5 rounded-2xl border border-[var(--border-glass)] bg-[var(--bg-card)] p-6 sm:p-8 flex flex-col justify-between backdrop-blur-md transition-all duration-300 hover:border-[var(--border-glass-glow)] hover:bg-[var(--bg-card-hover)]">
             <div>
               <header className="flex items-center justify-between pb-4 border-b border-[var(--border-glass)] mb-6 flex-wrap gap-2">
                 <div className="flex items-center gap-2.5">
@@ -316,7 +316,7 @@ export default function DeveloperActivity() {
               </div>
 
               <div className="grid grid-cols-2 gap-3 mb-6">
-                <div className="p-3.5 rounded-xl border border-[var(--border-glass)] bg-[rgba(255,255,255,0.02)]">
+                <div className="activity-substat p-3.5 rounded-xl border border-[var(--border-glass)] bg-[rgba(255,255,255,0.02)]">
                   <span className="font-mono text-[10px] text-[var(--text-muted)] uppercase font-semibold block">
                     Stars
                   </span>
@@ -324,7 +324,7 @@ export default function DeveloperActivity() {
                     <AnimatedCounter value={gh.stars ?? 0} />
                   </span>
                 </div>
-                <div className="p-3.5 rounded-xl border border-[var(--border-glass)] bg-[rgba(255,255,255,0.02)]">
+                <div className="activity-substat p-3.5 rounded-xl border border-[var(--border-glass)] bg-[rgba(255,255,255,0.02)]">
                   <span className="font-mono text-[10px] text-[var(--text-muted)] uppercase font-semibold block">
                     Followers
                   </span>
@@ -339,7 +339,7 @@ export default function DeveloperActivity() {
               </p>
             </div>
 
-            <footer className="pt-4 border-t border-[var(--border-glass)] mt-4 flex items-center justify-between flex-wrap gap-2">
+            <footer className="activity-card-footer pt-4 border-t border-[var(--border-glass)] mt-4 flex items-center justify-between flex-wrap gap-2">
               <span className="font-mono text-xs text-[var(--text-muted)]">
                 Handle: <strong className="text-[var(--text-primary)]">@{gh.username || "Nish0178"}</strong>
               </span>
@@ -362,7 +362,7 @@ export default function DeveloperActivity() {
             {secondaryPlatforms.map((item) => (
               <div
                 key={item.key}
-                className="p-5 rounded-xl border border-[var(--border-glass)] bg-[var(--bg-card)] flex items-center justify-between gap-4"
+                className="activity-secondary-card p-5 rounded-xl border border-[var(--border-glass)] bg-[var(--bg-card)] flex items-center justify-between gap-4"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="p-2.5 rounded-lg bg-[rgba(255,255,255,0.04)] shrink-0">

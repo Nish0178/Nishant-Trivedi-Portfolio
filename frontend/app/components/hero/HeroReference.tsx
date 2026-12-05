@@ -45,10 +45,10 @@ export default function HeroReference({
     prefersReduced
       ? {}
       : {
-          initial: { opacity: 0, y },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: DURATION.cinematic, delay, ease: EASING.cinematic },
-        };
+        initial: { opacity: 0, y },
+        animate: { opacity: 1, y: 0 },
+        transition: { duration: DURATION.cinematic, delay, ease: EASING.cinematic },
+      };
 
   return (
     <section
@@ -67,11 +67,11 @@ export default function HeroReference({
           prefersReduced
             ? { x: "-50%", y: "-50%" }
             : {
-                opacity: 1,
-                scale: 1,
-                x: `calc(-50% + ${parallax.x}px)`,
-                y: `calc(-50% + ${parallax.y}px)`,
-              }
+              opacity: 1,
+              scale: 1,
+              x: `calc(-50% + ${parallax.x}px)`,
+              y: `calc(-50% + ${parallax.y}px)`,
+            }
         }
         transition={
           parallax.x === 0 && parallax.y === 0
@@ -105,7 +105,7 @@ export default function HeroReference({
 
           <motion.div {...anim(0.24, 16)} className="hero-role-pills">
             <span className="hero-role-pill">Full-Stack Developer</span>
-            <span className="text-[var(--text-muted)]">•</span>
+            <span className="hero-role-dot text-[var(--text-muted)]">•</span>
             <span className="hero-role-pill">Android Developer</span>
           </motion.div>
 
@@ -160,7 +160,7 @@ export default function HeroReference({
         >
           <div className="portrait-wrapper">
             <img
-              src="/images/nishant-hero-portrait.jpg?v=2"
+              src="/images/nishant-hero-portrait.png?v=3"
               alt="Nishant Trivedi — Full-Stack Developer & Android Developer"
               width={1024}
               height={1024}

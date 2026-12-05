@@ -48,7 +48,7 @@ export default function ExperienceReference({ cmsExperiences }: ExperienceRefere
   }, [cmsExperiences]);
 
   return (
-    <section className="py-20 relative" id="experience" aria-labelledby="experience-heading">
+    <section className="experience-section py-20 relative" id="experience" aria-labelledby="experience-heading">
       <div className="parallax-watermark" aria-hidden="true">
         EXPERIENCE
       </div>
@@ -66,11 +66,11 @@ export default function ExperienceReference({ cmsExperiences }: ExperienceRefere
             className="hidden md:block absolute left-2.5 top-3 bottom-3 w-px bg-gradient-to-b from-[var(--color-accent)] via-[var(--border-glass)] to-transparent"
             aria-hidden="true"
           />
-          <StaggerGroup className="flex flex-col gap-6">
+          <StaggerGroup className="exp-list flex flex-col gap-6">
             {experiences.map((exp, idx) => (
               <StaggerItem
                 key={`${exp.id || "exp"}-${idx}`}
-                className="group relative p-6 sm:p-8 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-glass)] backdrop-blur-md hover:border-[var(--border-glass-glow)] hover:bg-[var(--bg-card-hover)] transition-all duration-300"
+                className="exp-card group relative p-6 sm:p-8 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-glass)] backdrop-blur-md hover:border-[var(--border-glass-glow)] hover:bg-[var(--bg-card-hover)] transition-all duration-300"
               >
                 <span
                   className="hidden md:block absolute -left-[27px] top-9 w-3 h-3 rounded-full bg-[var(--bg-dark)] border-2 border-[var(--color-accent)] group-hover:scale-125 group-hover:shadow-[0_0_12px_var(--color-accent-glow)] transition-all duration-300"

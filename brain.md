@@ -493,3 +493,11 @@ Added `V3__create_platform_stats_and_sync_tables.sql`:
 ### 6. Known Limitations / NEEDS VERIFICATION
 - **CodeChef / GeeksforGeeks / Codolio**: `NEEDS VERIFICATION` for live API credentials — CodeChef requires OAuth Partner approval, GeeksforGeeks has Cloudflare anti-bot protection, and Codolio lacks a documented public API. All three safely defer to `Snapshot` / `Last synced` / `DISABLED` states without fabrication.
 - **SMTP Credentials (`MAIL_USERNAME`, `MAIL_PASSWORD`)**: `NEEDS VERIFICATION` in deployment environment if live email notifications are required (contact persistence succeeds independently regardless of SMTP config).
+
+---
+
+# 14. JAVA 25 LTS RUNTIME UPGRADE (ADR-022)
+
+- **Runtime Target**: Upgraded the backend Java release and multi-stage Docker build/runtime images from Java 21 to Java 25 LTS.
+- **Framework Compatibility**: Updated the Spring Boot parent from 3.3.4 to 3.5.16, the latest 3.5 patch line documented as supporting Java 25. Avoided a Spring Boot major-version migration.
+- **Developer Documentation**: README prerequisites and current stack descriptions now specify Java 25 / Spring Boot 3.5.

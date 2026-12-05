@@ -3,7 +3,8 @@
  * Manages authentication, token storage, and CRUD operations against the Spring Boot backend.
  */
 
-const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
+import { getApiUrl } from "./url";
+
 const TOKEN_KEY = "nt_portfolio_admin_jwt";
 
 export interface AdminUser {
@@ -161,7 +162,7 @@ function getAuthHeaders(): HeadersInit {
 
 export async function loginAdmin(email: string, password: string): Promise<AdminAuthResponse> {
   try {
-    const res = await fetch(`${BACKEND_URL}/api/admin/auth/login`, {
+    const res = await fetch(getApiUrl("/api/admin/auth/login"), {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({ email, password }),
@@ -196,7 +197,7 @@ export async function verifyAdminSession(): Promise<AdminUser | null> {
     const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
     const timeoutId = controller ? setTimeout(() => controller.abort(), 4000) : null;
 
-    const res = await fetch(`${BACKEND_URL}/api/admin/auth/me`, {
+    const res = await fetch(getApiUrl("/api/admin/auth/me"), {
       headers: getAuthHeaders(),
       signal: controller?.signal,
     });
@@ -224,7 +225,7 @@ export function logoutAdmin(): void {
 
 export async function fetchDashboardStats(): Promise<DashboardStats | null> {
   try {
-    const res = await fetch(`${BACKEND_URL}/api/admin/dashboard/stats`, {
+    const res = await fetch(getApiUrl("/api/admin/dashboard/stats"), {
       headers: getAuthHeaders(),
     });
     if (res.ok) return await res.json();
@@ -240,7 +241,7 @@ export async function fetchDashboardStats(): Promise<DashboardStats | null> {
 
 export async function fetchAdminSection(sectionKey: string): Promise<Record<string, unknown> | null> {
   try {
-    const res = await fetch(`${BACKEND_URL}/api/admin/content/${sectionKey.toLowerCase()}`, {
+    const res = await fetch(getApiUrl(`/api/admin/content/${sectionKey.toLowerCase()}`), {
       headers: getAuthHeaders(),
     });
     if (res.ok) return await res.json();
@@ -255,7 +256,7 @@ export async function updateAdminSection(
   payload: Record<string, unknown>
 ): Promise<boolean> {
   try {
-    const res = await fetch(`${BACKEND_URL}/api/admin/content/${sectionKey.toLowerCase()}`, {
+    const res = await fetch(getApiUrl(`/api/admin/content/${sectionKey.toLowerCase()}`), {
       method: "PUT",
       headers: getAuthHeaders(),
       body: JSON.stringify(payload),
@@ -272,7 +273,7 @@ export async function updateAdminSection(
 
 export async function fetchAdminProjects(): Promise<ProjectRecord[]> {
   try {
-    const res = await fetch(`${BACKEND_URL}/api/admin/projects`, {
+    const res = await fetch(getApiUrl("/api/admin/projects"), {
       headers: getAuthHeaders(),
     });
     if (res.ok) return await res.json();
@@ -295,8 +296,8 @@ export async function saveAdminProjectDetailed(
   try {
     const isUpdate = !isCreateMode && Boolean(project.id);
     const url = isUpdate
-      ? `${BACKEND_URL}/api/admin/projects/${project.id}`
-      : `${BACKEND_URL}/api/admin/projects`;
+      ? getApiUrl(`/api/admin/projects/${project.id}`)
+      : getApiUrl("/api/admin/projects");
     const method = isUpdate ? "PUT" : "POST";
 
     const res = await fetch(url, {
@@ -334,7 +335,7 @@ export async function saveAdminProject(project: Partial<ProjectRecord>): Promise
 
 export async function deleteAdminProject(id: string): Promise<boolean> {
   try {
-    const res = await fetch(`${BACKEND_URL}/api/admin/projects/${id}`, {
+    const res = await fetch(getApiUrl(`/api/admin/projects/${id}`), {
       method: "DELETE",
       headers: getAuthHeaders(),
     });
@@ -361,7 +362,7 @@ export async function syncGitHubProjects(): Promise<{
   updatedCount?: number;
 }> {
   try {
-    const res = await fetch(`${BACKEND_URL}/api/admin/projects/sync-github`, {
+    const res = await fetch(getApiUrl("/api/admin/projects/sync-github"), {
       method: "POST",
       headers: getAuthHeaders(),
     });
@@ -401,7 +402,7 @@ export * from "./achievements";
 
 export async function fetchAdminEducation(): Promise<EducationRecord[]> {
   try {
-    const res = await fetch(`${BACKEND_URL}/api/admin/education`, {
+    const res = await fetch(getApiUrl("/api/admin/education"), {
       headers: getAuthHeaders(),
     });
     if (res.ok) return await res.json();
@@ -415,8 +416,8 @@ export async function saveAdminEducation(edu: Partial<EducationRecord>): Promise
   try {
     const isUpdate = Boolean(edu.id);
     const url = isUpdate
-      ? `${BACKEND_URL}/api/admin/education/${edu.id}`
-      : `${BACKEND_URL}/api/admin/education`;
+      ? getApiUrl(`/api/admin/education/${edu.id}`)
+      : getApiUrl("/api/admin/education");
     const method = isUpdate ? "PUT" : "POST";
 
     const res = await fetch(url, {
@@ -434,7 +435,7 @@ export async function saveAdminEducation(edu: Partial<EducationRecord>): Promise
 
 export async function deleteAdminEducation(id: number): Promise<boolean> {
   try {
-    const res = await fetch(`${BACKEND_URL}/api/admin/education/${id}`, {
+    const res = await fetch(getApiUrl(`/api/admin/education/${id}`), {
       method: "DELETE",
       headers: getAuthHeaders(),
     });
@@ -450,7 +451,7 @@ export async function deleteAdminEducation(id: number): Promise<boolean> {
 
 export async function fetchAdminSocials(): Promise<SocialRecord[]> {
   try {
-    const res = await fetch(`${BACKEND_URL}/api/admin/socials`, {
+    const res = await fetch(getApiUrl("/api/admin/socials"), {
       headers: getAuthHeaders(),
     });
     if (res.ok) return await res.json();
@@ -464,8 +465,8 @@ export async function saveAdminSocial(soc: Partial<SocialRecord>): Promise<Socia
   try {
     const isUpdate = Boolean(soc.id);
     const url = isUpdate
-      ? `${BACKEND_URL}/api/admin/socials/${soc.id}`
-      : `${BACKEND_URL}/api/admin/socials`;
+      ? getApiUrl(`/api/admin/socials/${soc.id}`)
+      : getApiUrl("/api/admin/socials");
     const method = isUpdate ? "PUT" : "POST";
 
     const res = await fetch(url, {
@@ -483,7 +484,7 @@ export async function saveAdminSocial(soc: Partial<SocialRecord>): Promise<Socia
 
 export async function deleteAdminSocial(id: number): Promise<boolean> {
   try {
-    const res = await fetch(`${BACKEND_URL}/api/admin/socials/${id}`, {
+    const res = await fetch(getApiUrl(`/api/admin/socials/${id}`), {
       method: "DELETE",
       headers: getAuthHeaders(),
     });
@@ -499,7 +500,7 @@ export async function deleteAdminSocial(id: number): Promise<boolean> {
 
 export async function fetchAdminMessages(): Promise<ContactMessageRecord[]> {
   try {
-    const res = await fetch(`${BACKEND_URL}/api/admin/messages`, {
+    const res = await fetch(getApiUrl("/api/admin/messages"), {
       headers: getAuthHeaders(),
     });
     if (res.ok) return await res.json();
@@ -511,7 +512,7 @@ export async function fetchAdminMessages(): Promise<ContactMessageRecord[]> {
 
 export async function toggleMessageReadStatus(id: number, isRead: boolean): Promise<boolean> {
   try {
-    const res = await fetch(`${BACKEND_URL}/api/admin/messages/${id}/read`, {
+    const res = await fetch(getApiUrl(`/api/admin/messages/${id}/read`), {
       method: "PATCH",
       headers: getAuthHeaders(),
       body: JSON.stringify({ isRead }),
@@ -528,7 +529,7 @@ export const markAdminMessageRead = toggleMessageReadStatus;
 
 export async function deleteAdminMessage(id: number): Promise<boolean> {
   try {
-    const res = await fetch(`${BACKEND_URL}/api/admin/messages/${id}`, {
+    const res = await fetch(getApiUrl(`/api/admin/messages/${id}`), {
       method: "DELETE",
       headers: getAuthHeaders(),
     });
@@ -544,7 +545,7 @@ export async function deleteAdminMessage(id: number): Promise<boolean> {
 
 export async function fetchAdminCertificates(): Promise<CertificateRecord[]> {
   try {
-    const res = await fetch(`${BACKEND_URL}/api/admin/certificates`, {
+    const res = await fetch(getApiUrl("/api/admin/certificates"), {
       headers: getAuthHeaders(),
     });
     if (res.ok) return await res.json();
@@ -558,8 +559,8 @@ export async function saveAdminCertificate(cert: Partial<CertificateRecord>): Pr
   try {
     const isUpdate = Boolean(cert.id);
     const url = isUpdate
-      ? `${BACKEND_URL}/api/admin/certificates/${cert.id}`
-      : `${BACKEND_URL}/api/admin/certificates`;
+      ? getApiUrl(`/api/admin/certificates/${cert.id}`)
+      : getApiUrl("/api/admin/certificates");
     const method = isUpdate ? "PUT" : "POST";
 
     const res = await fetch(url, {
@@ -577,7 +578,7 @@ export async function saveAdminCertificate(cert: Partial<CertificateRecord>): Pr
 
 export async function deleteAdminCertificate(id: number): Promise<boolean> {
   try {
-    const res = await fetch(`${BACKEND_URL}/api/admin/certificates/${id}`, {
+    const res = await fetch(getApiUrl(`/api/admin/certificates/${id}`), {
       method: "DELETE",
       headers: getAuthHeaders(),
     });
@@ -599,7 +600,7 @@ export async function uploadCertificateImage(
       formData.append("certificateId", String(certificateId));
     }
 
-    const res = await fetch(`${BACKEND_URL}/api/admin/media/certificate`, {
+    const res = await fetch(getApiUrl("/api/admin/media/certificate"), {
       method: "POST",
       headers: token ? { Authorization: `Bearer ${token}` } : {},
       body: formData,
@@ -620,7 +621,7 @@ export async function uploadCertificateImage(
 
 export async function fetchAdminResumeStatus(): Promise<ResumeStatusRecord | null> {
   try {
-    const res = await fetch(`${BACKEND_URL}/api/admin/resume`, {
+    const res = await fetch(getApiUrl("/api/admin/resume"), {
       headers: getAuthHeaders(),
     });
     if (res.ok) return await res.json();
@@ -638,7 +639,7 @@ export async function uploadAdminResumePdf(
     const formData = new FormData();
     formData.append("file", file);
 
-    const res = await fetch(`${BACKEND_URL}/api/admin/resume/upload`, {
+    const res = await fetch(getApiUrl("/api/admin/resume/upload"), {
       method: "POST",
       headers: token ? { Authorization: `Bearer ${token}` } : {},
       body: formData,
@@ -655,7 +656,7 @@ export async function uploadAdminResumePdf(
 
 export async function deleteAdminResumeFile(): Promise<boolean> {
   try {
-    const res = await fetch(`${BACKEND_URL}/api/admin/resume/file`, {
+    const res = await fetch(getApiUrl("/api/admin/resume/file"), {
       method: "DELETE",
       headers: getAuthHeaders(),
     });

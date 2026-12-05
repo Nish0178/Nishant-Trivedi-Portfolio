@@ -89,7 +89,11 @@ public class EmailService {
 
     public boolean isResendConfigured() {
         String key = resolveResendApiKey();
-        return !key.isBlank() && !key.contains("your-resend-key") && !key.contains("re_example");
+        if (key.isBlank()) return false;
+        String lower = key.toLowerCase();
+        return !lower.contains("your-resend-key")
+                && !lower.contains("your_resend")
+                && !lower.contains("re_example");
     }
 
     public boolean isSmtpConfigured() {
@@ -361,12 +365,12 @@ public class EmailService {
         String formattedTime = message.getCreatedAt() != null ? message.getCreatedAt().format(FORMATTER) : "Just now";
         String plainText = String.format(
                 "Hi %s,\n\n" +
-                "Thanks for reaching out. Your message regarding \"%s\" has been received successfully.\n\n" +
-                "I'll review it and get back to you soon.\n" +
+                "Thanks for contacting Nishant Trivedi. Your message regarding \"%s\" has been received and your enquiry has been recorded.\n\n" +
+                "Nishant will review your note and get back to you when appropriate.\n" +
                 "Submitted on: %s\n\n" +
                 "Best regards,\n" +
                 "Nishant Trivedi\n" +
-                "Full-Stack & Android Developer\n" +
+                "Software Engineer · Full-Stack & Android Developer\n" +
                 "https://github.com/Nish0178\n",
                 message.getName(),
                 message.getSubject(),
@@ -406,8 +410,8 @@ public class EmailService {
                 </div>
                 <div class="body-content">
                   <div class="salutation">Hi %s,</div>
-                  <p>Thanks for reaching out. Your message regarding <strong>"%s"</strong> has been received successfully.</p>
-                  <p>I'll review it and get back to you soon.</p>
+                  <p>Thanks for contacting Nishant Trivedi. Your message regarding <strong>"%s"</strong> has been received and your enquiry has been recorded.</p>
+                  <p>Nishant will review it and get back to you when appropriate.</p>
                   <p style="font-size: 12px; color: #71717a;">Submitted on: %s</p>
                   <div class="signoff">
                     <div class="signoff-name">Best regards,</div>
@@ -428,7 +432,7 @@ public class EmailService {
             </html>
             """.formatted(safeName, safeSubject, safeTime);
 
-        return new EmailPayload("Message received — Nishant Trivedi Portfolio", plainText, htmlText);
+        return new EmailPayload("Thanks for contacting Nishant Trivedi", plainText, htmlText);
     }
 
     private String escapeHtml(String text) {

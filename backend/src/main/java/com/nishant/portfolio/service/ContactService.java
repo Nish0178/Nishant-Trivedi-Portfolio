@@ -81,7 +81,15 @@ public class ContactService {
             EmailService.EmailDeliveryResult emailResult = emailService != null ? emailService.sendContactNotifications(saved) : null;
             if (emailResult != null) {
                 saved.setEmailStatus(emailResult.getStatus());
-                saved.setEmailError(emailResult.getError());
+                String err = emailResult.getError();
+                if (err != null && err.length() > 250) {
+                    err = err.substring(0, 250);
+                }
+                saved.setEmailError(err);
+                if (!emailResult.isSuccess()) {
+                    log.warn("Contact id={} persisted with emailStatus={}, diagnostic={}",
+                            saved.getId(), emailResult.getStatus(), emailResult.getError());
+                }
             } else {
                 saved.setEmailStatus("SKIPPED_NOT_CONFIGURED");
                 saved.setEmailError("Email dispatch result was null or unconfigured");
@@ -90,7 +98,8 @@ public class ContactService {
         } catch (Exception e) {
             log.warn("Non-fatal email notification error for message id={}: {}", saved.getId(), e.getMessage());
             saved.setEmailStatus("FAILED");
-            saved.setEmailError("Email dispatch error: " + (e.getMessage() != null ? e.getMessage() : "Unknown error"));
+            String msg = "Email dispatch error: " + (e.getMessage() != null ? e.getMessage() : "Unknown error");
+            saved.setEmailError(msg.length() > 250 ? msg.substring(0, 250) : msg);
             repository.save(saved);
         }
 

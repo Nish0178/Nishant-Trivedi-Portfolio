@@ -17,9 +17,6 @@ export const metadata: Metadata = {
       "Full-stack developer and software engineer. LaunchPilot AI, TodoPro Engine, Astrospacious.",
     type: "website",
   },
-  icons: {
-    icon: [{ url: "/favicon.png", type: "image/png" }],
-  },
 };
 
 export default function RootLayout({
