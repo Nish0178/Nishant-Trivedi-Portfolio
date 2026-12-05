@@ -1,6 +1,6 @@
-\<div align="center">
+<div align="center">
 
-\<img src="./frontend/public/images/nishant-hero-portrait.png" alt="Nishant Trivedi" width="230" />
+<img src="frontend/public/images/nishant-hero-portrait.png" alt="Nishant Trivedi" width="220"/>
 
 # NISHANT TRIVEDI
 
@@ -8,551 +8,344 @@
 
 **I build modern digital experiences, full-stack applications, and developer-focused products.**
 
-\<br>
+<br/>
 
-\<a href="[https://github.com/Nish0178](https://github.com/Nish0178)"> \<img src="[https://img.shields.io/badge/GitHub-Nish0178-111111?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-Nish0178-111111?style=for-the-badge\&logo=github\&logoColor=white)" /> \</a> \&nbsp; \<a href="mailto\:trivedinishant880\@gmail.com"> \<img src="[https://img.shields.io/badge/Email-Contact-EA3A5F?style=for-the-badge&logo=gmail&logoColor=white](https://img.shields.io/badge/Email-Contact-EA3A5F?style=for-the-badge\&logo=gmail\&logoColor=white)" /> \</a> \&nbsp; \<a href="[https://www.linkedin.com/](https://www.linkedin.com/)"> \<img src="[https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge\&logo=linkedin\&logoColor=white)" /> \</a>
+<a href="https://github.com/Nish0178">
+  <img src="https://img.shields.io/badge/GitHub-Nish0178-181717?style=for-the-badge&logo=github&logoColor=white" />
+</a>
+&nbsp;
+<a href="mailto:trivedinishant880@gmail.com">
+  <img src="https://img.shields.io/badge/Email-Get%20in%20Touch-EA4335?style=for-the-badge&logo=gmail&logoColor=white" />
+</a>
+&nbsp;
+<a href="https://www.linkedin.com/">
+  <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" />
+</a>
 
-\<br>\<br>
+<br/><br/>
 
-\<img src="[https://img.shields.io/badge/NEXT.JS-15-000000?style=for-the-badge&logo=next.js&logoColor=white](https://img.shields.io/badge/NEXT.JS-15-000000?style=for-the-badge\&logo=next.js\&logoColor=white)" /> \<img src="[https://img.shields.io/badge/REACT-19-61DAFB?style=for-the-badge&logo=react&logoColor=111111](https://img.shields.io/badge/REACT-19-61DAFB?style=for-the-badge\&logo=react\&logoColor=111111)" /> \<img src="[https://img.shields.io/badge/TYPESCRIPT-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white](https://img.shields.io/badge/TYPESCRIPT-5-3178C6?style=for-the-badge\&logo=typescript\&logoColor=white)" /> \<img src="[https://img.shields.io/badge/JAVA-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white](https://img.shields.io/badge/JAVA-21-ED8B00?style=for-the-badge\&logo=openjdk\&logoColor=white)" /> \<img src="[https://img.shields.io/badge/SPRING_BOOT-3.3-6DB33F?style=for-the-badge&logo=springboot&logoColor=white](https://img.shields.io/badge/SPRING_BOOT-3.3-6DB33F?style=for-the-badge\&logo=springboot\&logoColor=white)" /> \<img src="[https://img.shields.io/badge/POSTGRESQL-18-4169E1?style=for-the-badge&logo=postgresql&logoColor=white](https://img.shields.io/badge/POSTGRESQL-18-4169E1?style=for-the-badge\&logo=postgresql\&logoColor=white)" />
+<img src="https://img.shields.io/badge/NEXT.JS-15-000000?style=for-the-badge&logo=next.js&logoColor=white" />
+<img src="https://img.shields.io/badge/REACT-19-61DAFB?style=for-the-badge&logo=react&logoColor=111111" />
+<img src="https://img.shields.io/badge/TYPESCRIPT-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />
+<img src="https://img.shields.io/badge/JAVA-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" />
+<img src="https://img.shields.io/badge/SPRING_BOOT-3.3-6DB33F?style=for-the-badge&logo=springboot&logoColor=white" />
+<img src="https://img.shields.io/badge/POSTGRESQL-18-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" />
 
-\<br>
-
-\<img src="[https://img.shields.io/badge/TAILWIND_CSS-4.1-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white](https://img.shields.io/badge/TAILWIND_CSS-4.1-06B6D4?style=for-the-badge\&logo=tailwindcss\&logoColor=white)" /> \<img src="[https://img.shields.io/badge/MOTION-12-111111?style=for-the-badge&logo=framer&logoColor=white](https://img.shields.io/badge/MOTION-12-111111?style=for-the-badge\&logo=framer\&logoColor=white)" /> \<img src="[https://img.shields.io/badge/JWT-AUTH-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white](https://img.shields.io/badge/JWT-AUTH-000000?style=for-the-badge\&logo=jsonwebtokens\&logoColor=white)" /> \<img src="[https://img.shields.io/badge/FLYWAY-10-CC0000?style=for-the-badge&logo=flyway&logoColor=white](https://img.shields.io/badge/FLYWAY-10-CC0000?style=for-the-badge\&logo=flyway\&logoColor=white)" />
-
-\</div>
-
-\<br>
-
----
-
-\<div align="center">
-
-## ✦ PERSONAL DEVELOPER PORTFOLIO
-
-\</div>
-
-My personal portfolio is a **full-stack, CMS-driven developer platform** designed to present my work, experience, projects, technical skills, achievements, certificates, and professional profile through an interactive editorial interface.
-
-Rather than building a simple static portfolio, this project combines a modern frontend with a dedicated backend, database, authentication layer, private content-management Studio, contact infrastructure, transactional email, certificate management, and resume hosting.
-
-The website itself is intended to demonstrate the same engineering principles it represents:
-
-**clean architecture · responsive UX · interaction design · maintainability · security · performance**
+</div>
 
 ---
 
-\<div align="center">
+## ✦ Personal Developer Portfolio
 
-## ✦ EXPERIENCE THE WEBSITE
+This repository contains my personal developer portfolio — a full-stack web experience designed to present my **work, technical skills, experience, achievements, certifications, developer activity, and contact information** through a modern interactive interface.
 
-### 🌐 Portfolio
+The portfolio is more than a static landing page.
 
-[**Visit Portfolio →**](#)
-
-\</div>
+It includes a complete backend-powered content system with **CMS management, authentication, contact persistence, email notifications, certificate management, resume management, and dynamic portfolio content.**
 
 ---
 
-## ✦ WHAT'S INSIDE
+## ⚡ What This Portfolio Represents
 
-\<table>
-\<tr>
-\<td width="50%">
+<div align="center">
 
-### 🎨 Interactive Frontend
+| Focus | Description |
+|:---:|:---|
+| 💻 **Full-Stack Development** | Modern web applications with production-oriented architecture |
+| 📱 **Android Development** | Native Android applications using Kotlin and Jetpack Compose |
+| ⚙️ **Backend Engineering** | REST APIs, authentication, databases and service architecture |
+| 🎨 **Frontend Engineering** | Responsive, animated and interactive user experiences |
+| 🧠 **Problem Solving** | Competitive programming and algorithmic problem solving |
+| 🚀 **Product Building** | Turning ideas into functional, user-focused digital products |
 
-- Editorial dark visual system
+</div>
+
+---
+
+# 🧩 Portfolio Highlights
+
+### 🎬 Cinematic Hero Experience
+
+A visual-first hero section featuring my portrait, introduction, developer identity and primary actions.
+
+### 👨‍💻 About
+
+A concise overview of my background, engineering interests and approach to building software.
+
+### 🛠️ Technical Skills
+
+Interactive presentation of the technologies and tools I work with across frontend, backend, databases, Android and development tooling.
+
+### 🚀 Featured Projects
+
+A visual project showcase highlighting selected applications, products and experiments.
+
+Each project focuses on:
+
+- Problem being solved
+- Technology used
+- Engineering approach
+- Live experience
+- Source code
+
+### 💼 Experience
+
+A timeline-based presentation of internships, technical roles and professional experiences.
+
+### 📊 Developer Activity
+
+Dynamic developer activity and engineering metrics integrated into the portfolio experience.
+
+### 🏆 Achievements
+
+A dedicated section for hackathons, competitive programming milestones and other technical achievements.
+
+### 📜 Certificates
+
+CMS-managed certificates with:
+
+- Uploaded certificate images
+- Automatic carousel
 - Responsive layouts
-- Motion-driven interactions
-- Animated section reveals
-- Interactive project experiences
-- Horizontal accordions
-- Hover interactions
-- Responsive mobile compositions
+- Touch gestures
+- Keyboard navigation
+- Hover pause
+- Certificate inspection modal
 
-\</td>
-\<td width="50%">
+### 📄 Resume
 
-### ⚙️ Full-Stack Infrastructure
+A dedicated resume viewing experience allowing visitors to open my latest resume directly from the portfolio.
 
-- Next.js application
-- Spring Boot REST API
-- PostgreSQL persistence
-- Flyway migrations
-- JWT authentication
-- Private Admin Studio
-- CMS-driven content
-- Transactional email
+### 📬 Contact
 
-\</td>
-\</tr>
+A backend-powered contact system where messages are:
 
-\<tr>
-\<td width="50%">
+**Visitor → Portfolio → PostgreSQL → Email Notification**
 
-### 🏆 Professional Showcase
-
-- Projects
-- Skills
-- Experience
-- Achievements
-- Certificates
-- Developer activity
-- Resume
-- Social profiles
-
-\</td>
-\<td width="50%">
-
-### 📬 Communication System
-
-- Contact form
-- PostgreSQL persistence
-- Owner email notification
-- Visitor acknowledgement
-- Reply-to support
-- Contact management inside Studio
-
-\</td> \</tr> \</table>
+The system supports owner notifications and visitor acknowledgement emails through the email service.
 
 ---
 
-\<div align="center">
+# 🏗️ Architecture
 
-## ✦ TECHNOLOGY
+```text
+                    ┌─────────────────────────┐
+                    │       Portfolio         │
+                    │       Next.js 15         │
+                    │       React 19           │
+                    └────────────┬────────────┘
+                                 │
+                                 ▼
+                    ┌─────────────────────────┐
+                    │      REST API Layer      │
+                    │      Spring Boot 3       │
+                    │         Java 21          │
+                    └────────────┬────────────┘
+                                 │
+                ┌────────────────┼────────────────┐
+                │                │                │
+                ▼                ▼                ▼
+        ┌──────────────┐  ┌──────────────┐  ┌──────────────┐
+        │ PostgreSQL   │  │     CMS      │  │    Email     │
+        │   Database   │  │   Content    │  │   Service    │
+        └──────────────┘  └──────────────┘  └──────────────┘
+```
 
-\</div>
+---
+
+# 🧰 Technology Stack
 
 ### Frontend
 
-\<p align="center">
-
-\<img src="[https://skillicons.dev/icons?i=nextjs,react,ts,tailwind,threejs](https://skillicons.dev/icons?i=nextjs,react,ts,tailwind,threejs)" />
-
-\</p>
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Motion
+- Lucide Icons
 
 ### Backend
 
-\<p align="center">
-
-\<img src="[https://skillicons.dev/icons?i=java,spring,maven](https://skillicons.dev/icons?i=java,spring,maven)" />
-
-\</p>
-
-### Database & Infrastructure
-
-\<p align="center">
-
-\<img src="[https://skillicons.dev/icons?i=postgresql](https://skillicons.dev/icons?i=postgresql)" />
-
-\</p>
-
-### Development Tools
-
-\<p align="center">
-
-\<img src="[https://skillicons.dev/icons?i=git,github,vscode,postman](https://skillicons.dev/icons?i=git,github,vscode,postman)" />
-
-\</p>
-
----
-
-\<div align="center">
-
-## ✦ SYSTEM ARCHITECTURE
-
-\</div>
-
-```text
-                         ┌─────────────────────────┐
-                         │         VISITOR         │
-                         └────────────┬────────────┘
-                                      │
-                                      ▼
-                         ┌─────────────────────────┐
-                         │       NEXT.JS 15        │
-                         │    React + TypeScript   │
-                         └────────────┬────────────┘
-                                      │
-                                  REST API
-                                      │
-                                      ▼
-                         ┌─────────────────────────┐
-                         │     SPRING BOOT 3       │
-                         │         JAVA 21         │
-                         └────────────┬────────────┘
-                                      │
-                    ┌─────────────────┼─────────────────┐
-                    │                 │                 │
-                    ▼                 ▼                 ▼
-             ┌──────────────┐  ┌──────────────┐  ┌──────────────┐
-             │ PostgreSQL 18│  │    Resend    │  │    Media     │
-             │   Database   │  │    Email     │  │   Storage    │
-             └──────────────┘  └──────────────┘  └──────────────┘
-                                     
-                                     
-                         ┌─────────────────────────┐
-                         │      PRIVATE STUDIO     │
-                         │        ADMIN CMS        │
-                         └────────────┬────────────┘
-                                      │
-                                      ▼
-                         ┌─────────────────────────┐
-                         │ JWT + SPRING SECURITY   │
-                         └─────────────────────────┘
-```
-
----
-
-\<div align="center">
-
-## ✦ PRIVATE STUDIO
-
-### One place to manage the entire portfolio.
-
-\</div>
-
-The portfolio contains a dedicated authenticated **Studio** that acts as its content-management layer.
-
-Instead of modifying frontend source code every time portfolio content changes, the Studio allows content to be managed through the application.
-
-### Studio capabilities
-
-```text
-PROFILE
-PROJECTS
-SKILLS
-EXPERIENCE
-ACHIEVEMENTS
-CERTIFICATES
-RESUME
-SOCIAL LINKS
-CONTACT SUBMISSIONS
-WEBSITE CONFIGURATION
-```
-
-The public website consumes the managed content through the backend API.
-
----
-
-## ✦ CERTIFICATE EXPERIENCE
-
-Certificates are not hardcoded into a long static grid.
-
-The portfolio uses a CMS-driven interactive certificate system featuring:
-
-- Automatic sliding
-- Infinite looping
-- Responsive card layouts
-- Pagination
-- Previous / next controls
-- Hover pause
-- Touch swipe
-- Keyboard navigation
-- Reduced-motion support
-- Certificate inspection modal
-- Uploaded certificate images
-
-New certificates can be uploaded through Studio and automatically appear on the public website.
-
----
-
-## ✦ CONTACT PIPELINE
-
-```text
-             VISITOR
-                │
-                ▼
-        ┌───────────────┐
-        │ Contact Form  │
-        └───────┬───────┘
-                │
-                ▼
-        ┌───────────────┐
-        │ Spring Boot   │
-        │ Contact API   │
-        └───────┬───────┘
-                │
-                ▼
-        ┌───────────────┐
-        │  PostgreSQL   │
-        │   Persist     │
-        └───────┬───────┘
-                │
-          ┌─────┴─────┐
-          │           │
-          ▼           ▼
-      OWNER MAIL   VISITOR MAIL
-      NOTIFICATION ACKNOWLEDGEMENT
-```
-
-The system follows a **persistence-first** approach so that a failed email delivery does not erase the visitor's enquiry.
-
-The owner's notification also uses the visitor's email as the reply address, allowing direct replies from the inbox.
-
----
-
-## ✦ SECURITY
-
-The private Studio is protected by the backend security layer.
-
-### Security mechanisms
-
-- JWT authentication
+- Java
+- Spring Boot
+- REST APIs
+- JWT Authentication
 - Spring Security
-- Protected admin routes
-- Role-aware authorization
-- Login attempt protection
-- Account lockout
-- Server-side validation
-- Environment-based secrets
 
-No production API keys or credentials are committed to the repository.
+### Database
+
+- PostgreSQL
+- Flyway
+
+### Development
+
+- Git
+- GitHub
+- VS Code
+- Android Studio
+- Postman
+- Maven
+- npm
+
+### Android
+
+- Kotlin
+- Jetpack Compose
 
 ---
 
-\<div align="center">
+# 🔐 Portfolio Studio
 
-## ✦ FEATURED WORK
+The portfolio includes a private **Studio / CMS dashboard** used to manage the content displayed on the public website.
 
-\</div>
+The Studio provides controlled management of portfolio content such as:
+
+- Projects
+- Experience
+- Certificates
+- Resume
+- Skills
+- Achievements
+- Social links
+- Contact messages
+- Website content
+
+The public website consumes this managed content dynamically rather than relying entirely on hard-coded data.
+
+---
+
+# 📩 Contact System
+
+The contact system follows a database-first workflow.
+
+```text
+Visitor submits form
+        │
+        ▼
+Backend validates request
+        │
+        ▼
+Message persisted in PostgreSQL
+        │
+        ├──────────────► Owner notification
+        │
+        └──────────────► Visitor acknowledgement
+```
+
+Owner notification emails include the visitor's email as **Reply-To**, allowing direct replies from the inbox.
+
+---
+
+# 🎯 Selected Work
+
+<div align="center">
 
 ### 🚀 LaunchPilot AI
 
-AI-focused application combining modern web development with automated workflows.
+AI-powered product focused on streamlining development and launch workflows.
+
+**Next.js · React · TypeScript · Node.js · AI**
+
+<br/>
 
 ### ✅ TodoPro
 
-Full-stack task management platform with dedicated frontend and backend services.
+A full-stack productivity application designed around task management and a clean user experience.
 
-### 🧩 GitHub Card Generator
+**React · TypeScript · Node.js · PostgreSQL**
 
-Developer-focused utility for generating GitHub profile and project cards.
+<br/>
 
-### 🌌 Astrospacious
+### 🪐 Astrospacious
 
-Production-oriented web development project focused on delivering a polished digital experience.
+A production-oriented web experience developed during my web development internship.
 
----
+**React · JavaScript · Web Technologies**
 
-## ✦ PROFESSIONAL EXPERIENCE
-
-The portfolio presents professional experience through an interactive timeline covering work across:
-
-- AI video development
-- Full-stack engineering
-- Web development
-- Open-source contribution
-- Developer communities
-- Technical programs
+</div>
 
 ---
 
-\<div align="center">
+# 🏆 Achievements
 
-## ✦ RESPONSIVE BY DESIGN
-
-\</div>
-
-The interface is designed across the complete device spectrum.
-
-```text
-MOBILE
-320px ─────────────────── 430px
-
-TABLET
-640px ────────────────── 1024px
-
-DESKTOP
-1280px ───────────────── 1536px+
-```
-
-The mobile experience uses dedicated responsive composition while maintaining the same visual language, hierarchy, and interaction philosophy as the desktop experience.
+- 🥇 **QBX Arena Hackathon 2026 — Top 10 Runner-Up**
+- 🏅 **Lenovo LEAP Hackathon 2026 — Top 50**
+- 💻 **450+ LeetCode Problems Solved**
+- 🧩 Active competitive programming practice
+- 🌐 Open-source contribution and community involvement
 
 ---
 
-\<div align="center">
+# 💼 Experience
 
-## ✦ PROJECT STRUCTURE
+**Techdock Labs**  
+AI Video Editor Intern · Jul 2026 – Present
 
-\</div>
+**Open Source Connect**  
+Open Source Contributor / Campus Lead · Jul 2026 – Present
 
-```text
-Nishant-Trivedi-Portfolio/
-│
-├── frontend/
-│   ├── app/
-│   ├── components/
-│   ├── public/
-│   │   └── images/
-│   ├── styles/
-│   └── package.json
-│
-├── backend/
-│   ├── src/
-│   │   ├── main/
-│   │   └── test/
-│   └── pom.xml
-│
-├── package.json
-├── brain.md
-├── .gitignore
-└── README.md
-```
+**ASTROSPACIOUS**  
+Web Development Intern · Nov 2025 – Aug 2026
+
+**StaxTech**  
+Full-Stack Developer Intern · Jan 2026 – Apr 2026
 
 ---
 
-\<div align="center">
+# 🎓 Education
 
-## ✦ RUN LOCALLY
+### B.Tech — Computer Science & Engineering
 
-\</div>
+**Ambalika Institute of Management & Technology**  
+AKTU, Lucknow
 
-### Requirements
-
-- Node.js
-- npm
-- Java 21
-- Maven
-- PostgreSQL 18
-
-### Clone
-
-```bash
-git clone https://github.com/Nish0178/Nishant-Trivedi-Portfolio.git
-cd Nishant-Trivedi-Portfolio
-```
-
-### Start Frontend
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-Runs at:
-
-```text
-http://localhost:3000
-```
-
-### Start Backend
-
-```powershell
-cd backend
-.\mvnw.cmd spring-boot:run
-```
-
-Runs at:
-
-```text
-http://localhost:8080
-```
+**2024 – 2028**
 
 ---
 
-## ✦ ENVIRONMENT
+# 📈 Engineering Philosophy
 
-Create the required environment variables locally.
+> **Build with curiosity. Engineer with intent.**
 
-```env
-DATABASE_URL=
-JWT_SECRET=
-CONTACT_TO_EMAIL=
-CONTACT_FROM_EMAIL=
-RESEND_API_KEY=
-```
+I enjoy working at the intersection of **product thinking, software engineering and user experience**.
 
-> Never commit real credentials, API keys, or production secrets.
+My goal is not simply to make software that works — but to build products that feel thoughtful, reliable and useful.
 
 ---
 
-\<div align="center">
+# 🌐 Connect With Me
 
-## ✦ QUALITY & TESTING
+<div align="center">
 
-\</div>
+<a href="https://github.com/Nish0178">
+<img src="https://img.shields.io/badge/GitHub-Nish0178-181717?style=for-the-badge&logo=github&logoColor=white"/>
+</a>
 
-The project includes automated verification across the frontend and backend.
+<a href="mailto:trivedinishant880@gmail.com">
+<img src="https://img.shields.io/badge/Email-trivedinishant880%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white"/>
+</a>
 
-```text
-✓ Backend unit tests
-✓ TypeScript validation
-✓ ESLint
-✓ Production build
-✓ Browser-based E2E testing
-✓ Responsive viewport testing
-✓ Contact flow verification
-✓ Certificate interaction testing
-✓ Authentication testing
-```
+<a href="https://www.linkedin.com/">
+<img src="https://img.shields.io/badge/LinkedIn-Nishant%20Trivedi-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"/>
+</a>
 
----
+<br/><br/>
 
-\<div align="center">
+**Portfolio:** Personal Developer Portfolio  
+**GitHub:** `github.com/Nish0178`
 
-## ✦ DEPLOYMENT
-
-\</div>
-
-```text
-                         GitHub
-                           │
-              ┌────────────┴────────────┐
-              │                         │
-              ▼                         ▼
-           Vercel                    Render
-         Next.js App            Spring Boot API
-                                        │
-                                        ▼
-                                     Neon
-                                  PostgreSQL
-                                        │
-                                        ▼
-                                     Resend
-                                      Email
-```
+</div>
 
 ---
 
-\<div align="center">
+<div align="center">
 
-## ✦ CONNECT WITH ME
-
-\<br>
-
-\<img src="./frontend/public/images/nishant-hero-portrait.png" alt="Nishant Trivedi" width="150" />
-
-### Nishant Trivedi
-
-**B.Tech CSE · Full-Stack Developer · Android Developer**
-
-\<br>
-
-\<a href="[https://github.com/Nish0178](https://github.com/Nish0178)">
-\<img src="[https://img.shields.io/badge/GitHub-Nish0178-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-Nish0178-181717?style=for-the-badge\&logo=github\&logoColor=white)" />
-\</a>
-
-\<a href="mailto\:trivedinishant880\@gmail.com">
-\<img src="[https://img.shields.io/badge/Email-Get%20in%20touch-EA3A5F?style=for-the-badge&logo=gmail&logoColor=white](https://img.shields.io/badge/Email-Get%20in%20touch-EA3A5F?style=for-the-badge\&logo=gmail\&logoColor=white)" />
-\</a>
-
-\</div>
-
-\<br>
-
----
-
-\<div align="center">
-
-### Built with curiosity, engineered with intent.
+### ✦ Built with curiosity, engineered with intent.
 
 **Next.js · React · TypeScript · Java · Spring Boot · PostgreSQL**
 
-\<br>
+<br/>
 
-⭐ If you find the project interesting, consider giving the repository a star.
+<img src="https://komarev.com/ghpvc/?username=Nish0178&style=flat-square&color=ff416c" alt="Profile views"/>
 
-\</div>
+</div>
