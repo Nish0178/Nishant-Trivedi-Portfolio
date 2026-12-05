@@ -1,138 +1,542 @@
-# Nishant Trivedi — Engineering Portfolio & Digital Identity
+\<div align="center">
 
-Full-stack personal portfolio and systems showcase built with **Next.js 15 + React 19 + TypeScript + Tailwind CSS** on the frontend, powered by a production-grade **Java 25 + Spring Boot 3 + PostgreSQL** REST backend in `/backend`.
+\<img src="./frontend/public/images/nishant-hero-portrait.png" alt="Nishant Trivedi" width="180" />
+
+# Nishant Trivedi
+
+### Full-Stack Developer · Android Developer · Software Engineer
+
+Building modern web applications, developer tools, and digital experiences with a focus on clean engineering and thoughtful UX.
+
+\<br />
+
+\<a href="[https://github.com/Nish0178](https://github.com/Nish0178)">   \<img src="[https://img.shields.io/badge/GitHub-Nish0178-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-Nish0178-181717?style=for-the-badge\&logo=github\&logoColor=white)" alt="GitHub" /> \</a> \<a href="mailto\:trivedinishant880\@gmail.com">   \<img src="[https://img.shields.io/badge/Email-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white](https://img.shields.io/badge/Email-Contact-EA4335?style=for-the-badge\&logo=gmail\&logoColor=white)" alt="Email" /> \</a>
+
+\<br />\<br />
+
+\<img src="[https://img.shields.io/badge/Next.js-15-000000?style=for-the-badge&logo=next.js&logoColor=white](https://img.shields.io/badge/Next.js-15-000000?style=for-the-badge\&logo=next.js\&logoColor=white)" alt="Next.js" />
+\<img src="[https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=111111](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge\&logo=react\&logoColor=111111)" alt="React" />
+\<img src="[https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge\&logo=typescript\&logoColor=white)" alt="TypeScript" />
+\<img src="[https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge\&logo=openjdk\&logoColor=white)" alt="Java" />
+\<img src="[https://img.shields.io/badge/Spring%20Boot-3.3-6DB33F?style=for-the-badge&logo=springboot&logoColor=white](https://img.shields.io/badge/Spring%20Boot-3.3-6DB33F?style=for-the-badge\&logo=springboot\&logoColor=white)" alt="Spring Boot" />
+\<img src="[https://img.shields.io/badge/PostgreSQL-18-4169E1?style=for-the-badge&logo=postgresql&logoColor=white](https://img.shields.io/badge/PostgreSQL-18-4169E1?style=for-the-badge\&logo=postgresql\&logoColor=white)" alt="PostgreSQL" />
+
+\</div>
 
 ---
 
-## Architecture Overview
+## About
 
+This repository contains the source code for my personal developer portfolio.
+
+The portfolio is built as a full-stack application rather than a static personal website. It combines a highly interactive frontend with a Java/Spring Boot backend, PostgreSQL database, authenticated admin Studio, CMS-driven content, contact management, email notifications, certificate management, and resume hosting.
+
+The goal is to make the portfolio itself demonstrate the engineering skills, architecture, and attention to detail behind the work.
+
+---
+
+## Portfolio
+
+The public website includes:
+
+- Hero introduction
+- About
+- Technical skills
+- Featured projects
+- Professional experience
+- Developer activity
+- Achievements
+- Certificates & technical credentials
+- Beyond the Code
+- Contact
+- Resume viewer
+- Social profiles
+
+The interface uses a dark editorial visual system with responsive layouts, motion, interactive cards, horizontal accordions, certificate carousel interactions, modals, and responsive mobile compositions.
+
+---
+
+## Tech Stack
+
+### Frontend
+
+| Technology                   | Purpose                     |
+| ---------------------------- | --------------------------- |
+| Next.js 15                   | Application framework       |
+| React 19                     | UI development              |
+| TypeScript                   | Type-safe development       |
+| Tailwind CSS                 | Styling                     |
+| Motion                       | Animations and interactions |
+| Lucide                       | Interface icons             |
+| Three.js / React Three Fiber | Interactive visual elements |
+
+### Backend
+
+| Technology      | Purpose                          |
+| --------------- | -------------------------------- |
+| Java 21         | Backend development              |
+| Spring Boot 3.3 | REST API and application layer   |
+| Spring Security | Authentication and authorization |
+| Maven           | Build and dependency management  |
+| JWT             | Admin authentication             |
+
+### Database & Services
+
+| Technology    | Purpose                        |
+| ------------- | ------------------------------ |
+| PostgreSQL 18 | Application database           |
+| Flyway        | Database migrations            |
+| Resend        | Transactional email            |
+| REST APIs     | Frontend/backend communication |
+
+---
+
+## Architecture
+
+```text
+                         ┌──────────────────────┐
+                         │       Visitor        │
+                         └──────────┬───────────┘
+                                    │
+                                    ▼
+                         ┌──────────────────────┐
+                         │      Next.js 15      │
+                         │   React + TypeScript │
+                         └──────────┬───────────┘
+                                    │
+                              REST / API
+                                    │
+                                    ▼
+                         ┌──────────────────────┐
+                         │    Spring Boot 3     │
+                         │        Java 21       │
+                         └──────────┬───────────┘
+                                    │
+                    ┌───────────────┼───────────────┐
+                    │               │               │
+                    ▼               ▼               ▼
+             ┌────────────┐  ┌────────────┐  ┌────────────┐
+             │ PostgreSQL │  │   Resend   │  │   Media    │
+             │     18     │  │   Email    │  │   Storage  │
+             └────────────┘  └────────────┘  └────────────┘
+
+
+                         ┌──────────────────────┐
+                         │    Private Studio    │
+                         │      Admin CMS       │
+                         └──────────┬───────────┘
+                                    │
+                                    ▼
+                         ┌──────────────────────┐
+                         │ JWT + Spring Security│
+                         └──────────────────────┘
 ```
-Browser
+
+---
+
+## Admin Studio
+
+The portfolio includes a private authenticated **Studio** for managing website content.
+
+Instead of hardcoding every piece of portfolio information into the frontend, the Studio allows content to be managed through the backend.
+
+### Managed Content
+
+- Profile information
+- Projects
+- Skills
+- Experience
+- Achievements
+- Certificates
+- Resume
+- Social links
+- Contact submissions
+- Website configuration
+
+This makes the portfolio easier to maintain and allows content updates without rebuilding individual sections manually.
+
+---
+
+## Authentication & Security
+
+The Studio is protected using backend authentication.
+
+Security includes:
+
+- JWT-based authentication
+- Protected admin routes
+- Spring Security
+- Role-aware authorization
+- Login attempt protection
+- Account lockout handling
+- Server-side validation
+- Environment-based secrets
+
+Sensitive credentials are never stored directly in the repository.
+
+---
+
+## Contact System
+
+The contact section is connected to the backend and PostgreSQL.
+
+The flow is:
+
+```text
+Visitor
    │
    ▼
-Next.js 15 (React 19 + TypeScript + Tailwind CSS)
-   │
-   │  TypeScript API Client Layer (lib/api/)
-   │  [POST /api/contact | GET /api/health | GET /api/projects]
-   ▼
-Java 25 + Spring Boot 3.5 (/backend)
-   │
-   ├── ContactController (Jakarta Validation: Name, Email, Subject, Message)
-   ├── HealthController  (Service Health Status)
-   ├── ProjectController (GitHub Discovery & Rule Filtering)
-   ├── ContactService    (Business logic & transactions)
-   ├── GlobalExceptionHandler (Standardized JSON error responses)
-   └── ContactMessageRepository (Spring Data JPA)
+Contact Form
    │
    ▼
-PostgreSQL 18 Database (`contact_messages` table)
+Spring Boot API
+   │
+   ▼
+PostgreSQL
+   │
+   ├───────────────┐
+   ▼               ▼
+Owner Email     Visitor
+Notification    Acknowledgement
+```
+
+### Owner notification
+
+When a visitor submits the form, the owner receives an email containing:
+
+- Visitor name
+- Visitor email
+- Subject
+- Message
+- Timestamp
+
+The visitor's email is used as the reply address so the owner can reply directly.
+
+### Visitor acknowledgement
+
+The system can also send an automatic acknowledgement to the visitor confirming that the enquiry was received.
+
+### Persistence-first behavior
+
+The contact submission is persisted before email delivery is considered complete.
+
+This means an email failure does not cause the submitted enquiry to disappear from the database.
+
+---
+
+## Certificates
+
+Certificates are managed dynamically through the Studio.
+
+The public certificate section includes:
+
+- CMS-driven certificate data
+- Uploaded certificate images
+- Automatic sliding carousel
+- Infinite looping
+- Pagination controls
+- Previous / next controls
+- Hover pause
+- Touch swipe
+- Keyboard navigation
+- Responsive layouts
+- Certificate inspection modal
+- Uploaded image preview
+- Reduced-motion support
+
+New certificates can be added through the Studio without manually modifying the frontend section.
+
+---
+
+## Resume
+
+The resume is uploaded and managed through the Studio.
+
+The public website provides an internal resume route that opens the PDF directly in the browser.
+
+This allows the resume to be replaced from the CMS without changing public links throughout the website.
+
+---
+
+## Developer Activity
+
+The portfolio includes developer activity to provide a more dynamic representation of ongoing work.
+
+The activity area can surface information such as:
+
+- GitHub repositories
+- Contribution activity
+- Coding activity
+- Developer statistics
+- Recent project activity
+
+---
+
+## Featured Projects
+
+The portfolio showcases selected development work, including:
+
+### LaunchPilot AI
+
+AI-focused application combining modern web development with automated workflows.
+
+### TodoPro
+
+Full-stack task management application with separate frontend and backend services.
+
+### GitHub Card Generator
+
+Developer utility for generating GitHub profile/project cards.
+
+### Astrospacious
+
+Web development project focused on building a polished production-oriented web experience.
+
+Project information is designed to be CMS-driven where applicable.
+
+---
+
+## Experience
+
+The portfolio presents professional experience through an interactive timeline.
+
+Selected experience includes work across:
+
+- AI video development
+- Full-stack development
+- Web development
+- Open-source contribution
+- Developer communities
+- Campus and technical programs
+
+---
+
+## Responsive Design
+
+The portfolio is designed for desktop, tablet, and mobile devices.
+
+### Mobile
+
+```text
+320px ─────────────── 430px
+```
+
+### Tablet
+
+```text
+640px ─────────────── 1024px
+```
+
+### Desktop
+
+```text
+1280px ────────────── 1536px+
+```
+
+The mobile interface uses dedicated responsive composition while preserving the visual identity and interaction language of the desktop experience.
+
+---
+
+## Project Structure
+
+```text
+Nishant-Trivedi-Portfolio/
+│
+├── frontend/
+│   ├── app/
+│   ├── components/
+│   ├── public/
+│   │   └── images/
+│   ├── styles/
+│   ├── package.json
+│   └── ...
+│
+├── backend/
+│   ├── src/
+│   │   ├── main/
+│   │   └── test/
+│   ├── pom.xml
+│   └── ...
+│
+├── package.json
+├── brain.md
+├── .gitignore
+└── README.md
 ```
 
 ---
 
-## Core Features
+## Local Development
 
-- **Cinematic Dark & Warm Light Themes**: Seamless theme toggle with persistent state and WCAG AA contrast compliance across buttons, typography, cards, and borders.
-- **Centered Hero Media**: Hardware-accelerated HTML5 `<video>` element (native 9:16 aspect ratio) horizontally and vertically centered in its grid column space.
-- **Scroll-Coupled Card Stacking**: Reversible sticky stacking card deck for engineering projects with Framer Motion scroll coupling.
-- **Spring Boot 3 Contact API**:
-  - `POST /api/contact`: Form input validation with Jakarta annotations (`@NotBlank`, `@Email`, `@Size`), saving client submissions into PostgreSQL.
-  - Returns structured status feedback to the frontend terminal.
-  - Fallback resilient: If the backend is offline, the frontend provides instant 1-click fallback to the direct email client.
-- **Spring Boot 3 Health API**:
-  - `GET /api/health`: Provides a structured health status JSON: `{ "status": "UP", "service": "portfolio-api" }`.
-- **GitHub Repository Synchronization**:
-  - Discovers public repositories for `@Nish0178`, excludes forks and internal template repos, and seamlessly merges with curated flagship projects.
+### Requirements
+
+Make sure the following are installed:
+
+- Node.js
+- npm
+- Java 21
+- Maven
+- PostgreSQL 18
 
 ---
 
-## Repository Structure
-
-```
-/
-├── frontend/             # Next.js 15 App Router, React 19, Tailwind CSS, TypeScript
-│   ├── app/              # Layout, pages, and components (Hero, About, SelectedWork, Stack, Experience, Contact, Navigation)
-│   ├── lib/              # API abstraction layer (api/contact.ts, api/health.ts, api/projects.ts) and portfolio data
-│   ├── public/           # Static images, icons, and native video assets
-│   ├── package.json      # Frontend dependencies & Next.js scripts
-│   ├── tsconfig.json     # TypeScript configuration
-│   └── next.config.mjs   # Next.js configuration
-├── backend/              # Spring Boot 3 REST API (Java 25, Spring Data JPA, PostgreSQL)
-│   ├── pom.xml           # Maven build specification & dependencies
-│   └── src/
-│       ├── main/java/com/nishant/portfolio/
-│       │   ├── config/       # CORS configuration
-│       │   ├── controller/   # ContactController, HealthController, ProjectController
-│       │   ├── dto/          # ContactRequest, ContactResponse, HealthResponse, ProjectDto
-│       │   ├── entity/       # ContactMessage JPA entity
-│       │   ├── exception/    # GlobalExceptionHandler for structured validation errors
-│       │   ├── repository/   # ContactMessageRepository Spring Data JPA
-│       │   ├── service/      # ContactService, GitHubSyncService
-│       │   └── PortfolioApplication.java
-│       ├── main/resources/application.yml
-│       └── test/             # JUnit 5 & MockMvc test suite (using isolated H2 in-memory DB)
-├── package.json          # Root workspace scripts (delegating to frontend and backend)
-├── README.md             # Project documentation & setup instructions
-└── brain.md              # Persistent project memory and Architectural Decision Records (ADRs)
-```
-
----
-
-## Getting Started
-
-### 1. Prerequisites
-
-- **Node.js**: 18.17+ (Node 20+ recommended)
-- **Java**: JDK 25+
-- **Maven**: 3.9+
-- **PostgreSQL**: 16+ (local service running on port 5432)
-
-### 2. Frontend Setup (Next.js)
+### Clone Repository
 
 ```bash
-# Run from repository root:
-npm run dev
+git clone https://github.com/Nish0178/Nishant-Trivedi-Portfolio.git
 
-# Or directly within the frontend directory:
+cd Nishant-Trivedi-Portfolio
+```
+
+---
+
+### Frontend
+
+```bash
 cd frontend
+npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the portfolio.
+Frontend:
 
-### 3. Backend Setup (Spring Boot)
-
-Configure environment variables for database connectivity:
-
-| Variable | Description | Default |
-| :--- | :--- | :--- |
-| `DB_URL` | PostgreSQL JDBC Connection URL | `jdbc:postgresql://localhost:5432/portfolio_db` |
-| `DB_USERNAME` | PostgreSQL User | `postgres` |
-| `DB_PASSWORD` | PostgreSQL Password | *(None — must be supplied via environment)* |
-| `FRONTEND_URL` | Allowed CORS Frontend Origin | `http://localhost:3000` |
-
-Start the backend:
-
-```bash
-cd backend
-mvn spring-boot:run
+```text
+http://localhost:3000
 ```
-
-The Spring Boot API will start on port `8080`.
 
 ---
 
-## Verification & Testing
+### Backend
 
-### Automated Backend Tests
-Run the JUnit 5 test suite (runs in complete isolation using the H2 database):
+Open another terminal:
 
 ```bash
 cd backend
-mvn test
 ```
 
-### Next.js Production Build
+Windows:
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+Backend:
+
+```text
+http://localhost:8080
+```
+
+---
+
+## Environment Variables
+
+Create the required environment configuration using the provided example files.
+
+Typical configuration includes:
+
+```env
+DATABASE_URL=
+JWT_SECRET=
+CONTACT_TO_EMAIL=
+CONTACT_FROM_EMAIL=
+RESEND_API_KEY=
+```
+
+Never commit real credentials or API keys to Git.
+
+---
+
+## Testing
+
+The project includes automated checks for both frontend and backend.
+
+### Backend
+
+```bash
+cd backend
+.\mvnw.cmd clean test
+```
+
+### Frontend TypeScript
+
+```bash
+cd frontend
+npx tsc --noEmit
+```
+
+### ESLint
+
+```bash
+npm run lint
+```
+
+### Production Build
+
 ```bash
 npm run build
 ```
+
+Browser-based E2E testing is also used for important interactions and responsive layouts.
+
+---
+
+## Deployment Architecture
+
+The application is designed to separate frontend delivery from backend infrastructure.
+
+```text
+                         GitHub
+                           │
+             ┌─────────────┴─────────────┐
+             │                           │
+             ▼                           ▼
+          Vercel                     Render
+        Next.js App              Spring Boot API
+                                         │
+                                         ▼
+                                      Neon
+                                   PostgreSQL
+                                         │
+                                         ▼
+                                      Resend
+                                       Email
+```
+
+The final production configuration depends on the deployment environment and required persistent media storage.
+
+---
+
+## Repository
+
+**GitHub:**
+[https://github.com/Nish0178/Nishant-Trivedi-Portfolio](https://github.com/Nish0178/Nishant-Trivedi-Portfolio)
+
+---
+
+## Connect
+
+\<div align="center">
+
+\<img src="./frontend/public/images/nishant-hero-portrait.png" alt="Nishant Trivedi" width="120" />
+
+### Nishant Trivedi
+
+**B.Tech CSE · Full-Stack Developer · Android Developer**
+
+\<br />
+
+\<a href="[https://github.com/Nish0178](https://github.com/Nish0178)">GitHub\</a>
+  ·  
+\<a href="[https://www.linkedin.com/](https://www.linkedin.com/)">LinkedIn\</a>
+  ·  
+\<a href="mailto\:trivedinishant880\@gmail.com">Email\</a>
+
+\</div>
+
+---
+
+\<div align="center">
+
+**Built with Next.js, React, TypeScript, Java, Spring Boot and PostgreSQL.**
+
+\</div>
