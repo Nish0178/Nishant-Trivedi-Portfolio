@@ -5,6 +5,11 @@ spring:
   application:
     name: portfolio-backend
 
+  servlet:
+    multipart:
+      max-file-size: 12MB
+      max-request-size: 12MB
+
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/portfolio_db}
     username: ${DB_USERNAME:postgres}
@@ -35,12 +40,13 @@ app:
     secret: ${JWT_SECRET}
     expiration-ms: ${JWT_EXPIRATION_MS:86400000}
   mail:
+    resend-api-key: ${RESEND_API_KEY:}
     host: ${MAIL_HOST:smtp.gmail.com}
     port: ${MAIL_PORT:587}
     username: ${MAIL_USERNAME:}
     password: ${MAIL_PASSWORD:}
-    to: ${MAIL_TO:trivedinishant880@gmail.com}
-    from: ${MAIL_FROM:noreply@nishanttrivedi.com}
+    to: ${CONTACT_TO_EMAIL:${MAIL_TO:trivedinishant880@gmail.com}}
+    from: ${CONTACT_FROM_EMAIL:${MAIL_FROM:onboarding@resend.dev}}
   github:
     username: ${GITHUB_USERNAME:Nish0178}
 

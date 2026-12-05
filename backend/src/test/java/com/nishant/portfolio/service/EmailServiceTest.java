@@ -106,4 +106,30 @@ class EmailServiceTest {
         assertEquals("FAILED", result.getStatus());
         assertTrue(result.getError().contains("SMTP authentication failed"));
     }
+
+    @Test
+    @DisplayName("EmailService uses Resend when configured and sets Reply-To for visitor replies")
+    void testResendDispatchWithReplyTo() {
+        List<String> captured = new java.util.ArrayList<>();
+        EmailService service = new EmailService(null, "nishant@example.com", "onboarding@resend.dev", "", "", "re_test_valid_key_123") {
+            @Override
+            protected void dispatchResendEmail(String apiKey, String from, String to, String replyTo, String subject, String plainText, String htmlText) {
+                captured.add(String.join("|", apiKey, from, to, replyTo != null ? replyTo : "", subject));
+            }
+        };
+
+        assertTrue(service.isResendConfigured());
+        assertTrue(service.isMailConfigured());
+
+        ContactMessage msg = new ContactMessage("Bob Visitor", "bob@visitor.org", "Architecture Role", "Would love to collaborate.", "127.0.0.1");
+        msg.setId(99L);
+
+        EmailService.EmailDeliveryResult result = service.sendContactNotifications(msg);
+
+        assertTrue(result.isSuccess());
+        assertEquals("SENT", result.getStatus());
+        assertEquals(2, captured.size());
+        assertTrue(captured.get(0).contains("nishant@example.com|bob@visitor.org|New Portfolio Contact"));
+        assertTrue(captured.get(1).contains("bob@visitor.org|nishant@example.com|Message received"));
+    }
 }

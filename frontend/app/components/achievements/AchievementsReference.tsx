@@ -1,9 +1,22 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useMemo, useState, useEffect, useCallback } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ACHIEVEMENTS, CERTIFICATIONS, AchievementData } from "@/lib/portfolio-data";
-import { Trophy, Award, CheckCircle2 } from "lucide-react";
+import { CertificateContent } from "@/lib/api/content";
+import {
+  Trophy,
+  Award,
+  CheckCircle2,
+  Eye,
+  X,
+  ExternalLink,
+  Download,
+  Maximize2,
+  ShieldCheck,
+} from "lucide-react";
 import { RevealOnScroll, StaggerGroup, StaggerItem } from "../motion/MotionPrimitives";
+import { EASING } from "../../lib/motion";
 
 interface CmsAchievementInput {
   id?: number;
@@ -16,9 +29,16 @@ interface CmsAchievementInput {
 
 interface AchievementsReferenceProps {
   cmsAchievements?: CmsAchievementInput[];
+  cmsCertificates?: CertificateContent[];
 }
 
-export default function AchievementsReference({ cmsAchievements }: AchievementsReferenceProps) {
+export default function AchievementsReference({
+  cmsAchievements,
+  cmsCertificates,
+}: AchievementsReferenceProps) {
+  const [selectedCert, setSelectedCert] = useState<CertificateContent | null>(null);
+  const prefersReduced = useReducedMotion();
+
   const achievements: AchievementData[] = useMemo(() => {
     if (Array.isArray(cmsAchievements) && cmsAchievements.length > 0) {
       return cmsAchievements.map((a, idx) => ({
@@ -32,6 +52,44 @@ export default function AchievementsReference({ cmsAchievements }: AchievementsR
     }
     return ACHIEVEMENTS;
   }, [cmsAchievements]);
+
+  const certificates: CertificateContent[] = useMemo(() => {
+    if (Array.isArray(cmsCertificates) && cmsCertificates.length > 0) {
+      return cmsCertificates.filter((c) => c.visible !== false);
+    }
+    return CERTIFICATIONS.map((c, idx) => ({
+      id: idx + 1,
+      title: c.name,
+      issuer: c.issuer,
+      domain: c.domain,
+      status: c.status,
+      sortOrder: idx + 1,
+      visible: true,
+    }));
+  }, [cmsCertificates]);
+
+  const closeModal = useCallback(() => {
+    setSelectedCert(null);
+  }, []);
+
+  // Lock body scroll and close on Escape while certificate modal is open
+  useEffect(() => {
+    if (!selectedCert) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        closeModal();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedCert, closeModal]);
 
   return (
     <section className="achievements-section" id="achievements" aria-labelledby="achievements-heading">
@@ -71,34 +129,227 @@ export default function AchievementsReference({ cmsAchievements }: AchievementsR
           ))}
         </StaggerGroup>
 
-        {/* Verified Certifications */}
-        <RevealOnScroll delay={0.12} className="mt-12 pt-10 border-t border-[var(--border-glass)]">
-          <h3 className="font-heading text-xl font-bold text-[var(--text-primary)] mb-6 flex items-center gap-2">
-            <Award className="w-5 h-5 text-[var(--color-accent)]" />
-            <span>Verified Credentials &amp; Certifications</span>
-          </h3>
-
-          <div className="certs-grid">
-            {CERTIFICATIONS.map((cert, cIdx) => (
-              <div
-                key={cIdx}
-                className="cert-item flex flex-col justify-between hover:border-[var(--border-glass-glow)] transition-colors"
-              >
-                <div>
-                  <h4 className="cert-name">{cert.name}</h4>
-                  <div className="flex items-center justify-between mt-2 pt-2 border-t border-[var(--border-glass)]">
-                    <span className="cert-issuer">{cert.issuer}</span>
-                    <span className="font-mono text-[10px] text-emerald-400 inline-flex items-center gap-1">
-                      <CheckCircle2 className="w-3 h-3" />
-                      {cert.status}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            ))}
+        {/* Interactive Verified Credentials & Certifications */}
+        <RevealOnScroll delay={0.12} className="mt-14 pt-12 border-t border-[var(--border-glass)]">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <span className="section-tagline">{"// VERIFIED CREDENTIALS"}</span>
+              <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] flex items-center gap-2.5 tracking-tight">
+                <Award className="w-6 h-6 text-[var(--color-accent)]" />
+                <span>Certificates &amp; Technical Credentials</span>
+              </h3>
+            </div>
+            <span className="font-mono text-xs text-[var(--text-muted)]">
+              Click any credential card to inspect details &amp; certificate view
+            </span>
           </div>
+
+          <StaggerGroup className="certs-grid">
+            {certificates.map((cert, cIdx) => {
+              const hasImage = Boolean(cert.imageUrl && cert.imageUrl.trim());
+              return (
+                <StaggerItem key={`${cert.id || "cert"}-${cIdx}`}>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCert(cert)}
+                    className="cert-card group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+                    aria-label={`Inspect certificate: ${cert.title} issued by ${cert.issuer}`}
+                  >
+                    <div className="cert-thumb-box">
+                      {hasImage ? (
+                        <img
+                          src={cert.imageUrl}
+                          alt={`${cert.title} certificate`}
+                          loading="lazy"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex flex-col items-center justify-center p-4 relative">
+                          <div
+                            className="w-16 h-16 rounded-2xl border border-[var(--border-glass-glow)] bg-[var(--color-accent-subtle)] flex items-center justify-center mb-2 group-hover:scale-105 transition-transform duration-300"
+                            aria-hidden="true"
+                          >
+                            <ShieldCheck className="w-7 h-7 text-[var(--color-accent)]" />
+                          </div>
+                          <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--text-muted)]">
+                            {cert.domain || "Credential Record"}
+                          </span>
+                        </div>
+                      )}
+
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#090a10] via-transparent to-transparent opacity-80 pointer-events-none" />
+
+                      <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/70 border border-white/15 backdrop-blur-md font-mono text-[10px] text-white/90 inline-flex items-center gap-1 opacity-85 group-hover:opacity-100 group-hover:border-[var(--color-accent)] transition-all">
+                        <Eye className="w-3 h-3 text-[var(--color-accent)]" />
+                        <span>View</span>
+                      </span>
+                    </div>
+
+                    <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3 w-full">
+                      <div>
+                        <div className="flex items-center justify-between gap-2 mb-1.5">
+                          <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--color-accent)]">
+                            {cert.domain || "Verified Credential"}
+                          </span>
+                          {cert.issueDate && (
+                            <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                              {cert.issueDate}
+                            </span>
+                          )}
+                        </div>
+                        <h4 className="cert-name group-hover:text-white transition-colors">
+                          {cert.title}
+                        </h4>
+                      </div>
+
+                      <div className="flex items-center justify-between pt-3 border-t border-[var(--border-glass)] w-full">
+                        <span className="cert-issuer truncate pr-2">{cert.issuer}</span>
+                        <span className="font-mono text-[10px] text-emerald-400 inline-flex items-center gap-1 shrink-0">
+                          <CheckCircle2 className="w-3 h-3" />
+                          {cert.status || "Verified"}
+                        </span>
+                      </div>
+                    </div>
+                  </button>
+                </StaggerItem>
+              );
+            })}
+          </StaggerGroup>
         </RevealOnScroll>
       </div>
+
+      {/* Certificate Viewer Modal / Lightbox */}
+      <AnimatePresence>
+        {selectedCert && (
+          <motion.div
+            key="cert-lightbox"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cert-modal-title"
+            className="fixed inset-0 z-[120] bg-black/85 backdrop-blur-xl flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+            initial={prefersReduced ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={prefersReduced ? undefined : { opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            onClick={closeModal}
+          >
+            <motion.div
+              className="relative w-full max-w-4xl rounded-2xl bg-[#0a0b12] border border-[var(--border-glass-glow)] shadow-[0_28px_80px_rgba(0,0,0,0.85),0_0_50px_var(--color-accent-subtle)] overflow-hidden my-auto"
+              initial={prefersReduced ? false : { opacity: 0, scale: 0.95, y: 14 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={prefersReduced ? undefined : { opacity: 0, scale: 0.97, y: 8 }}
+              transition={{ duration: 0.3, ease: EASING.cinematic }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Modal Header */}
+              <div className="flex items-start justify-between gap-4 p-5 sm:p-6 border-b border-[var(--border-glass)] bg-white/[0.02]">
+                <div className="space-y-1 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[var(--color-accent)]">
+                    <span>{selectedCert.domain || "Certificate"}</span>
+                    {selectedCert.issueDate && (
+                      <>
+                        <span className="text-[var(--text-muted)]">·</span>
+                        <span className="text-[var(--text-muted)]">{selectedCert.issueDate}</span>
+                      </>
+                    )}
+                    <span className="inline-flex items-center gap-1 text-emerald-400 ml-1">
+                      <CheckCircle2 className="w-3 h-3" />
+                      {selectedCert.status || "Verified"}
+                    </span>
+                  </div>
+                  <h3
+                    id="cert-modal-title"
+                    className="font-heading text-xl sm:text-2xl font-bold text-white leading-snug"
+                  >
+                    {selectedCert.title}
+                  </h3>
+                  <p className="font-mono text-xs text-[var(--text-secondary)]">
+                    Issued by {selectedCert.issuer}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={closeModal}
+                  aria-label="Close certificate viewer"
+                  autoFocus
+                  className="p-2 rounded-full border border-[var(--border-glass)] bg-white/[0.04] text-[var(--text-secondary)] hover:text-white hover:border-[var(--color-accent)] transition-colors shrink-0 cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Modal Visual Canvas */}
+              <div className="p-5 sm:p-6 bg-[#05060a] flex items-center justify-center">
+                {selectedCert.imageUrl ? (
+                  <motion.img
+                    src={selectedCert.imageUrl}
+                    alt={`${selectedCert.title} full certificate`}
+                    initial={prefersReduced ? false : { opacity: 0, scale: 0.98 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.35, ease: EASING.cinematic }}
+                    className="max-h-[68vh] w-auto max-w-full object-contain rounded-xl border border-white/10 shadow-2xl"
+                  />
+                ) : (
+                  <div className="w-full py-12 px-6 rounded-xl border border-dashed border-[var(--border-glass)] bg-white/[0.02] text-center space-y-3">
+                    <div className="w-14 h-14 mx-auto rounded-2xl bg-[var(--color-accent-subtle)] border border-[var(--border-glass-glow)] flex items-center justify-center">
+                      <ShieldCheck className="w-7 h-7 text-[var(--color-accent)]" />
+                    </div>
+                    <h4 className="font-heading text-lg font-bold text-white">
+                      {selectedCert.title}
+                    </h4>
+                    <p className="text-sm text-[var(--text-secondary)] max-w-md mx-auto">
+                      {selectedCert.description ||
+                        `Verified credential issued by ${selectedCert.issuer}. Upload the official certificate image in Studio CMS to display the high-resolution document here.`}
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              {/* Modal Actions Footer */}
+              <div className="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-6 py-4 border-t border-[var(--border-glass)] bg-white/[0.02]">
+                <p className="text-xs text-[var(--text-muted)] font-mono">
+                  {selectedCert.description || "Verified institutional credential"}
+                </p>
+
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {selectedCert.imageUrl && (
+                    <>
+                      <a
+                        href={selectedCert.imageUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="proj-link !py-2 !px-3.5 text-xs"
+                      >
+                        <Maximize2 className="w-3.5 h-3.5 text-[var(--color-accent)]" />
+                        <span>Open full size</span>
+                      </a>
+                      <a
+                        href={selectedCert.imageUrl}
+                        download={`${selectedCert.title.replace(/[^a-zA-Z0-9]+/g, "_")}`}
+                        className="proj-link !py-2 !px-3.5 text-xs"
+                      >
+                        <Download className="w-3.5 h-3.5 text-[var(--color-accent)]" />
+                        <span>Download</span>
+                      </a>
+                    </>
+                  )}
+                  {selectedCert.credentialUrl && (
+                    <a
+                      href={selectedCert.credentialUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="proj-link !py-2 !px-3.5 text-xs bg-[var(--color-accent)] border-[var(--color-accent)] text-white hover:text-white"
+                    >
+                      <span>Verify Credential</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

@@ -270,16 +270,14 @@ export default function ProjectsReference({ cmsProjects }: ProjectsReferenceProp
                   </div>
 
                   {/* Expanded Active Showcase Panel */}
-                  <AnimatePresence mode="wait">
-                    {isActive && (
-                      <motion.div
-                        key={`panel-content-${proj.id || idx}`}
-                        className="project-h-expanded-body"
-                        initial={prefersReduced ? false : { opacity: 0, y: 12 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={prefersReduced ? undefined : { opacity: 0 }}
-                        transition={{ duration: 0.35, ease: EASING.cinematic }}
-                      >
+                  {isActive && (
+                    <motion.div
+                      key={`panel-content-${proj.id || idx}`}
+                      className="project-h-expanded-body"
+                      initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.28, ease: EASING.cinematic }}
+                    >
                         <div className="space-y-3">
                           <div className="flex flex-wrap items-center gap-2">
                             <span className="font-mono text-xs font-semibold text-[var(--color-accent)]">
@@ -349,7 +347,6 @@ export default function ProjectsReference({ cmsProjects }: ProjectsReferenceProp
                         </div>
                       </motion.div>
                     )}
-                  </AnimatePresence>
                 </div>
               );
             })}

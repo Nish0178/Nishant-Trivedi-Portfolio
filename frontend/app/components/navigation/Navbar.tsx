@@ -113,17 +113,15 @@ export default function Navbar({
 
           <div className="flex items-center gap-3">
             {effectiveResumeUrl && (
-              <a
+              <Link
                 href={effectiveResumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="nav-resume-btn hidden sm:inline-flex"
                 aria-label="View Resume"
               >
                 <FileText className="w-3.5 h-3.5" />
                 <span>Resume</span>
                 <ArrowUpRight className="w-3 h-3 text-[var(--color-accent)]" />
-              </a>
+              </Link>
             )}
 
             <Link href="/admin" className="nav-admin-link hidden sm:inline-flex" title="Open Studio CMS">
@@ -166,17 +164,15 @@ export default function Navbar({
           ))}
           <div className="pt-6 border-t border-[var(--border-glass)] flex flex-col gap-3">
             {effectiveResumeUrl && (
-              <a
+              <Link
                 href={effectiveResumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="btn-primary justify-center"
                 onClick={closeMobile}
               >
                 <FileText className="w-4 h-4" />
                 <span>View Resume</span>
                 <ArrowUpRight className="w-4 h-4" />
-              </a>
+              </Link>
             )}
             <Link href="/admin" className="btn-secondary justify-center" onClick={closeMobile}>
               Portfolio Studio ↗

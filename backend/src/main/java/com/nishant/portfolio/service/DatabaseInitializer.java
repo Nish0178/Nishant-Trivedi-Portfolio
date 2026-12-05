@@ -24,6 +24,7 @@ public class DatabaseInitializer implements CommandLineRunner {
     private final ExperienceRepository experienceRepository;
     private final SkillRepository skillRepository;
     private final AchievementRepository achievementRepository;
+    private final CertificateRepository certificateRepository;
     private final EducationRepository educationRepository;
     private final SocialLinkRepository socialLinkRepository;
     private final CmsSectionRepository cmsSectionRepository;
@@ -42,6 +43,7 @@ public class DatabaseInitializer implements CommandLineRunner {
             ExperienceRepository experienceRepository,
             SkillRepository skillRepository,
             AchievementRepository achievementRepository,
+            CertificateRepository certificateRepository,
             EducationRepository educationRepository,
             SocialLinkRepository socialLinkRepository,
             CmsSectionRepository cmsSectionRepository,
@@ -52,6 +54,7 @@ public class DatabaseInitializer implements CommandLineRunner {
         this.experienceRepository = experienceRepository;
         this.skillRepository = skillRepository;
         this.achievementRepository = achievementRepository;
+        this.certificateRepository = certificateRepository;
         this.educationRepository = educationRepository;
         this.socialLinkRepository = socialLinkRepository;
         this.cmsSectionRepository = cmsSectionRepository;
@@ -66,6 +69,7 @@ public class DatabaseInitializer implements CommandLineRunner {
             seedExperiences();
             seedSkills();
             seedAchievements();
+            seedCertificates();
             seedEducation();
             seedSocials();
             seedSections();
@@ -294,6 +298,32 @@ public class DatabaseInitializer implements CommandLineRunner {
         achievementRepository.save(a);
     }
 
+    private void seedCertificates() {
+        if (certificateRepository.count() == 0) {
+            log.info("Seeding verified certificates into PostgreSQL");
+            createCertificate("Oracle Cloud Infrastructure AI Foundations Associate", "Oracle", "Cloud & AI", "2026", 1);
+            createCertificate("Java (Basic) Skills Assessment", "HackerRank", "Java", "2026", 2);
+            createCertificate("Software Engineer Intern Certificate", "HackerRank", "Problem Solving", "2026", 3);
+            createCertificate("Data Analysis / Business Intelligence", "Microsoft / LinkedIn", "Data & BI", "2026", 4);
+            createCertificate("Web Development with HTML, CSS & JavaScript", "Simplilearn", "Web Development", "2025", 5);
+            createCertificate("Front-End Development Foundations", "DevTown", "Frontend", "2025", 6);
+            createCertificate("Google Developers Community Member", "Google", "Community", "2025", 7);
+            createCertificate("Microsoft Student Chapter Member", "Microsoft", "Community", "2025", 8);
+        }
+    }
+
+    private void createCertificate(String title, String issuer, String domain, String issueDate, int order) {
+        CertificateEntity c = new CertificateEntity();
+        c.setTitle(title);
+        c.setIssuer(issuer);
+        c.setDomain(domain);
+        c.setIssueDate(issueDate);
+        c.setStatus("Verified");
+        c.setSortOrder(order);
+        c.setVisible(true);
+        certificateRepository.save(c);
+    }
+
     private void seedEducation() {
         if (educationRepository.count() == 0) {
             log.info("Seeding education into PostgreSQL");
@@ -366,9 +396,10 @@ public class DatabaseInitializer implements CommandLineRunner {
             if (cmsSectionRepository.findBySectionKeyIgnoreCase("RESUME").isEmpty()) {
                 Map<String, Object> resumeData = Map.of(
                         "title", "Nishant Trivedi — Software Engineer Resume",
-                        "fileUrl", "/resume/Nishant_Trivedi_Resume.pdf",
-                        "lastUpdated", "September 2026",
-                        "downloadCount", 142,
+                        "fileUrl", "/resume",
+                        "pdfUrl", "/api/resume/pdf",
+                        "lastUpdated", "2026",
+                        "downloadCount", 0,
                         "visible", true
                 );
                 cmsSectionRepository.save(new CmsSection("RESUME", objectMapper.writeValueAsString(resumeData)));

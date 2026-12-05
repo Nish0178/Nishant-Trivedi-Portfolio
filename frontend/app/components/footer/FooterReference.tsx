@@ -15,12 +15,16 @@ interface FooterProps {
   name?: string;
   location?: string;
   socials?: SocialItem[];
+  resumeHref?: string;
+  resumeVisible?: boolean;
 }
 
 export default function FooterReference({
   name = "Nishant Trivedi",
   location = "Lucknow, India",
   socials,
+  resumeHref = "/resume",
+  resumeVisible = true,
 }: FooterProps) {
   const displaySocials: SocialItem[] =
     Array.isArray(socials) && socials.length > 0
@@ -59,6 +63,11 @@ export default function FooterReference({
               {soc.platform}
             </a>
           ))}
+          {resumeVisible && resumeHref && (
+            <Link href={resumeHref} className="hover:text-[var(--color-accent)] transition-colors">
+              Resume ↗
+            </Link>
+          )}
           <Link href="/admin" className="text-[var(--color-accent)] hover:underline">
             Studio CMS ↗
           </Link>

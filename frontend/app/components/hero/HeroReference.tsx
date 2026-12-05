@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState, useCallback } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Briefcase, Mail } from "lucide-react";
 import { EASING, DURATION } from "../../lib/motion";
@@ -21,9 +21,25 @@ export default function HeroReference({
   availabilityStatus,
 }: HeroProps) {
   const prefersReduced = useReducedMotion();
+  const [parallax, setParallax] = useState({ x: 0, y: 0 });
   const nameParts = name.trim().split(/\s+/);
   const firstName = nameParts[0] || "Nishant";
   const lastName = nameParts.slice(1).join(" ") || "Trivedi";
+
+  const handleMouseMove = useCallback(
+    (e: React.MouseEvent<HTMLElement>) => {
+      if (prefersReduced) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      setParallax({ x: nx * 24, y: ny * 14 });
+    },
+    [prefersReduced]
+  );
+
+  const handleMouseLeave = useCallback(() => {
+    setParallax({ x: 0, y: 0 });
+  }, []);
 
   const anim = (delay: number, y = 18) =>
     prefersReduced
@@ -35,14 +51,33 @@ export default function HeroReference({
         };
 
   return (
-    <section className="hero-section" id="hero" aria-label="Hero Section">
-      {/* Background Watermark Title */}
+    <section
+      className="hero-section"
+      id="hero"
+      aria-label="Hero Section"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+    >
+      {/* Large Oversized Atmospheric Background Wordmark */}
       <motion.div
-        className="parallax-watermark"
+        className="hero-bg-wordmark"
         aria-hidden="true"
-        initial={prefersReduced ? false : { opacity: 0, scale: 0.98 }}
-        animate={prefersReduced ? undefined : { opacity: 1, scale: 1 }}
-        transition={{ duration: 1.4, ease: EASING.cinematic }}
+        initial={prefersReduced ? false : { opacity: 0, scale: 0.96, x: "-50%", y: "-50%" }}
+        animate={
+          prefersReduced
+            ? { x: "-50%", y: "-50%" }
+            : {
+                opacity: 1,
+                scale: 1,
+                x: `calc(-50% + ${parallax.x}px)`,
+                y: `calc(-50% + ${parallax.y}px)`,
+              }
+        }
+        transition={
+          parallax.x === 0 && parallax.y === 0
+            ? { duration: 1.4, ease: EASING.cinematic }
+            : { type: "spring", stiffness: 90, damping: 24, mass: 0.6 }
+        }
       >
         PORTFOLIO
       </motion.div>
@@ -95,8 +130,6 @@ export default function HeroReference({
                 whileHover={prefersReduced ? undefined : { y: -2, scale: 1.02 }}
                 whileTap={prefersReduced ? undefined : { scale: 0.98 }}
                 href={resumeHref}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="btn-secondary"
                 aria-label="View Nishant Trivedi's Resume"
               >
@@ -118,7 +151,7 @@ export default function HeroReference({
           </motion.div>
         </div>
 
-        {/* Center/Right Primary Transparent Portrait Asset */}
+        {/* Center/Right Primary Portrait Asset */}
         <motion.div
           className="hero-portrait-layer"
           initial={prefersReduced ? false : { opacity: 0, y: 18, scale: 0.98 }}
@@ -129,6 +162,8 @@ export default function HeroReference({
             <img
               src="/images/nishant-hero-portrait.jpg?v=2"
               alt="Nishant Trivedi — Full-Stack Developer & Android Developer"
+              width={1024}
+              height={1024}
               className="portrait-image"
               loading="eager"
             />
@@ -138,7 +173,7 @@ export default function HeroReference({
 
       {/* Editorial Role Badge at Bottom Right */}
       <motion.div
-        {...anim(0.5, 12)}
+        {...anim(0.28, 12)}
         className="hero-right-badge hidden lg:flex"
         aria-hidden="true"
       >

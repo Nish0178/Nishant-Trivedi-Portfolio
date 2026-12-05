@@ -10,6 +10,8 @@ import {
   User,
   Image as ImageIcon,
   Activity,
+  Award,
+  FileText,
   RefreshCw,
   ArrowUpRight,
   Database,
@@ -168,11 +170,13 @@ export default function DashboardTab({
             <span className="text-[11px] font-mono text-[var(--text-muted)]">DIRECT NAVIGATION</span>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
             {[
               { id: "projects", label: "Projects", desc: "Showcase & sync", icon: FolderGit2 },
+              { id: "certificates", label: "Certificates", desc: "Images & lightbox", icon: Award },
+              { id: "resume", label: "Resume PDF", desc: "Upload & /resume", icon: FileText },
               { id: "messages", label: "Messages", desc: "Contact inbox", icon: Mail },
-              { id: "profile", label: "Profile CMS", desc: "Bio, hero & CV", icon: User },
+              { id: "profile", label: "Profile CMS", desc: "Bio & links", icon: User },
               { id: "experience", label: "Experience", desc: "Career timeline", icon: Briefcase },
               { id: "skills", label: "Skills", desc: "Tech matrix", icon: Wrench },
               { id: "stats", label: "Coding Stats", desc: "Platform sync", icon: Activity },

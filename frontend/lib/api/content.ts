@@ -13,6 +13,21 @@ import {
   LEETCODE_METRICS,
 } from "@/lib/portfolio-data";
 
+export interface CertificateContent {
+  id?: number;
+  title: string;
+  issuer: string;
+  domain?: string;
+  issueDate?: string;
+  status?: string;
+  credentialUrl?: string;
+  imageUrl?: string;
+  mediaKey?: string;
+  description?: string;
+  sortOrder?: number;
+  visible?: boolean;
+}
+
 export interface ProfileContent {
   name?: string;
   headline?: string;
@@ -96,6 +111,7 @@ export interface PublicContentPayload {
     year?: string;
     description?: string;
   }>;
+  certificates: CertificateContent[];
   education: Array<{
     id?: number;
     degree: string;
@@ -124,7 +140,7 @@ export const FALLBACK_PUBLIC_CONTENT: PublicContentPayload = {
     leetcode: PERSONAL_INFO.socials.leetcode,
     instagram: PERSONAL_INFO.socials.instagram,
     hackerrank: PERSONAL_INFO.socials.hackerrank,
-    resumeUrl: "/resume/Nishant_Trivedi_Resume.pdf",
+    resumeUrl: "/resume",
   },
   projects: [],
   hero: {
@@ -154,9 +170,9 @@ export const FALLBACK_PUBLIC_CONTENT: PublicContentPayload = {
   },
   resume: {
     title: "Nishant Trivedi — Software Engineer Resume",
-    fileUrl: "/resume/Nishant_Trivedi_Resume.pdf",
-    lastUpdated: "September 2026",
-    downloadCount: 142,
+    fileUrl: "/resume",
+    lastUpdated: "2026",
+    downloadCount: 0,
     visible: true,
   },
   settings: {
@@ -185,6 +201,15 @@ export const FALLBACK_PUBLIC_CONTENT: PublicContentPayload = {
     issuerOrVenue: a.issuerOrVenue,
     year: a.year,
     description: a.description,
+  })),
+  certificates: CERTIFICATIONS.map((c, idx) => ({
+    id: idx + 1,
+    title: c.name,
+    issuer: c.issuer,
+    domain: c.domain,
+    status: c.status,
+    sortOrder: idx + 1,
+    visible: true,
   })),
   education: [
     {
@@ -243,6 +268,7 @@ export async function fetchPublicCmsContent(): Promise<PublicContentPayload> {
         skills: Array.isArray(data.skills) && data.skills.length > 0 ? data.skills : FALLBACK_PUBLIC_CONTENT.skills,
         experiences: Array.isArray(data.experiences) && data.experiences.length > 0 ? data.experiences : FALLBACK_PUBLIC_CONTENT.experiences,
         achievements: Array.isArray(data.achievements) && data.achievements.length > 0 ? data.achievements : FALLBACK_PUBLIC_CONTENT.achievements,
+        certificates: Array.isArray(data.certificates) && data.certificates.length > 0 ? data.certificates : FALLBACK_PUBLIC_CONTENT.certificates,
         education: Array.isArray(data.education) && data.education.length > 0 ? data.education : FALLBACK_PUBLIC_CONTENT.education,
         socials: Array.isArray(data.socials) && data.socials.length > 0 ? data.socials : FALLBACK_PUBLIC_CONTENT.socials,
       };

@@ -2,6 +2,10 @@ server:
   port: ${PORT:8080}
 
 spring:
+  servlet:
+    multipart:
+      max-file-size: 12MB
+      max-request-size: 12MB
   datasource:
     url: ${DB_URL}
     username: ${DB_USERNAME}
@@ -20,6 +24,10 @@ app:
   jwt:
     secret: ${JWT_SECRET}
     expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  mail:
+    resend-api-key: ${RESEND_API_KEY:}
+    to: ${CONTACT_TO_EMAIL:${MAIL_TO:trivedinishant880@gmail.com}}
+    from: ${CONTACT_FROM_EMAIL:${MAIL_FROM:onboarding@resend.dev}}
   github:
     username: ${GITHUB_USERNAME:Nish0178}
   platform-sync:

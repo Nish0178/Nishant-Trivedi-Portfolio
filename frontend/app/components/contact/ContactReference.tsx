@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Mail, MapPin, Send, CheckCircle2, Copy, Check } from "lucide-react";
+import { Mail, MapPin, Send, CheckCircle2, Copy, Check, Github, Linkedin, Instagram, Code2, Terminal, Globe } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { sendContactMessage } from "@/lib/api/contact";
 import { PERSONAL_INFO } from "@/lib/portfolio-data";
@@ -20,14 +20,14 @@ interface ContactProps {
   socials?: SocialItem[];
 }
 
-function getSocialAbbr(platform: string): string {
+function renderSocialIcon(platform: string) {
   const lower = platform.toLowerCase();
-  if (lower.includes("github")) return "GH";
-  if (lower.includes("linkedin")) return "IN";
-  if (lower.includes("leetcode")) return "LC";
-  if (lower.includes("hackerrank")) return "HR";
-  if (lower.includes("instagram")) return "IG";
-  return platform.slice(0, 2).toUpperCase();
+  if (lower.includes("github")) return <Github className="w-4 h-4" />;
+  if (lower.includes("linkedin")) return <Linkedin className="w-4 h-4" />;
+  if (lower.includes("instagram")) return <Instagram className="w-4 h-4" />;
+  if (lower.includes("leetcode")) return <Code2 className="w-4 h-4" />;
+  if (lower.includes("hackerrank")) return <Terminal className="w-4 h-4" />;
+  return <Globe className="w-4 h-4" />;
 }
 
 export default function ContactReference({
@@ -83,7 +83,7 @@ export default function ContactReference({
       if (res.success) {
         setFeedback({
           type: "success",
-          text: `Message received successfully! Thank you for reaching out, ${formData.name}. Nishant will get back to you as soon as possible.`,
+          text: `Message received. Thank you for reaching out, ${formData.name} — I'll get back to you soon.`,
         });
         setFormData({ name: "", email: "", subject: "", message: "" });
       } else {
@@ -171,11 +171,11 @@ export default function ContactReference({
                     href={soc.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="social-btn font-mono text-xs font-semibold"
+                    className="social-btn"
                     aria-label={`${soc.platform} Profile`}
                     title={soc.platform}
                   >
-                    {getSocialAbbr(soc.platform)}
+                    {renderSocialIcon(soc.platform)}
                   </a>
                 ))}
               </div>
@@ -245,8 +245,17 @@ export default function ContactReference({
                 whileHover={prefersReduced ? undefined : { y: -2, scale: 1.01 }}
                 whileTap={prefersReduced ? undefined : { scale: 0.99 }}
               >
-                <span>{submitting ? "Transmitting..." : "Send Message"}</span>
-                <Send className="w-4 h-4" />
+                {submitting ? (
+                  <>
+                    <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                    <span>Sending...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Send Message</span>
+                    <Send className="w-4 h-4" />
+                  </>
+                )}
               </motion.button>
 
               {feedback && (

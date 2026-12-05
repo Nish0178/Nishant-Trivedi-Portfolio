@@ -24,6 +24,8 @@ public class CmsService {
     private final ExperienceRepository experienceRepository;
     private final SkillRepository skillRepository;
     private final AchievementRepository achievementRepository;
+    private final CertificateRepository certificateRepository;
+    private final StoredMediaRepository storedMediaRepository;
     private final EducationRepository educationRepository;
     private final SocialLinkRepository socialLinkRepository;
     private final CmsSectionRepository cmsSectionRepository;
@@ -36,6 +38,8 @@ public class CmsService {
             ExperienceRepository experienceRepository,
             SkillRepository skillRepository,
             AchievementRepository achievementRepository,
+            CertificateRepository certificateRepository,
+            StoredMediaRepository storedMediaRepository,
             EducationRepository educationRepository,
             SocialLinkRepository socialLinkRepository,
             CmsSectionRepository cmsSectionRepository,
@@ -46,6 +50,8 @@ public class CmsService {
         this.experienceRepository = experienceRepository;
         this.skillRepository = skillRepository;
         this.achievementRepository = achievementRepository;
+        this.certificateRepository = certificateRepository;
+        this.storedMediaRepository = storedMediaRepository;
         this.educationRepository = educationRepository;
         this.socialLinkRepository = socialLinkRepository;
         this.cmsSectionRepository = cmsSectionRepository;
@@ -63,17 +69,21 @@ public class CmsService {
         long totalExperiences = experienceRepository.count();
         long totalSkills = skillRepository.count();
         long totalAchievements = achievementRepository.count();
+        long totalCertificates = certificateRepository.count();
+        boolean hasResumePdf = storedMediaRepository.existsByMediaKey("resume");
 
-        return Map.of(
-                "totalProjects", totalProjects,
-                "visibleProjects", visibleProjects,
-                "unreadMessages", unreadMessages,
-                "experiencesCount", totalExperiences,
-                "skillsCount", totalSkills,
-                "achievementsCount", totalAchievements,
-                "lastContentUpdate", LocalDateTime.now(),
-                "backendStatus", "UP"
-        );
+        Map<String, Object> stats = new HashMap<>();
+        stats.put("totalProjects", totalProjects);
+        stats.put("visibleProjects", visibleProjects);
+        stats.put("unreadMessages", unreadMessages);
+        stats.put("experiencesCount", totalExperiences);
+        stats.put("skillsCount", totalSkills);
+        stats.put("achievementsCount", totalAchievements);
+        stats.put("certificatesCount", totalCertificates);
+        stats.put("hasResumePdf", hasResumePdf);
+        stats.put("lastContentUpdate", LocalDateTime.now());
+        stats.put("backendStatus", "UP");
+        return stats;
     }
 
     // ==========================================
@@ -607,6 +617,60 @@ public class CmsService {
     }
 
     // ==========================================
+    // CERTIFICATES CRUD & MEDIA BINDING
+    // ==========================================
+    public List<CertificateEntity> getAllCertificates(boolean onlyVisible) {
+        return onlyVisible
+                ? certificateRepository.findAllByVisibleTrueOrderBySortOrderAsc()
+                : certificateRepository.findAllByOrderBySortOrderAsc();
+    }
+
+    public Optional<CertificateEntity> getCertificateById(Long id) {
+        return certificateRepository.findById(id);
+    }
+
+    @Transactional
+    public CertificateEntity saveCertificate(CertificateEntity cert) {
+        if (cert.getTitle() == null || cert.getTitle().isBlank()) {
+            throw new IllegalArgumentException("Certificate title is required");
+        }
+        if (cert.getIssuer() == null || cert.getIssuer().isBlank()) {
+            throw new IllegalArgumentException("Certificate issuer is required");
+        }
+        cert.setTitle(cert.getTitle().trim());
+        cert.setIssuer(cert.getIssuer().trim());
+        if (cert.getDomain() != null) cert.setDomain(cert.getDomain().trim());
+        if (cert.getIssueDate() != null) cert.setIssueDate(cert.getIssueDate().trim());
+        if (cert.getStatus() == null || cert.getStatus().isBlank()) cert.setStatus("Verified");
+        else cert.setStatus(cert.getStatus().trim());
+        if (cert.getCredentialUrl() != null) cert.setCredentialUrl(cert.getCredentialUrl().trim());
+        if (cert.getImageUrl() != null) cert.setImageUrl(cert.getImageUrl().trim());
+        if (cert.getMediaKey() != null) cert.setMediaKey(cert.getMediaKey().trim());
+        if (cert.getDescription() != null) cert.setDescription(cert.getDescription().trim());
+
+        if (cert.getCreatedAt() == null && cert.getId() != null) {
+            certificateRepository.findById(cert.getId()).ifPresentOrElse(
+                    existing -> cert.setCreatedAt(existing.getCreatedAt()),
+                    () -> cert.setCreatedAt(LocalDateTime.now())
+            );
+        } else if (cert.getCreatedAt() == null) {
+            cert.setCreatedAt(LocalDateTime.now());
+        }
+        cert.setUpdatedAt(LocalDateTime.now());
+        return certificateRepository.save(cert);
+    }
+
+    @Transactional
+    public void deleteCertificate(Long id) {
+        certificateRepository.findById(id).ifPresent(cert -> {
+            if (cert.getMediaKey() != null && !cert.getMediaKey().isBlank()) {
+                storedMediaRepository.deleteByMediaKey(cert.getMediaKey());
+            }
+            certificateRepository.deleteById(id);
+        });
+    }
+
+    // ==========================================
     // EDUCATION CRUD
     // ==========================================
     public List<EducationEntity> getAllEducation(boolean onlyVisible) {
@@ -815,6 +879,7 @@ public class CmsService {
         content.put("skills", getAllSkills(true));
         content.put("experiences", getAllExperiences(true));
         content.put("achievements", getAllAchievements(true));
+        content.put("certificates", getAllCertificates(true));
         content.put("education", getAllEducation(true));
         content.put("socials", getAllSocials(true));
         content.put("profile", getProfileData());

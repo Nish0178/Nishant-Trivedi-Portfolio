@@ -44,6 +44,7 @@ public class SecurityConfig {
         http
                 .cors(cors -> cors.configurationSource(corsConfigurationSource))
                 .csrf(AbstractHttpConfigurer::disable)
+                .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .exceptionHandling(exceptions -> exceptions
                         .authenticationEntryPoint((request, response, authException) -> {
@@ -74,6 +75,9 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers("/api/health").permitAll()
                         .requestMatchers("/api/projects").permitAll()
+                        .requestMatchers("/api/certificates").permitAll()
+                        .requestMatchers("/api/resume/pdf", "/api/resume/info").permitAll()
+                        .requestMatchers("/api/media/**").permitAll()
                         .requestMatchers("/api/contact").permitAll()
                         .requestMatchers("/api/content/**").permitAll()
                         .requestMatchers("/api/profile/stats").permitAll()

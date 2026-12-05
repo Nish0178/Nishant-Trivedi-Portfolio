@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { GitBranch, BrainCircuit, Users, Sparkles, ChevronDown } from "lucide-react";
 import { RevealOnScroll } from "../motion/MotionPrimitives";
 import { EASING } from "../../lib/motion";
@@ -199,31 +199,28 @@ export default function PassionsReference() {
                     <span className="font-mono text-[11px] text-[var(--text-muted)]">0{idx + 1}</span>
                   </div>
 
-                  <AnimatePresence mode="wait">
-                    {isActive && (
-                      <motion.div
-                        key={`passion-${item.id}`}
-                        className="passion-h-expanded"
-                        initial={prefersReduced ? false : { opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={prefersReduced ? undefined : { opacity: 0 }}
-                        transition={{ duration: 0.35, ease: EASING.cinematic }}
-                      >
-                        <div className="flex items-center gap-2.5">
-                          <span className="w-9 h-9 rounded-xl bg-white/5 border border-white/15 flex items-center justify-center">
-                            {item.icon}
-                          </span>
-                          <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-accent)]">
-                            {item.tag}
-                          </span>
-                        </div>
-                        <h3 className="font-heading text-2xl xl:text-3xl font-extrabold text-white tracking-tight">
-                          {item.title}
-                        </h3>
-                        <p className="passion-desc">{item.desc}</p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  {isActive && (
+                    <motion.div
+                      key={`passion-${item.id}`}
+                      className="passion-h-expanded"
+                      initial={prefersReduced ? false : { opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.28, ease: EASING.cinematic }}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <span className="w-9 h-9 rounded-xl bg-white/5 border border-white/15 flex items-center justify-center">
+                          {item.icon}
+                        </span>
+                        <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-accent)]">
+                          {item.tag}
+                        </span>
+                      </div>
+                      <h3 className="font-heading text-2xl xl:text-3xl font-extrabold text-white tracking-tight">
+                        {item.title}
+                      </h3>
+                      <p className="passion-desc">{item.desc}</p>
+                    </motion.div>
+                  )}
                 </div>
               );
             })}

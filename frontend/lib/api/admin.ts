@@ -29,8 +29,40 @@ export interface DashboardStats {
   experiencesCount: number;
   skillsCount: number;
   achievementsCount: number;
+  certificatesCount?: number;
+  hasResumePdf?: boolean;
   lastContentUpdate: string;
   backendStatus: string;
+}
+
+export interface CertificateRecord {
+  id?: number;
+  title: string;
+  issuer: string;
+  domain?: string;
+  issueDate?: string;
+  status?: string;
+  credentialUrl?: string;
+  imageUrl?: string;
+  mediaKey?: string;
+  description?: string;
+  sortOrder: number;
+  visible: boolean;
+}
+
+export interface ResumeStatusRecord {
+  title?: string;
+  fileUrl?: string;
+  pdfUrl?: string;
+  viewUrl?: string;
+  lastUpdated?: string;
+  downloadCount?: number;
+  visible?: boolean;
+  hasFile?: boolean;
+  filename?: string;
+  contentType?: string;
+  fileSize?: number;
+  fileUpdatedAt?: string;
 }
 
 export interface ProjectRecord {
@@ -497,6 +529,133 @@ export const markAdminMessageRead = toggleMessageReadStatus;
 export async function deleteAdminMessage(id: number): Promise<boolean> {
   try {
     const res = await fetch(`${BACKEND_URL}/api/admin/messages/${id}`, {
+      method: "DELETE",
+      headers: getAuthHeaders(),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+// ============================================================================
+// CERTIFICATES CRUD & MEDIA UPLOAD
+// ============================================================================
+
+export async function fetchAdminCertificates(): Promise<CertificateRecord[]> {
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/admin/certificates`, {
+      headers: getAuthHeaders(),
+    });
+    if (res.ok) return await res.json();
+    return [];
+  } catch {
+    return [];
+  }
+}
+
+export async function saveAdminCertificate(cert: Partial<CertificateRecord>): Promise<CertificateRecord | null> {
+  try {
+    const isUpdate = Boolean(cert.id);
+    const url = isUpdate
+      ? `${BACKEND_URL}/api/admin/certificates/${cert.id}`
+      : `${BACKEND_URL}/api/admin/certificates`;
+    const method = isUpdate ? "PUT" : "POST";
+
+    const res = await fetch(url, {
+      method,
+      headers: getAuthHeaders(),
+      body: JSON.stringify(cert),
+    });
+
+    if (res.ok) return await res.json();
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export async function deleteAdminCertificate(id: number): Promise<boolean> {
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/admin/certificates/${id}`, {
+      method: "DELETE",
+      headers: getAuthHeaders(),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+export async function uploadCertificateImage(
+  file: File,
+  certificateId?: number
+): Promise<{ success: boolean; mediaKey?: string; imageUrl?: string; error?: string }> {
+  try {
+    const token = getStoredToken();
+    const formData = new FormData();
+    formData.append("file", file);
+    if (certificateId) {
+      formData.append("certificateId", String(certificateId));
+    }
+
+    const res = await fetch(`${BACKEND_URL}/api/admin/media/certificate`, {
+      method: "POST",
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+      body: formData,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data.imageUrl) {
+      return { success: true, mediaKey: data.mediaKey, imageUrl: data.imageUrl };
+    }
+    return { success: false, error: data.error || "Failed to upload certificate image." };
+  } catch (err: unknown) {
+    return { success: false, error: err instanceof Error ? err.message : "Upload failed" };
+  }
+}
+
+// ============================================================================
+// RESUME PDF MANAGEMENT
+// ============================================================================
+
+export async function fetchAdminResumeStatus(): Promise<ResumeStatusRecord | null> {
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/admin/resume`, {
+      headers: getAuthHeaders(),
+    });
+    if (res.ok) return await res.json();
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export async function uploadAdminResumePdf(
+  file: File
+): Promise<{ success: boolean; data?: ResumeStatusRecord; error?: string }> {
+  try {
+    const token = getStoredToken();
+    const formData = new FormData();
+    formData.append("file", file);
+
+    const res = await fetch(`${BACKEND_URL}/api/admin/resume/upload`, {
+      method: "POST",
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+      body: formData,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data.success) {
+      return { success: true, data };
+    }
+    return { success: false, error: data.error || "Failed to upload resume PDF." };
+  } catch (err: unknown) {
+    return { success: false, error: err instanceof Error ? err.message : "Resume upload failed" };
+  }
+}
+
+export async function deleteAdminResumeFile(): Promise<boolean> {
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/admin/resume/file`, {
       method: "DELETE",
       headers: getAuthHeaders(),
     });

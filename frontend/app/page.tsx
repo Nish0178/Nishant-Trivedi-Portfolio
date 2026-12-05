@@ -19,7 +19,11 @@ import FooterReference from "@/app/components/footer/FooterReference";
 function PortfolioContent() {
   const { content } = useCmsContent();
 
-  const resumeHref = content.resume?.fileUrl || content.profile?.resumeUrl;
+  const rawResume = content.resume?.fileUrl || content.profile?.resumeUrl || "/resume";
+  const resumeHref =
+    !rawResume || /drive\.google\.com|Nishant_Trivedi_Resume\.pdf$/i.test(rawResume)
+      ? "/resume"
+      : rawResume;
   const resumeVisible = content.resume?.visible !== false;
 
   // Map verified CMS about stats safely, filtering out any stale unverified strings
@@ -61,7 +65,10 @@ function PortfolioContent() {
 
         <DeveloperActivity />
 
-        <AchievementsReference cmsAchievements={content.achievements} />
+        <AchievementsReference
+          cmsAchievements={content.achievements}
+          cmsCertificates={content.certificates}
+        />
 
         <PassionsReference />
 
@@ -76,6 +83,8 @@ function PortfolioContent() {
         name={content.profile?.name || "Nishant Trivedi"}
         location={content.settings?.location || content.profile?.location || "Lucknow, India"}
         socials={content.socials}
+        resumeHref={resumeHref}
+        resumeVisible={resumeVisible}
       />
     </div>
   );

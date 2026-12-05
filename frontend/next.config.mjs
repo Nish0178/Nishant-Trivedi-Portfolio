@@ -35,6 +35,18 @@ const nextConfig = {
         destination: `${backendBaseUrl}/api/content/:path*`,
       },
       {
+        source: "/api/certificates",
+        destination: `${backendBaseUrl}/api/certificates`,
+      },
+      {
+        source: "/api/resume/:path*",
+        destination: `${backendBaseUrl}/api/resume/:path*`,
+      },
+      {
+        source: "/api/media/:path*",
+        destination: `${backendBaseUrl}/api/media/:path*`,
+      },
+      {
         source: "/api/profile/:path*",
         destination: `${backendBaseUrl}/api/profile/:path*`,
       },

@@ -451,3 +451,45 @@ Added `V3__create_platform_stats_and_sync_tables.sql`:
 ### 8. Verification & Test Suite
 - **Backend Test Suite**: `76/76 tests passing` (`mvn test`), including 16 new comprehensive unit/integration tests for `GitHubClient`, `LeetCodeClient`, `HackerRankClient`, `CodeChefClient`, `GeeksForGeeksClient`, `CodolioClient`, `ProfileStatsService`, and `ProfileStatsController`.
 - **Frontend Build**: `npm run build` $\longrightarrow$ `7/7 static pages generated`, 0 errors, 0 warnings.
+
+---
+
+# 13. EDITORIAL PORTFOLIO & STUDIO REDESIGN (ADR-021)
+
+### 1. Visual Direction & Reference Design Influence
+- **Reference Philosophy**: Inspired by the editorial structure, geometric typography (`Outfit` + `Inter` + `JetBrains Mono` + `Instrument Serif`), dark canvas (`#030305`), drafting dot-grid backdrop, subtle parallax watermarks, switchable accent palette (`Electric Blue`, `Terracotta`, `Violet Glow`, `Emerald`, `Rose`), and accordion-driven project storytelling of `https://xlrrr8.github.io/Aaryansama/`.
+- **Identity Fidelity**: Rebuilt 100% for **Nishant Trivedi** (B.Tech CSE, AKTU Lucknow · Full-Stack Developer · Android Developer · Software Engineer). Zero personal data, code, or assets copied from the reference.
+- **Authentic Personal Assets**:
+  - Primary Hero Visual: `/images/nishant-hero-portrait.jpg` blended seamlessly over the accent radial glow and orbital arc (`mix-blend-mode: lighten`).
+  - Supporting Editorial Imagery: `/images/nishant-editorial-collage.jpg` used exclusively in the `#about` section.
+
+### 2. Public Information Architecture
+1. **Navigation (`Navbar.tsx`)**: Floating glass pill navigation with active section spy, dynamic Resume CTA from CMS, Studio link, and accessible full-screen mobile drawer (`overflow-y: auto` below header).
+2. **Hero (`HeroReference.tsx`)**: Availability badge from CMS settings, `Hi, I'm Nishant Trivedi`, role pills (`Full-Stack Developer • Android Developer`), dynamic bio, CTAs (`View Projects`, `View Resume`, `Contact Me`), and primary portrait.
+3. **About (`AboutReference.tsx`)**: Supporting editorial collage, rotating tagline (`Engineer.`, `Developer.`, `Problem Solver.`, `Builder.`), CMS bio paragraphs, verified Education (`B.Tech CSE · AKTU Lucknow`), 4 capability pillars, quote block, and verified compact metrics.
+4. **Skills (`SkillsReference.tsx`)**: Dynamically grouped from `content.skills` (`GET /api/content/all`) with verified `TECHNICAL_STACK` fallback.
+5. **Featured Projects (`ProjectsReference.tsx`)**: Interactive expandable accordion consuming `fetchProjects()` (`GET /api/projects`) + CMS projects (`LaunchPilot AI`, `TodoPro Engine`, `Astrospacious`, plus live synced GitHub repos).
+6. **Experience (`ExperienceReference.tsx`)**: Dynamically bound to `content.experiences` with verified `EXPERIENCES` fallback.
+7. **Developer Activity (`DeveloperActivity.tsx`)**: Consumes `GET /api/profile/stats` from Spring Boot PostgreSQL cache. Displays live-synced GitHub, LeetCode, and HackerRank metrics alongside explicitly labeled `Snapshot` / `Last synced` states for CodeChef, GeeksforGeeks, and Codolio.
+8. **Achievements & Credentials (`AchievementsReference.tsx`)**: Dynamically bound to `content.achievements` plus verified `CERTIFICATIONS`.
+9. **Beyond The Code (`PassionsReference.tsx`)**: Authentic interests grounded strictly in Nishant's verified work (Open Source Collaboration, Algorithmic Rigor, Campus Tech Leadership, AI-Assisted Engineering).
+10. **Contact & Footer (`ContactReference.tsx`, `FooterReference.tsx`)**: Floating-label contact form wired to `POST /api/contact` (PostgreSQL + two-sided Spring Mail), copyable email, dynamic social links, and minimalist footer.
+
+### 3. Admin Studio Redesign ("Nishant Portfolio Studio")
+- Harmonized `/admin/login` and `/admin` (`DashboardTab`, `ProfileTab`, `DeveloperStatsTab`, `MediaTab`, and `.studio-theme` system in `globals.css`) to share the exact `--bg-dark`, `--bg-card`, `--border-glass`, `--color-accent`, and typography tokens of the public portfolio.
+- Preserved stateless JWT authentication, 3-attempt login lockout, and all 10 CMS management workspaces.
+
+### 4. Database & API Impact
+- **Database Schema**: Zero breaking changes; existing PostgreSQL schema and Flyway migrations (`V2`, `V3`) remain intact and validated.
+- **API Contracts**: Preserved all existing endpoints (`/api/health`, `/api/content/all`, `/api/projects`, `/api/profile/stats`, `/api/contact`, `/api/admin/**`). Increased client fetch abort timeout in `content.ts` and `projects.ts` from `4000ms` to `10000ms` for cold-start resilience.
+
+### 5. Responsive & Verification Summary
+- **Frontend Lint**: `npm --prefix frontend run lint` $\longrightarrow$ 0 errors, 0 warnings.
+- **Frontend Typecheck**: `npx tsc --noEmit -p frontend/tsconfig.json` $\longrightarrow$ 0 errors.
+- **Frontend Build**: `npm --prefix frontend run build` $\longrightarrow$ 7/7 routes built cleanly.
+- **Backend Tests**: `mvnw.cmd test` $\longrightarrow$ 76/76 passing.
+- **Live Playwright QA**: Verified `375px`, `390px`, `768px`, `1024px`, `1280px`, `1440px` (`0` horizontal overflow, `0` console errors, `0` hydration errors, `0` network failures, mobile drawer verified, theme switcher verified, live CMS bio sync verified and restored, contact submission persisted to PostgreSQL and cleaned up, all 10 Admin Studio tabs rendered, manual developer stats sync succeeded for 3 platforms).
+
+### 6. Known Limitations / NEEDS VERIFICATION
+- **CodeChef / GeeksforGeeks / Codolio**: `NEEDS VERIFICATION` for live API credentials — CodeChef requires OAuth Partner approval, GeeksforGeeks has Cloudflare anti-bot protection, and Codolio lacks a documented public API. All three safely defer to `Snapshot` / `Last synced` / `DISABLED` states without fabrication.
+- **SMTP Credentials (`MAIL_USERNAME`, `MAIL_PASSWORD`)**: `NEEDS VERIFICATION` in deployment environment if live email notifications are required (contact persistence succeeds independently regardless of SMTP config).

@@ -19,6 +19,8 @@ import ProjectsTab from "./components/ProjectsTab";
 import SkillsTab from "./components/SkillsTab";
 import ExperienceTab from "./components/ExperienceTab";
 import AchievementsTab from "./components/AchievementsTab";
+import CertificatesTab from "./components/CertificatesTab";
+import ResumeTab from "./components/ResumeTab";
 import MessagesTab from "./components/MessagesTab";
 import MediaTab from "./components/MediaTab";
 import SettingsTab from "./components/SettingsTab";
@@ -30,6 +32,8 @@ import {
   Briefcase,
   Wrench,
   Trophy,
+  Award,
+  FileText,
   Mail,
   Image as ImageIcon,
   Activity,
@@ -55,6 +59,8 @@ const SIDEBAR_ITEMS: NavItem[] = [
   { id: "experience", label: "Experience", icon: Briefcase },
   { id: "skills", label: "Skills", icon: Wrench },
   { id: "achievements", label: "Achievements", icon: Trophy },
+  { id: "certificates", label: "Certificates", icon: Award },
+  { id: "resume", label: "Resume PDF", icon: FileText },
   { id: "messages", label: "Messages", badgeKey: "messages", icon: Mail },
   { id: "stats", label: "Developer Stats", icon: Activity },
   { id: "media", label: "Media Assets", icon: ImageIcon },
@@ -67,7 +73,9 @@ const SECTION_TITLES: Record<string, { title: string; subtitle: string }> = {
   projects: { title: "Projects Management", subtitle: "Curated Showcase & Idempotent GitHub Sync" },
   experience: { title: "Career Experience", subtitle: "Timeline Roles & Engineering Contributions" },
   skills: { title: "Technical Skills", subtitle: "Categorized Engineering Matrix" },
-  achievements: { title: "Achievements & Honors", subtitle: "Hackathons, Milestones & Verified Certifications" },
+  achievements: { title: "Achievements & Honors", subtitle: "Hackathons & Milestones" },
+  certificates: { title: "Certificates & Credentials", subtitle: "Certificate Images, Verification URLs & Public Lightbox" },
+  resume: { title: "Resume PDF Manager", subtitle: "PostgreSQL PDF Upload & Inline /resume Viewer" },
   messages: { title: "Transmissions Inbox", subtitle: "Contact Messages & PostgreSQL Persistence" },
   stats: { title: "Developer Activity", subtitle: "Platform Sync, Caching & Baseline Fallbacks" },
   media: { title: "Media Asset Manager", subtitle: "Portraits, Posters & Visual Assets" },
@@ -393,6 +401,8 @@ export default function AdminPage() {
             {activeTab === "experience" && <ExperienceTab />}
             {activeTab === "skills" && <SkillsTab />}
             {activeTab === "achievements" && <AchievementsTab />}
+            {activeTab === "certificates" && <CertificatesTab />}
+            {activeTab === "resume" && <ResumeTab />}
             {activeTab === "messages" && <MessagesTab onMessagesChange={loadStats} />}
             {activeTab === "stats" && <DeveloperStatsTab />}
             {activeTab === "media" && <MediaTab />}
