@@ -328,11 +328,6 @@ export async function saveAdminProjectDetailed(
   }
 }
 
-export async function saveAdminProject(project: Partial<ProjectRecord>): Promise<ProjectRecord | null> {
-  const res = await saveAdminProjectDetailed(project);
-  return res.success && res.project ? res.project : null;
-}
-
 export async function deleteAdminProject(id: string): Promise<boolean> {
   try {
     const res = await fetch(getApiUrl(`/api/admin/projects/${id}`), {
@@ -344,8 +339,6 @@ export async function deleteAdminProject(id: string): Promise<boolean> {
     return false;
   }
 }
-
-export const createAdminProject = saveAdminProject;
 
 export async function updateAdminProject(
   id: string,

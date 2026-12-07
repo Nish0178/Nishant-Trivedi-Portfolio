@@ -57,15 +57,3 @@ export async function updateAdminProfile(profile: ProfileRecord): Promise<Profil
     return null;
   }
 }
-
-export async function fetchPublicProfile(): Promise<ProfileRecord | null> {
-  try {
-    const res = await fetch(getApiUrl("/api/content/profile"), {
-      headers: { Accept: "application/json" },
-    });
-    if (res.ok) return await res.json();
-    return null;
-  } catch {
-    return null;
-  }
-}
