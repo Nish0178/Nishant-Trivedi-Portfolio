@@ -331,7 +331,7 @@ My goal is not simply to make software that works — but to build products that
 
 <br/><br/>
 
-**Portfolio:** Personal Developer Portfolio  
+**Portfolio:**https://nishant-trivedi.online/
 **GitHub:** `github.com/Nish0178`
 
 </div>
