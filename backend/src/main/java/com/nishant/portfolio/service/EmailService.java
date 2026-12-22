@@ -311,52 +311,298 @@ public class EmailService {
         String safeTime = escapeHtml(formattedTime);
 
         String htmlText = """
-            <!DOCTYPE html>
-            <html>
-            <head>
-              <meta charset="utf-8">
-              <style>
-                body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f4f4f6; margin: 0; padding: 24px; color: #111115; }
-                .container { max-width: 580px; margin: 0 auto; background: #ffffff; border: 1px solid rgba(0,0,0,0.08); border-radius: 16px; overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,0.06); }
-                .header { background: #05050a; color: #ffffff; padding: 24px; border-bottom: 2px solid #0056ff; }
-                .header h1 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #ffffff; }
-                .header p { margin: 4px 0 0; font-size: 12px; color: #a1a1aa; font-family: monospace; }
-                .body-content { padding: 28px 24px; }
-                .meta-table { width: 100%%; border-collapse: collapse; margin-bottom: 20px; font-size: 13px; }
-                .meta-table td { padding: 8px 12px; border-bottom: 1px solid #f4f4f5; }
-                .meta-table td.label { font-family: monospace; font-size: 11px; text-transform: uppercase; color: #71717a; width: 100px; font-weight: 600; }
-                .meta-table td.value { color: #18181b; font-weight: 500; }
-                .message-box { background: #f8f9fc; border-left: 3px solid #0056ff; padding: 16px; border-radius: 4px 8px 8px 4px; font-size: 14px; line-height: 1.6; color: #27272a; margin-top: 16px; }
-                .footer { background: #f4f4f5; padding: 16px 24px; font-size: 11px; color: #71717a; border-top: 1px solid #e4e4e7; line-height: 1.5; }
-                a { color: #0056ff; text-decoration: none; }
-              </style>
-            </head>
-            <body>
-              <div class="container">
-                <div class="header">
-                  <h1>New Portfolio Contact</h1>
-                  <p>Inquiry received from Nishant Trivedi Portfolio</p>
-                </div>
-                <div class="body-content">
-                  <table class="meta-table">
-                    <tr><td class="label">From</td><td class="value">%s</td></tr>
-                    <tr><td class="label">Email</td><td class="value"><a href="mailto:%s">%s</a></td></tr>
-                    <tr><td class="label">Subject</td><td class="value">%s</td></tr>
-                    <tr><td class="label">Timestamp</td><td class="value">%s</td></tr>
-                  </table>
-                  <div style="font-size: 11px; font-family: monospace; text-transform: uppercase; color: #71717a; font-weight: 600; margin-top: 16px;">Message</div>
-                  <div class="message-box">
-                    %s
-                  </div>
-                </div>
-                <div class="footer">
-                  This transmission originated from Nishant Trivedi's portfolio contact form.<br/>
-                  Reply directly to this email to respond to <strong>%s</strong> (%s).
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <title>New Portfolio Contact</title>
+          <style>
+            body {
+              margin: 0;
+              padding: 0;
+              background-color: #f5f7fb;
+              font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+              color: #111827;
+            }
+
+            .email-wrapper {
+              width: 100%%;
+              padding: 32px 16px;
+              background-color: #f5f7fb;
+              box-sizing: border-box;
+            }
+
+            .container {
+              width: 100%%;
+              max-width: 620px;
+              margin: 0 auto;
+              background: #ffffff;
+              border: 1px solid #e5e7eb;
+              border-radius: 18px;
+              overflow: hidden;
+            }
+
+            .header {
+              background: #080b14;
+              padding: 32px;
+              border-bottom: 3px solid #155eef;
+            }
+
+            .brand {
+              font-size: 27px;
+              line-height: 1.2;
+              font-weight: 700;
+              color: #ffffff;
+            }
+
+            .header-subtitle {
+              margin-top: 7px;
+              font-size: 14px;
+              color: #aeb7c8;
+            }
+
+            .content {
+              padding: 32px;
+            }
+
+            .status-badge {
+              padding: 13px 16px;
+              background: #eef4ff;
+              border: 1px solid #cfe0ff;
+              border-radius: 10px;
+              color: #155eef;
+              font-size: 14px;
+              font-weight: 700;
+              margin-bottom: 24px;
+            }
+
+            .title {
+              margin: 0 0 8px;
+              font-size: 21px;
+              line-height: 1.3;
+              color: #111827;
+              font-weight: 700;
+            }
+
+            .intro {
+              margin: 0;
+              font-size: 14px;
+              line-height: 1.7;
+              color: #4b5563;
+            }
+
+            .details-card {
+              margin-top: 24px;
+              border: 1px solid #dbe7ff;
+              border-radius: 13px;
+              overflow: hidden;
+            }
+
+            .details-header {
+              padding: 14px 16px;
+              background: #eef4ff;
+              color: #155eef;
+              font-size: 14px;
+              font-weight: 700;
+            }
+
+            .details-table {
+              width: 100%%;
+              border-collapse: collapse;
+            }
+
+            .details-table td {
+              padding: 13px 16px;
+              border-bottom: 1px solid #eef0f4;
+              font-size: 14px;
+              vertical-align: top;
+              word-break: break-word;
+            }
+
+            .details-table tr:last-child td {
+              border-bottom: none;
+            }
+
+            .detail-label {
+              width: 95px;
+              color: #6b7280;
+              font-size: 12px;
+              font-weight: 700;
+              text-transform: uppercase;
+              letter-spacing: 0.04em;
+            }
+
+            .detail-value {
+              color: #111827;
+              font-weight: 600;
+            }
+
+            .detail-value a {
+              color: #155eef;
+              text-decoration: none;
+            }
+
+            .message-section {
+              margin-top: 24px;
+            }
+
+            .message-label {
+              margin: 0 0 10px;
+              color: #6b7280;
+              font-size: 12px;
+              font-weight: 700;
+              text-transform: uppercase;
+              letter-spacing: 0.05em;
+            }
+
+            .message-box {
+              padding: 18px 20px;
+              background: #f8faff;
+              border: 1px solid #e0eaff;
+              border-left: 3px solid #155eef;
+              border-radius: 12px;
+              color: #1f2937;
+              font-size: 14px;
+              line-height: 1.7;
+              word-break: break-word;
+            }
+
+            .cta-row {
+              margin-top: 28px;
+            }
+
+            .cta-btn {
+              display: inline-block;
+              padding: 12px 20px;
+              border-radius: 10px;
+              background: #155eef;
+              color: #ffffff !important;
+              text-decoration: none;
+              font-size: 14px;
+              font-weight: 700;
+            }
+
+            .reply-hint {
+              margin-top: 10px;
+              font-size: 12px;
+              color: #6b7280;
+            }
+
+            .footer {
+              padding: 20px 32px;
+              background: #f9fafb;
+              border-top: 1px solid #e5e7eb;
+              color: #6b7280;
+              font-size: 11px;
+              line-height: 1.6;
+              text-align: center;
+            }
+
+            @media only screen and (max-width: 600px) {
+              .email-wrapper {
+                padding: 12px 8px;
+              }
+
+              .header,
+              .content {
+                padding: 24px 20px;
+              }
+
+              .footer {
+                padding: 18px 20px;
+              }
+
+              .brand {
+                font-size: 23px;
+              }
+            }
+          </style>
+        </head>
+
+        <body>
+          <div class="email-wrapper">
+            <div class="container">
+
+              <div class="header">
+                <div class="brand">Nishant Trivedi</div>
+                <div class="header-subtitle">
+                  Portfolio · Incoming Inquiry Notification
                 </div>
               </div>
-            </body>
-            </html>
-            """.formatted(safeName, safeEmail, safeEmail, safeSubject, safeTime, safeMessage, safeName, safeEmail);
+
+              <div class="content">
+
+                <div class="status-badge">
+                  New inquiry received
+                </div>
+
+                <h2 class="title">New Portfolio Contact</h2>
+
+                <p class="intro">
+                  A visitor has submitted a new message through your portfolio contact form.
+                </p>
+
+                <div class="details-card">
+                  <div class="details-header">
+                    Sender &amp; Inquiry Details
+                  </div>
+
+                  <table class="details-table" role="presentation" cellpadding="0" cellspacing="0">
+                    <tr>
+                      <td class="detail-label">From</td>
+                      <td class="detail-value">%s</td>
+                    </tr>
+                    <tr>
+                      <td class="detail-label">Email</td>
+                      <td class="detail-value"><a href="mailto:%s">%s</a></td>
+                    </tr>
+                    <tr>
+                      <td class="detail-label">Subject</td>
+                      <td class="detail-value">%s</td>
+                    </tr>
+                    <tr>
+                      <td class="detail-label">Received</td>
+                      <td class="detail-value">%s</td>
+                    </tr>
+                  </table>
+                </div>
+
+                <div class="message-section">
+                  <div class="message-label">Message</div>
+                  <div class="message-box">%s</div>
+                </div>
+
+                <div class="cta-row">
+                  <a class="cta-btn" href="mailto:%s">
+                    Reply to this inquiry
+                  </a>
+                  <div class="reply-hint">
+                    Reply-To is pre-configured so replying directly to this email reaches the sender.
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="footer">
+                Automated notification from Nishant Trivedi's portfolio contact system.
+                Reply directly to respond to %s.
+              </div>
+
+            </div>
+          </div>
+        </body>
+        </html>
+        """.formatted(
+                safeName,
+                safeEmail,
+                safeEmail,
+                safeSubject,
+                safeTime,
+                safeMessage,
+                safeEmail,
+                safeName
+        );
 
         return new EmailPayload("New Portfolio Contact — " + message.getName(), plainText, htmlText);
     }
@@ -382,57 +628,326 @@ public class EmailService {
         String safeTime = escapeHtml(formattedTime);
 
         String htmlText = """
-            <!DOCTYPE html>
-            <html>
-            <head>
-              <meta charset="utf-8">
-              <style>
-                body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f4f4f6; margin: 0; padding: 24px; color: #111115; }
-                .container { max-width: 580px; margin: 0 auto; background: #ffffff; border: 1px solid rgba(0,0,0,0.08); border-radius: 16px; overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,0.06); }
-                .header { background: #05050a; color: #ffffff; padding: 24px; border-bottom: 2px solid #0056ff; }
-                .header h1 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #ffffff; }
-                .header p { margin: 4px 0 0; font-size: 12px; color: #a1a1aa; font-family: monospace; }
-                .body-content { padding: 32px 24px; font-size: 14px; line-height: 1.65; color: #27272a; }
-                .salutation { font-size: 16px; font-weight: 600; color: #18181b; margin-bottom: 16px; }
-                .signoff { margin-top: 28px; padding-top: 20px; border-top: 1px solid #f4f4f5; }
-                .signoff-name { font-weight: 700; color: #18181b; }
-                .signoff-title { font-size: 12px; color: #71717a; margin-top: 2px; }
-                .links { margin-top: 12px; font-size: 12px; }
-                .links a { color: #0056ff; text-decoration: none; margin-right: 12px; font-weight: 500; }
-                .footer { background: #f4f4f5; padding: 14px 24px; font-size: 11px; color: #a1a1aa; border-top: 1px solid #e4e4e7; text-align: center; }
-              </style>
-            </head>
-            <body>
-              <div class="container">
-                <div class="header">
-                  <h1>Nishant Trivedi</h1>
-                  <p>Portfolio Contact Confirmation</p>
-                </div>
-                <div class="body-content">
-                  <div class="salutation">Hi %s,</div>
-                  <p>Thanks for contacting Nishant Trivedi. Your message regarding <strong>"%s"</strong> has been received and your enquiry has been recorded.</p>
-                  <p>Nishant will review it and get back to you when appropriate.</p>
-                  <p style="font-size: 12px; color: #71717a;">Submitted on: %s</p>
-                  <div class="signoff">
-                    <div class="signoff-name">Best regards,</div>
-                    <div class="signoff-name" style="margin-top: 4px;">Nishant Trivedi</div>
-                    <div class="signoff-title">Software Engineer · Full-Stack &amp; Android Developer</div>
-                    <div class="links">
-                      <a href="https://github.com/Nish0178">GitHub</a>
-                      <a href="https://www.linkedin.com/in/nishant-trivedi-363ba3249">LinkedIn</a>
-                      <a href="https://leetcode.com/u/Nishant_trivedi01111/">LeetCode</a>
-                    </div>
-                  </div>
-                </div>
-                <div class="footer">
-                  This confirmation was sent automatically in response to your inquiry on Nishant Trivedi's portfolio.
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <title>Thanks for contacting Nishant Trivedi</title>
+          <style>
+            body {
+              margin: 0;
+              padding: 0;
+              background-color: #f5f7fb;
+              font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+              color: #111827;
+            }
+
+            .email-wrapper {
+              width: 100%%;
+              padding: 32px 16px;
+              background-color: #f5f7fb;
+            }
+
+            .container {
+              width: 100%%;
+              max-width: 620px;
+              margin: 0 auto;
+              background: #ffffff;
+              border: 1px solid #e5e7eb;
+              border-radius: 18px;
+              overflow: hidden;
+            }
+
+            .header {
+              background: #080b14;
+              padding: 32px;
+              border-bottom: 3px solid #155eef;
+            }
+
+            .brand {
+              font-size: 27px;
+              line-height: 1.2;
+              font-weight: 750;
+              color: #ffffff;
+            }
+
+            .header-subtitle {
+              margin-top: 7px;
+              font-size: 14px;
+              color: #aeb7c8;
+            }
+
+            .content {
+              padding: 32px;
+            }
+
+            .success {
+              padding: 13px 16px;
+              background: #ecfdf3;
+              border: 1px solid #bbf7d0;
+              border-radius: 10px;
+              color: #15803d;
+              font-size: 14px;
+              font-weight: 750;
+              margin-bottom: 26px;
+            }
+
+            .greeting {
+              margin: 0 0 10px;
+              font-size: 22px;
+              line-height: 1.3;
+              color: #111827;
+            }
+
+            .intro {
+              margin: 0;
+              font-size: 14px;
+              line-height: 1.75;
+              color: #4b5563;
+            }
+
+            .summary {
+              margin-top: 26px;
+              border: 1px solid #dbe7ff;
+              border-radius: 13px;
+              overflow: hidden;
+            }
+
+            .summary-header {
+              padding: 14px 16px;
+              background: #eef4ff;
+              color: #155eef;
+              font-size: 14px;
+              font-weight: 750;
+            }
+
+            .summary-table {
+              width: 100%%;
+              border-collapse: collapse;
+            }
+
+            .summary-table td {
+              padding: 14px 16px;
+              border-bottom: 1px solid #eef0f4;
+              font-size: 14px;
+            }
+
+            .summary-table tr:last-child td {
+              border-bottom: none;
+            }
+
+            .summary-label {
+              width: 95px;
+              color: #6b7280;
+              font-size: 12px;
+              font-weight: 700;
+              text-transform: uppercase;
+              letter-spacing: 0.04em;
+            }
+
+            .summary-value {
+              color: #111827;
+              font-weight: 650;
+            }
+
+            .next-step {
+              margin-top: 24px;
+              padding: 19px 20px;
+              background: #f8faff;
+              border: 1px solid #e0eaff;
+              border-radius: 12px;
+            }
+
+            .next-title {
+              margin: 0 0 7px;
+              color: #155eef;
+              font-size: 15px;
+              font-weight: 750;
+            }
+
+            .next-text {
+              margin: 0;
+              color: #4b5563;
+              font-size: 13px;
+              line-height: 1.6;
+            }
+
+            .signature {
+              margin-top: 30px;
+              padding-top: 24px;
+              border-top: 1px solid #e5e7eb;
+            }
+
+            .regards {
+              font-size: 13px;
+              color: #4b5563;
+              margin-bottom: 7px;
+            }
+
+            .name {
+              font-size: 17px;
+              font-weight: 750;
+              color: #111827;
+            }
+
+            .role {
+              margin-top: 3px;
+              font-size: 12px;
+              color: #6b7280;
+            }
+
+            .links {
+              margin-top: 17px;
+            }
+
+            .links a {
+              display: inline-block;
+              margin: 0 7px 7px 0;
+              padding: 8px 12px;
+              border: 1px solid #d1d5db;
+              border-radius: 8px;
+              color: #374151;
+              text-decoration: none;
+              font-size: 12px;
+              font-weight: 650;
+              background: #ffffff;
+            }
+
+            .links a.primary {
+              color: #ffffff;
+              background: #155eef;
+              border-color: #155eef;
+            }
+
+            .footer {
+              padding: 20px 32px;
+              background: #f9fafb;
+              border-top: 1px solid #e5e7eb;
+              color: #6b7280;
+              font-size: 11px;
+              line-height: 1.6;
+              text-align: center;
+            }
+
+            @media only screen and (max-width: 600px) {
+              .email-wrapper {
+                padding: 12px 8px;
+              }
+
+              .header,
+              .content {
+                padding: 24px 20px;
+              }
+
+              .footer {
+                padding: 18px 20px;
+              }
+
+              .brand {
+                font-size: 23px;
+              }
+            }
+          </style>
+        </head>
+
+        <body>
+          <div class="email-wrapper">
+            <div class="container">
+
+              <div class="header">
+                <div class="brand">Nishant Trivedi</div>
+                <div class="header-subtitle">
+                  Portfolio · Contact Confirmation
                 </div>
               </div>
-            </body>
-            </html>
-            """.formatted(safeName, safeSubject, safeTime);
 
-        return new EmailPayload("Thanks for contacting Nishant Trivedi", plainText, htmlText);
+              <div class="content">
+
+                <div class="success">
+                  ✓ Message received successfully
+                </div>
+
+                <h2 class="greeting">Hi %s,</h2>
+
+                <p class="intro">
+                  Thanks for reaching out to Nishant Trivedi.
+                  Your enquiry has been successfully received and recorded.
+                </p>
+
+                <div class="summary">
+                  <div class="summary-header">
+                    Inquiry Summary
+                  </div>
+
+                  <table class="summary-table">
+                    <tr>
+                      <td class="summary-label">Subject</td>
+                      <td class="summary-value">%s</td>
+                    </tr>
+                    <tr>
+                      <td class="summary-label">Received</td>
+                      <td class="summary-value">%s</td>
+                    </tr>
+                  </table>
+                </div>
+
+                <div class="next-step">
+                  <div class="next-title">What happens next?</div>
+                  <p class="next-text">
+                    I'll review your message and get back to you when appropriate.
+                    No further action is required from you at this time.
+                  </p>
+                </div>
+
+                <div class="signature">
+                  <div class="regards">Best regards,</div>
+                  <div class="name">Nishant Trivedi</div>
+                  <div class="role">
+                    Software Engineer · Full-Stack &amp; Android Developer
+                  </div>
+
+                  <div class="links">
+                    <a class="primary" href="https://nishant-trivedi.online">
+                      View Portfolio
+                    </a>
+
+                    <a href="https://github.com/Nish0178">
+                      GitHub
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/nishant-trivedi-363ba3249">
+                      LinkedIn
+                    </a>
+
+                    <a href="https://leetcode.com/u/Nishant_trivedi01111/">
+                      LeetCode
+                    </a>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="footer">
+                This is an automated confirmation from Nishant Trivedi's portfolio.
+                Please do not reply to this message unless necessary.
+              </div>
+
+            </div>
+          </div>
+        </body>
+        </html>
+        """.formatted(
+            safeName,
+            safeSubject,
+            safeTime
+        );
+
+        return new EmailPayload(
+                "Thanks for contacting Nishant Trivedi",
+                plainText,
+                htmlText
+        );
     }
 
     private String escapeHtml(String text) {
