@@ -129,20 +129,22 @@ export interface ContactMessageRecord {
   emailError?: string;
 }
 
-// Token helper methods
+// Token helper methods (tab-scoped via sessionStorage so closing the Admin tab ends the session)
 export function getStoredToken(): string | null {
   if (typeof window === "undefined") return null;
-  return localStorage.getItem(TOKEN_KEY);
+  return sessionStorage.getItem(TOKEN_KEY);
 }
 
 export function setStoredToken(token: string): void {
   if (typeof window !== "undefined") {
-    localStorage.setItem(TOKEN_KEY, token);
+    localStorage.removeItem(TOKEN_KEY);
+    sessionStorage.setItem(TOKEN_KEY, token);
   }
 }
 
 export function removeStoredToken(): void {
   if (typeof window !== "undefined") {
+    sessionStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem(TOKEN_KEY);
   }
 }

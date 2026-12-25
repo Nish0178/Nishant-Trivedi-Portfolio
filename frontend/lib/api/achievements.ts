@@ -20,7 +20,7 @@ export interface AchievementRecord {
 }
 
 function getAuthHeaders(): HeadersInit {
-  const token = typeof window !== "undefined" ? localStorage.getItem(TOKEN_KEY) : null;
+  const token = typeof window !== "undefined" ? sessionStorage.getItem(TOKEN_KEY) : null;
   return {
     "Content-Type": "application/json",
     Accept: "application/json",
