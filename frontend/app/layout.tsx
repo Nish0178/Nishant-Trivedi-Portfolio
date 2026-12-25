@@ -7,15 +7,31 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://nishanttrivedi.dev"),
-  title: "Nishant Trivedi — Full-Stack Developer & Software Engineer",
+  metadataBase: new URL("https://nishant-trivedi.online"),
+  title: "Nishant Trivedi | Full-Stack Developer & Android Developer",
   description:
-    "Nishant Trivedi — software engineer building products, systems and AI-powered experiences across the full stack. Lucknow, India.",
+    "Nishant Trivedi is a software engineer and B.Tech CSE undergraduate from Lucknow, India, focused on full-stack web development, Android development, AI-powered applications, and scalable software systems.",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "Nishant Trivedi — Index of Works",
-    description:
-      "Full-stack developer and software engineer. LaunchPilot AI, TodoPro Engine, Astrospacious.",
     type: "website",
+    url: "https://nishant-trivedi.online/",
+    siteName: "Nishant Trivedi",
+    title: "Nishant Trivedi | Full-Stack Developer & Android Developer",
+    description:
+      "Software engineer focused on full-stack development, Android applications, AI-powered products, and scalable software systems.",
+    locale: "en_IN",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Nishant Trivedi | Full-Stack Developer & Android Developer",
+    description:
+      "Software engineer focused on full-stack development, Android applications, AI-powered products, and scalable software systems.",
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
