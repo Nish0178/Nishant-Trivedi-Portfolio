@@ -35,6 +35,17 @@ export const metadata: Metadata = {
   },
 };
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Nishant Trivedi",
+  url: "https://nishant-trivedi.online/",
+  jobTitle: "Full-Stack Developer & Android Developer",
+  description:
+    "Software engineer and B.Tech CSE undergraduate focused on full-stack web development, Android development, AI-powered applications, and scalable software systems.",
+  sameAs: ["https://github.com/Nish0178"],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -48,6 +59,12 @@ export default function RootLayout({
         <link
           href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
           rel="stylesheet"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personJsonLd),
+          }}
         />
       </head>
       <body>{children}</body>
